@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>공민석 — AI Application Engineer</title>
-<meta name="description" content="세 AI 서비스의 아키텍처와 결정의 기록 — AI Application Engineer 공민석." />
+<title>공민석 · AI Engineer</title>
+<meta name="description" content="프로덕션 AI 에이전트, 플랫폼, Physical AI 아키텍처와 결정의 기록 · AI Engineer 공민석." />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="공민석 — AI Application Engineer" />
-<meta property="og:description" content="세 AI 서비스의 아키텍처와 결정의 기록." />
+<meta property="og:title" content="공민석 · AI Engineer" />
+<meta property="og:description" content="프로덕션 AI 에이전트, 플랫폼, Physical AI 아키텍처와 결정의 기록." />
 <meta property="og:url" content="https://kongminseok.github.io/" />
 <meta property="og:image" content="https://kongminseok.github.io/assets/minseok.png" />
 <meta name="twitter:card" content="summary" />
@@ -199,6 +199,25 @@ h2.dwgtitle::after{content:"";display:block;width:46px;height:3px;border-radius:
 .scope::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;
   background:var(--acc1);margin-right:9px;vertical-align:1.5px}
 .scope b{color:var(--acc2-text);font-weight:700}
+.scope a{color:var(--acc1-text);text-decoration:none;border-bottom:1px solid var(--acc1-soft2);font-weight:700}
+.scope a:hover{border-bottom-color:var(--acc1)}
+
+/* ═══ demo figure & ablation table ═══ */
+.demo-frame{margin:24px 0 14px;border:1px solid var(--border);border-radius:var(--r-md);
+  background:var(--panel-2);overflow:hidden;box-shadow:var(--shadow)}
+.demo-frame img{display:block;width:100%;height:auto}
+.demo-cap{padding:12px 18px;border-top:1px solid var(--border);font-size:13px;color:var(--sub);line-height:1.6}
+.demo-cap b{color:var(--ink);font-weight:700}
+.abltbl-wrap{margin-top:20px;border:1px solid var(--border);border-radius:var(--r-md);overflow-x:auto;background:var(--panel)}
+table.abltbl{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+table.abltbl th{font-family:var(--f-label);font-size:10px;font-weight:700;letter-spacing:.12em;text-align:left;
+  color:var(--meta);background:var(--panel-2);padding:12px 14px;border-bottom:1px solid var(--border);white-space:nowrap}
+table.abltbl td{padding:12px 14px;border-bottom:1px solid var(--border);color:var(--sub);line-height:1.5}
+table.abltbl tr:last-child td{border-bottom:none}
+table.abltbl tr.hi td{background:var(--acc1-soft);color:var(--ink);font-weight:600}
+table.abltbl tr.hi td b{color:var(--acc1-text)}
+table.abltbl td.num{font-weight:700;color:var(--ink);white-space:nowrap}
+table.abltbl tr.hi td.num{color:var(--acc2-text)}
 
 /* ═══ principles ═══ */
 .std{display:flex;gap:28px;padding:28px 4px;border-top:1px solid var(--border);margin-top:0}
@@ -381,6 +400,7 @@ footer::after{content:"";position:absolute;right:-70px;top:-90px;width:280px;hei
     <a href="#sh03" data-sec="sh03 sh04">PROJECT 01</a>
     <a href="#sh05" data-sec="sh05">PROJECT 02</a>
     <a href="#sh06" data-sec="sh06">PROJECT 03</a>
+    <a href="#sh06b" data-sec="sh06b">PHYSICAL AI</a>
     <a href="#sh07" data-sec="sh07">TECHNICAL</a>
     <a href="#sh08" data-sec="sh08">RECORD</a>
   </nav>
@@ -398,14 +418,14 @@ footer::after{content:"";position:absolute;right:-70px;top:-90px;width:280px;hei
 <section class="cover" id="top">
   <div class="cv-in">
     <div class="cv-left">
-      <p class="overline">AI APPLICATION ENGINEER — PORTFOLIO</p>
-      <h1 class="cv-decl ko">세 개의 AI 서비스,<br>그리고 그 뒤의 <em>결정들</em>.</h1>
-      <h1 class="cv-decl en">Three AI services,<br>and the <em>decisions</em> behind them.</h1>
+      <p class="overline">AI ENGINEER · PORTFOLIO</p>
+      <h1 class="cv-decl ko">프로덕션 AI 시스템,<br>그리고 그 뒤의 <em>결정들</em>.</h1>
+      <h1 class="cv-decl en">Production AI systems,<br>and the <em>decisions</em> behind them.</h1>
       <div class="cv-rule" aria-hidden="true"></div>
-      <p class="cv-sub ko">지난 2년, 최신 모델 위에서 세 개의 AI 서비스를 설계하고 구현했다. 모델 둘레의 루프 — 라우팅, 검증, 실패 처리, 메모리 — 를 설계하는 일이었고, 이 포트폴리오는 그 결정들의 기록이다.</p>
-      <p class="cv-sub en">Over the past two years I designed and built three AI services on top of frontier models. The work was the loop around the model — routing, verification, failure handling, memory — and this portfolio is the record of those decisions.</p>
+      <p class="cv-sub ko">SK주식회사 AX에서 2년간 프로덕션 AI 에이전트와 사내 LLM·RAG 플랫폼을 설계하고 운영했습니다. 모델 둘레의 라우팅, 검증, 실패 처리, 메모리를 구조화해 온 결정들과, 이를 로봇 관제로 확장한 Physical AI 오픈소스 프로젝트의 기록입니다.</p>
+      <p class="cv-sub en">Over two years at SK Inc. AX, I designed and operated production AI agents and centralized LLM/RAG platforms. This portfolio documents the architecture decisions behind routing, verification, failure handling, and memory, along with my open-source Physical AI fleet guard.</p>
       <div class="cv-name"><span class="ko">공민석</span><span class="en">Minseok Kong</span>
-        <span class="subline"><span class="ko">MINSEOK KONG — AI APPLICATION ENGINEER · SK 주식회사 AX · 2025.01 —</span><span class="en">공민석 — AI APPLICATION ENGINEER · SK INC. AX · 2025.01 —</span></span></div>
+        <span class="subline"><span class="ko">MINSEOK KONG · AI ENGINEER · SK 주식회사 AX · 2025.01 – PRESENT</span><span class="en">공민석 · AI ENGINEER · SK INC. AX · 2025.01 – PRESENT</span></span></div>
     </div>
     <aside class="cv-side">
       <div class="orbitbox">
@@ -431,7 +451,7 @@ footer::after{content:"";position:absolute;right:-70px;top:-90px;width:280px;hei
         <div class="photo"><img src="assets/minseok.png" alt="Minseok Kong" width="148" height="184"/></div>
       </div>
       <div class="cv-actions">
-        <a class="pri" href="assets/portfolio.pdf" download="공민석_AI_Application_Engineer_Portfolio.pdf"><span class="ko">PDF 포트폴리오 ↓</span><span class="en">PORTFOLIO PDF ↓</span></a>
+        <a class="pri" href="assets/portfolio.pdf" download="공민석_AI_Engineer_Portfolio.pdf"><span class="ko">PDF 포트폴리오 ↓</span><span class="en">PORTFOLIO PDF ↓</span></a>
         <a class="gho" href="mailto:ksjscott@naver.com">EMAIL</a>
         <a class="gho" href="https://github.com/kongminseok" target="_blank" rel="noopener">GITHUB ↗</a>
         <a class="gho" href="https://www.linkedin.com/in/minseokkong/" target="_blank" rel="noopener">LINKEDIN ↗</a>
@@ -441,11 +461,12 @@ footer::after{content:"";position:absolute;right:-70px;top:-90px;width:280px;hei
 
   <div class="cv-contents">
     <div class="ih"><span class="ko">차례</span><span class="en">CONTENTS</span></div>
-    <a class="cv-row" href="#sh02"><span class="l"><i>01</i><span class="ko">원칙 — 세 시스템을 관통한 네 가지 기준</span><span class="en">Principles — four standards across three systems</span></span><span class="r">→</span></a>
-    <a class="cv-row" href="#sh03"><span class="l"><i>02</i><span class="ko">프로젝트 01 · 임원 인사 의사결정 에이전트 — 아키텍처 / 결정 기록</span><span class="en">Project 01 · Executive HR decision agent — architecture / decision log</span></span><span class="r">→</span></a>
-    <a class="cv-row" href="#sh05"><span class="l"><i>03</i><span class="ko">프로젝트 02 · HR 업무 통합 어시스턴트 — 9노드 파이프라인</span><span class="en">Project 02 · Unified HR assistant — 9-node pipeline</span></span><span class="r">→</span></a>
-    <a class="cv-row" href="#sh06"><span class="l"><i>04</i><span class="ko">프로젝트 03 · IT 변경관리 자동화 — RAG→LLM 6기능</span><span class="en">Project 03 · IT change-management automation — 6 RAG→LLM functions</span></span><span class="r">→</span></a>
-    <a class="cv-row" href="#sh07"><span class="l"><i>05</i><span class="ko">기술 명세 · 출판물 · 기록</span><span class="en">Technical data · publications · record</span></span><span class="r">→</span></a>
+    <a class="cv-row" href="#sh02"><span class="l"><i>01</i><span class="ko">원칙 · 네 시스템을 관통한 네 가지 기준</span><span class="en">Principles · four standards across four systems</span></span><span class="r">→</span></a>
+    <a class="cv-row" href="#sh03"><span class="l"><i>02</i><span class="ko">프로젝트 01 · 임원 인사 의사결정 에이전트 &amp; 2026 하반기 플랫폼 고도화</span><span class="en">Project 01 · Executive HR decision agent &amp; H2 2026 platform evolution</span></span><span class="r">→</span></a>
+    <a class="cv-row" href="#sh05"><span class="l"><i>03</i><span class="ko">프로젝트 02 · HR 업무 통합 어시스턴트 (9노드 파이프라인)</span><span class="en">Project 02 · Unified HR assistant (9-node pipeline)</span></span><span class="r">→</span></a>
+    <a class="cv-row" href="#sh06"><span class="l"><i>04</i><span class="ko">프로젝트 03 · IT 변경관리 자동화 (RAG→LLM 6기능)</span><span class="en">Project 03 · IT change-management automation (6 RAG→LLM functions)</span></span><span class="r">→</span></a>
+    <a class="cv-row" href="#sh06b"><span class="l"><i>05</i><span class="ko">오픈소스 · ROS 2 · MuJoCo · 로컬 VLM 이기종 로봇 안전 관제</span><span class="en">Open Source · ROS 2, MuJoCo &amp; local VLM robot fleet guard</span></span><span class="r">→</span></a>
+    <a class="cv-row" href="#sh07"><span class="l"><i>06</i><span class="ko">기술 명세 · 출판물 · 기록</span><span class="en">Technical data · publications · record</span></span><span class="r">→</span></a>
   </div>
 </section>
 
@@ -454,20 +475,20 @@ footer::after{content:"";position:absolute;right:-70px;top:-90px;width:280px;hei
 <!-- ═══ DESIGN STANDARDS ═══ -->
 <section class="sheet" id="sh02">
   <div class="dwgno">PRINCIPLES</div>
-  <h2 class="dwgtitle ko">원칙 — 선언이 아니라, 코드에 박혀 있다</h2>
-  <h2 class="dwgtitle en">Principles — not declarations, embedded in code</h2>
-  <p class="dwgsub ko">세 시스템은 도메인도 구조도 다르지만, 방향을 정한 기준은 같았다. 아래 네 가지는 문서에 적어둔 다짐이 아니라 세 코드베이스 각각에서 확인되는 <b>실행되는 기준</b>이다 — 가장 깊게는 어기면 부팅이 거부되는 게이트(프로젝트 01)로 강제된다.</p>
-  <p class="dwgsub en">The three systems differ in domain and structure, but the standards that set their direction were the same. The four below are not resolutions written in a document — they are <b>standards that execute</b>, verifiable in each of the three codebases; at the deepest level a violation refuses to boot (Project 01).</p>
+  <h2 class="dwgtitle ko">원칙: 선언이 아니라 코드에 박혀 있다</h2>
+  <h2 class="dwgtitle en">Principles: embedded in code, not slides</h2>
+  <p class="dwgsub ko">도메인과 구조는 다르지만 방향을 정한 기준은 같았습니다. 아래 네 가지는 문서에 적어둔 다짐이 아니라 프로덕션 코드베이스와 오픈소스 로봇 관제 시스템 모두에서 <b>실행으로 검증되는 기준</b>입니다. 가장 깊게는 계약 불일치 시 부팅 자체를 거부하는 게이트로 강제됩니다.</p>
+  <p class="dwgsub en">The domains and structures differ, but the engineering standards stayed consistent. The four principles below are not slide slogans; they are <b>executable standards</b> enforced across production services and my open-source robot fleet guard, down to boot-time contract gates that refuse to start on drift.</p>
 
   <div class="std">
     <div class="sno"><span class="n">01</span><span class="t">LLM / CODE</span></div>
     <div class="sbody">
-      <h3 class="ko">판단은 모델에게, 사실은 코드에게</h3>
-      <h3 class="en">Judgment to the model, facts to the code</h3>
-      <p class="ko">생성의 자유와 사실의 결정론을 한 시스템 안에서 갈랐다. 임원 에이전트는 <b>도구가 유일한 데이터 통로</b>라 근거 없이 답할 길이 없고, HR 파이프라인은 도구 실행 순서를 LLM이 아니라 <b>입출력 의존성 위상정렬로 계산</b>하며(실행 계층 LLM 호출 0건), 변경관리 백엔드는 LLM이 고른 사례 ID로 담당자를 <b>DB에서 조회만</b> 한다. 환각이 사실 행세를 할 통로를 세 곳 모두 구조로 막았다.</p>
-      <p class="en">Generative freedom and factual determinism are split within one system. In the executive agent, <b>tools are the only data path</b> — there is no way to answer without evidence. The HR pipeline computes tool execution order not with an LLM but by <b>topological sort over I/O dependencies</b> (zero LLM calls in the execution layer). The change-management backend takes the case ID the LLM picked and <b>only looks up</b> the assignee in the DB. In all three, every path by which hallucination could pass as fact is blocked structurally.</p>
-      <div class="ev ko">증거 — P01 도구 밖 데이터 통로 0 · P02 실행 계층 <b>LLM 호출 0</b> · P03 사번 = 조회만</div>
-      <div class="ev en">PROOF — P01 ZERO DATA PATHS OUTSIDE TOOLS · P02 EXECUTION LAYER <b>0 LLM CALLS</b> · P03 EMPLOYEE ID = LOOKUP ONLY</div>
+      <h3 class="ko">판단은 모델에게, 사실과 계산은 코드에게</h3>
+      <h3 class="en">Judgment to the model, facts and math to code</h3>
+      <p class="ko">생성의 자유와 사실의 결정론을 한 시스템 안에서 분리했습니다. 임원 에이전트는 <b>56개 도구가 유일한 데이터 통로</b>이며, 평가·채점 어시스턴트는 이분 탐색·최대 유량·동적계획 계산을 코드로 분리했습니다. HR 파이프라인은 실행 순서를 <b>Kahn 위상정렬</b>로 계산하고(실행 계층 LLM 호출 0건), 변경관리 백엔드는 LLM이 고른 사례 ID로 담당자를 <b>DB에서 조회만</b> 합니다. 로봇 관제에서도 VLM은 우회 경로만 제안하고 지오펜스·충돌 판정은 결정론적 코드가 수행합니다.</p>
+      <p class="en">Generative freedom and factual determinism are separated within each system. In the executive agent, <b>56 tools are the only data path</b>, and deterministic algorithms (binary search, max-flow, DP) handle exact math. The HR pipeline computes execution order via <b>Kahn topological sort</b> (0 LLM calls in execution), and the change-management backend only looks up IDs chosen by the LLM. In robot fleet control, the VLM proposes detours while deterministic geometry enforces geofences and collision stops.</p>
+      <div class="ev ko">증거 · P01 도구 밖 통로 0 · P02 실행 계층 <b>LLM 호출 0</b> · P03 사번 = 조회만 · Physical AI <b>&lt;1ms 결정론적 안전 가드</b></div>
+      <div class="ev en">PROOF · P01 ZERO DATA PATHS OUTSIDE TOOLS · P02 <b>0 LLM CALLS</b> IN EXECUTION · P03 ID LOOKUP ONLY · PHYSICAL AI <b>&lt;1MS DETERMINISTIC GUARD</b></div>
     </div>
   </div>
 
@@ -475,11 +496,11 @@ footer::after{content:"";position:absolute;right:-70px;top:-90px;width:280px;hei
     <div class="sno"><span class="n">02</span><span class="t">FAIL-MODE</span></div>
     <div class="sbody">
       <h3 class="ko">실패를 먼저 설계한다</h3>
-      <h3 class="en">Design the failure first</h3>
-      <p class="ko">모든 컴포넌트에 "죽으면 어떻게 되는가"를 먼저 정했다. 권한 게이트는 <b>fail-closed</b>(의심되면 막는다), 기억·관측은 <b>fail-soft</b>(본 기능을 절대 깨뜨리지 않는다). 같은 인젝션 검출기도 시스템이 다르면 실패 모드가 다르다 — 임원 에이전트는 <b>fail-over</b>(예비 검출로 전환), HR 파이프라인은 <b>fail-open</b>(오탐이 업무를 막지 않게). 실패 모드는 위협의 성질이 정한다 — "무조건 차단"은 설계가 아니다.</p>
-      <p class="en">Every component starts from "what happens when this dies." Permission gates are <b>fail-closed</b> (block when in doubt); memory and observability are <b>fail-soft</b> (never break the core feature). Even the same injection detector fails differently per system — the executive agent <b>fails over</b> to a fallback detector; the HR pipeline <b>fails open</b> so false positives never block work. The failure mode is set by the nature of the threat — "block everything" is not a design.</p>
-      <div class="ev ko">증거 — P01 <b>적대적 회귀 71 시나리오</b> · P02 권한 기본값 = 거부 · P03 30s SLA·부분 성공 집계</div>
-      <div class="ev en">PROOF — P01 <b>71 ADVERSARIAL REGRESSION SCENARIOS</b> · P02 PERMISSION DEFAULT = DENY · P03 30s SLA · PARTIAL-SUCCESS AGGREGATION</div>
+      <h3 class="en">Design the failure mode first</h3>
+      <p class="ko">모든 컴포넌트에 "실패하면 어떻게 동작하는가"를 먼저 정의했습니다. 권한 게이트와 물리 안전 가드는 <b>fail-closed</b>(의심되면 즉시 차단), 기억·관측은 <b>fail-soft</b>(본 기능을 절대 깨뜨리지 않음)로 분리했습니다. 위협 성격에 따라 임원 에이전트는 3겹 방어와 2단계 쓰기 검증을, HR 파이프라인은 업무 중단을 막는 fail-open을, 로봇 관제는 VLM 장애 시에도 동작하는 20Hz LiDAR 정지와 E-STOP을 적용했습니다.</p>
+      <p class="en">Every component starts with how it behaves under failure. Permission gates and physical safety guards are <b>fail-closed</b> (block when uncertain), while memory and observability are <b>fail-soft</b> (never break the core path). Threat models determine behavior: 3-layer defense and 2-stage write confirmation in the executive agent, fail-open where false positives halt HR work, and a 20Hz LiDAR stop plus E-STOP that runs even if the VLM times out.</p>
+      <div class="ev ko">증거 · P01 <b>보안 테스트 231개 · 공격 차단 38/38</b> · P02 권한 기본값 = 거부 · Physical AI <b>적대적 차단 4/4 · 위반 0건</b></div>
+      <div class="ev en">PROOF · P01 <b>231 SECURITY TESTS · 38/38 ATTACK BLOCKS</b> · P02 DEFAULT-DENY PERMS · PHYSICAL AI <b>4/4 ADVERSARIAL BLOCKS · 0 VIOLATIONS</b></div>
     </div>
   </div>
 
@@ -488,10 +509,10 @@ footer::after{content:"";position:absolute;right:-70px;top:-90px;width:280px;hei
     <div class="sbody">
       <h3 class="ko">정책은 코드가 아니라 데이터에 산다</h3>
       <h3 class="en">Policy lives in data, not code</h3>
-      <p class="ko">코드는 해석 엔진이고, 도메인 지식은 데이터다. 모델의 행동을 정하는 것 — 도구 카탈로그·라우팅 규칙·프롬프트·판정 임계 — 을 세 시스템 모두 데이터로 선언했다. 임원 에이전트는 <b>신규 도구 추가에 중앙 코드 변경 0</b>(YAML 카탈로그 30개), HR 파이프라인은 <b>테넌트별 tools.yml 한 장</b>이 도구의 실행자·권한·순서를 정하며, 변경관리 백엔드는 <b>코드 안에 프롬프트가 0줄</b>이다. 검색 결함이 정책 파일 하나로 수리된 이유다(프로젝트 01 현장 기록).</p>
-      <p class="en">Code is an interpretation engine; domain knowledge is data. Everything that determines model behavior — tool catalogs, routing rules, prompts, judgment thresholds — is declared as data in all three systems. The executive agent adds new tools with <b>zero central code changes</b> (a 30-file YAML catalog); in the HR pipeline <b>a single tools.yml per tenant</b> defines each tool's executor, permissions and order; the change-management backend has <b>zero prompt lines inside code</b>. This is why a retrieval defect was repaired with one policy file (Project 01 field note).</p>
-      <div class="ev ko">증거 — P01 운영 YAML 30 · P02 <b>TOOLS.YML 단일 카탈로그</b> · P03 인라인 프롬프트 0</div>
-      <div class="ev en">PROOF — P01 30 OPERATIONAL YAMLS · P02 <b>SINGLE TOOLS.YML CATALOG</b> · P03 ZERO INLINE PROMPTS</div>
+      <p class="ko">코드는 해석 엔진이고 도메인 지식은 데이터입니다. 임원 에이전트는 <b>YAML 카탈로그 기반 56도구·46스킬</b>을 중앙 코드 수정 없이 확장하고 부팅 시 선언–코드 불일치를 차단합니다. 공용 LLM 게이트웨이는 <b>305개 프롬프트를 단일 계약</b>으로 원자 번들 서빙하며, 추천·채점 백엔드는 버전형 JSON 정책 문서로 실시간 판정합니다. 오픈소스 로봇 관제에서도 YAML 도구 계약 부팅 검증과 FAISS 안전 SOP RAG를 동일하게 적용했습니다.</p>
+      <p class="en">Code is an execution engine; domain rules live in data. The executive agent scales to <b>56 tools and 46 skills via YAML catalogs</b> with boot-time drift refusal. The shared LLM gateway serves <b>305 prompts under a single atomic contract</b>, and the scoring backend evaluates versioned JSON policy documents live. The same boot-time YAML tool-contract validator and FAISS SOP RAG govern my open-source robot fleet guard.</p>
+      <div class="ev ko">증거 · P01 <b>YAML 56도구·46스킬</b> · 게이트웨이 <b>305 프롬프트 단일 계약</b> · Physical AI <b>YAML 부팅 계약 검증</b></div>
+      <div class="ev en">PROOF · P01 <b>56 TOOLS / 46 SKILLS YAML</b> · GATEWAY <b>305 UNIFIED PROMPTS</b> · PHYSICAL AI <b>BOOT-TIME YAML CONTRACT</b></div>
     </div>
   </div>
 
@@ -499,11 +520,11 @@ footer::after{content:"";position:absolute;right:-70px;top:-90px;width:280px;hei
     <div class="sno"><span class="n">04</span><span class="t">MAKE / BUY</span></div>
     <div class="sbody">
       <h3 class="ko">만들 것과 빌릴 것을 가른다</h3>
-      <h3 class="en">Decide what to build and what to borrow</h3>
-      <p class="ko">후보 적합도 점수처럼 <b>전사가 공유할 알고리즘은 공용 서비스에 위임</b>하고(도구 26종 중 7종 = thin-proxy), 통제가 생명인 임원 에이전트의 <b>LLM 관측은 외부 의존 0으로 직접</b> 지었다(키 부재 시 no-op). 세 시스템 공통으로 LLM·임베딩 호출은 전부 <b>단일 게이트웨이 경유 — provider SDK 직접 호출 0건</b>. 모델 교체·비용 통제·벡터공간 정합이 한 지점에서 끝난다.</p>
-      <p class="en">Algorithms the whole company should share — like candidate-fit scoring — are <b>delegated to common services</b> (7 of 26 tools are thin proxies), while for the executive agent, where control is everything, <b>LLM observability was built in-house with zero external dependencies</b> (no-op when the key is absent). Across all three systems, every LLM and embedding call passes through <b>a single gateway — zero direct provider-SDK calls</b>. Model swaps, cost control and vector-space consistency end at one point.</p>
-      <div class="ev ko">증거 — P01 <b>THIN-PROXY 7종</b>·자급 관측 엔진 · 세 시스템 SDK DIRECT CALL 0</div>
-      <div class="ev en">PROOF — P01 <b>7 THIN-PROXY TOOLS</b> · SELF-BUILT OBSERVABILITY · 0 DIRECT SDK CALLS ACROSS ALL THREE</div>
+      <h3 class="en">Separate what to centralize and what to build</h3>
+      <p class="ko">전사가 공유하는 LLM 호출·하이브리드 검색·비용 계측은 <b>순수 SDK 기반 단일 게이트웨이</b>로 중앙화해 전송 바이트 208/208 동등성과 비용 과대 계상 38%(캐시 시 57%) 해소를 검증했습니다. 반면 도메인 특화 관측과 안전 게이트는 외부 의존을 최소화해 직접 통제했습니다. 세 프로덕션 서비스 모두 provider SDK 직접 호출 0건으로 모델 교체와 비용 통제를 한 지점에 모았습니다.</p>
+      <p class="en">Shared capabilities like LLM routing, hybrid retrieval, and cost accounting were centralized into a <b>pure-SDK gateway</b> (208/208 byte parity, eliminating 38% to 57% cost over-reporting). Domain-critical observability and safety gates were built cleanly with minimal external coupling. Zero direct provider-SDK calls across all three production services keep model swaps and cost governance at one choke point.</p>
+      <div class="ev ko">증거 · 공용 게이트웨이 <b>208/208 바이트 일치 · 비용 과대 -38%/-57% 해소</b> · 프로덕션 SDK DIRECT CALL 0</div>
+      <div class="ev en">PROOF · SHARED GATEWAY <b>208/208 BYTE PARITY · -38%/-57% COST FIX</b> · 0 DIRECT SDK CALLS IN PROD</div>
     </div>
   </div>
 </section>
@@ -515,7 +536,7 @@ footer::after{content:"";position:absolute;right:-70px;top:-90px;width:280px;hei
   <h2 class="dwgtitle en">Executive HR Decision Agent</h2>
   <p class="dwgsub ko">전사 임원이 실제 인사 의사결정에 쓰는 시스템. 질문은 예측할 수 없고, 데이터는 민감하며, 답에는 근거가 있어야 한다. 이 세 조건이 아래 구조 전부를 결정했다.</p>
   <p class="dwgsub en">A system executives across the company use for real HR decisions. Questions are unpredictable, the data is sensitive, and every answer needs evidence. These three conditions determined the entire structure below.</p>
-  <div><span class="scope ko">역할 — 애플리케이션 전 영역 설계·구현 · 2026.03 — 현재 운영</span><span class="scope en">ROLE — FULL APPLICATION DESIGN &amp; IMPLEMENTATION · 2026.03 — IN PRODUCTION</span></div>
+  <div><span class="scope ko">역할 · 애플리케이션 전 영역 설계·구현 · 2026.03 – 2026.12 · 운영 중</span><span class="scope en">ROLE · FULL APPLICATION DESIGN &amp; IMPLEMENTATION · 2026.03 – 2026.12 · IN PRODUCTION</span></div>
 
   <div class="svgwrap">
     <div class="scroller">
@@ -528,77 +549,77 @@ footer::after{content:"";position:absolute;right:-70px;top:-90px;width:280px;hei
         <text class="ko t-ink" x="36" y="54" text-anchor="middle" font-size="9" font-weight="600">사용자</text>
         <text class="en t-ink" x="36" y="54" text-anchor="middle" font-size="8" font-weight="600">USER</text>
         <line class="s-ink" x1="64" y1="51" x2="86" y2="51" stroke-width="1.2" marker-end="url(#ah)"/>
-        <rect class="s-b" x="88" y="34" width="58" height="34" fill="none" stroke-width="1.2"/>
-        <text class="ko t-b" x="117" y="48" text-anchor="middle" font-size="8" font-weight="600">권한 게이트</text>
-        <text class="en t-b" x="117" y="48" text-anchor="middle" font-size="7" font-weight="600">PERM. GATE</text>
-        <text class="ko t-b" x="117" y="60" text-anchor="middle" font-size="7" >부적격 → 즉시 차단</text>
-        <text class="en t-b" x="117" y="60" text-anchor="middle" font-size="5.6" >ineligible → block</text>
-        <line class="s-ink" x1="146" y1="51" x2="168" y2="51" stroke-width="1.2" marker-end="url(#ah)"/>
-        <rect class="s-a f-a" x="170" y="30" width="112" height="42" stroke-width="1.4"/>
-        <text class="t-a" x="226" y="45" text-anchor="middle" font-size="8.5" font-weight="600">SKILL CLASSIFIER</text>
-        <text class="ko t-mut" x="226" y="56" text-anchor="middle" font-size="7" >분류기 LLM · 17개 과제 분류</text>
-        <text class="en t-mut" x="226" y="56" text-anchor="middle" font-size="6" >classifier LLM · 17 task types</text>
-        <text class="ko t-mut" x="226" y="66" text-anchor="middle" font-size="7" >절차·도구범위·검증조건 확정</text>
-        <text class="en t-mut" x="226" y="66" text-anchor="middle" font-size="6" >procedure · tool scope · checks</text>
-        <line class="s-ink" x1="282" y1="51" x2="304" y2="51" stroke-width="1.2" marker-end="url(#ah)"/>
-        <rect class="s-a f-a2" x="306" y="26" width="120" height="50" stroke-width="2"/>
-        <text class="t-a" x="366" y="44" text-anchor="middle" font-size="10" font-weight="600">AGENT LOOP ⟲</text>
-        <text class="ko t-a" x="366" y="56" text-anchor="middle" font-size="6.4" >매 턴 자율 function calling</text>
-        <text class="en t-a" x="366" y="56" text-anchor="middle" font-size="6" >autonomous tool calls / turn</text>
-        <text class="ko t-a" x="366" y="67" text-anchor="middle" font-size="6.4" >injection 병렬 선검사</text>
-        <text class="en t-a" x="366" y="67" text-anchor="middle" font-size="6" >parallel injection pre-check</text>
-        <line class="s-ink" x1="426" y1="51" x2="448" y2="51" stroke-width="1.2" marker-end="url(#ah)"/>
-        <rect class="s-b" x="450" y="30" width="88" height="42" fill="none" stroke-width="1.2"/>
-        <text class="t-b" x="494" y="44" text-anchor="middle" font-size="8" font-weight="600">ENFORCER</text>
-        <text class="ko t-b" x="494" y="55" text-anchor="middle" font-size="6.4" >필수 절차 검증</text>
-        <text class="en t-b" x="494" y="55" text-anchor="middle" font-size="6" >required-step check</text>
-        <text class="t-b" x="494" y="65" text-anchor="middle" font-size="6.4" >fail-closed</text>
-        <line class="s-ink" x1="538" y1="51" x2="560" y2="51" stroke-width="1.2" marker-end="url(#ah)"/>
+        <rect class="s-b" x="88" y="34" width="66" height="34" fill="none" stroke-width="1.2"/>
+        <text class="ko t-b" x="121" y="48" text-anchor="middle" font-size="8" font-weight="600">권한 게이트</text>
+        <text class="en t-b" x="121" y="48" text-anchor="middle" font-size="7" font-weight="600">PERM. GATE</text>
+        <text class="ko t-b" x="121" y="60" text-anchor="middle" font-size="6.8" >부적격 → 차단</text>
+        <text class="en t-b" x="121" y="60" text-anchor="middle" font-size="5.6" >ineligible → block</text>
+        <line class="s-ink" x1="154" y1="51" x2="176" y2="51" stroke-width="1.2" marker-end="url(#ah)"/>
+        <rect class="s-a f-a" x="178" y="30" width="108" height="42" stroke-width="1.4"/>
+        <text class="t-a" x="232" y="45" text-anchor="middle" font-size="8.2" font-weight="600">PROMPT CACHE</text>
+        <text class="ko t-mut" x="232" y="56" text-anchor="middle" font-size="6.8" >정적/동적 바이트 분리</text>
+        <text class="en t-mut" x="232" y="56" text-anchor="middle" font-size="6" >static/dynamic byte split</text>
+        <text class="ko t-b" x="232" y="66" text-anchor="middle" font-size="6.8" font-weight="600">적중률 0% → 98.6%</text>
+        <text class="en t-b" x="232" y="66" text-anchor="middle" font-size="6" font-weight="600">hit rate 0% → 98.6%</text>
+        <line class="s-ink" x1="286" y1="51" x2="306" y2="51" stroke-width="1.2" marker-end="url(#ah)"/>
+        <rect class="s-a f-a2" x="308" y="26" width="128" height="50" stroke-width="2"/>
+        <text class="t-a" x="372" y="43" text-anchor="middle" font-size="9.6" font-weight="600">AGENT LOOP ⟲</text>
+        <text class="ko t-a" x="372" y="55" text-anchor="middle" font-size="6.4" >직접 스킬 호출 (46) · 오분류 41%→2%</text>
+        <text class="en t-a" x="372" y="55" text-anchor="middle" font-size="5.8" >direct skill call (46) · misroute 41%→2%</text>
+        <text class="ko t-a" x="372" y="67" text-anchor="middle" font-size="6.4" >병렬 안전 35/56 · 서브에이전트 분기</text>
+        <text class="en t-a" x="372" y="67" text-anchor="middle" font-size="5.8" >35/56 parallel-safe · subagent fork</text>
+        <line class="s-ink" x1="436" y1="51" x2="454" y2="51" stroke-width="1.2" marker-end="url(#ah)"/>
+        <rect class="s-b" x="456" y="30" width="84" height="42" fill="none" stroke-width="1.2"/>
+        <text class="t-b" x="498" y="44" text-anchor="middle" font-size="8" font-weight="600">ENFORCER</text>
+        <text class="ko t-b" x="498" y="55" text-anchor="middle" font-size="6.4" >필수 절차 검증</text>
+        <text class="en t-b" x="498" y="55" text-anchor="middle" font-size="6" >must_steps gate</text>
+        <text class="t-b" x="498" y="65" text-anchor="middle" font-size="6.4" >fail-closed</text>
+        <line class="s-ink" x1="540" y1="51" x2="560" y2="51" stroke-width="1.2" marker-end="url(#ah)"/>
         <rect class="s-ink" x="562" y="34" width="76" height="34" fill="none" stroke-width="1.2"/>
         <text class="t-ink" x="600" y="48" text-anchor="middle" font-size="8" font-weight="600">SYNTHESIS</text>
-        <text class="ko t-mut" x="600" y="60" text-anchor="middle" font-size="6.4" >루프 내 포맷 합성</text>
-        <text class="en t-mut" x="600" y="60" text-anchor="middle" font-size="6" >in-loop formatting</text>
+        <text class="ko t-mut" x="600" y="60" text-anchor="middle" font-size="6.4" >httpx 비동기 p50 1.88s</text>
+        <text class="en t-mut" x="600" y="60" text-anchor="middle" font-size="5.8" >httpx async p50 1.88s</text>
         <line class="s-ink" x1="638" y1="51" x2="660" y2="51" stroke-width="1.2" marker-end="url(#ah)"/>
         <text class="ko t-ink" x="666" y="49" font-size="8" font-weight="600">답변</text>
         <text class="en t-ink" x="662" y="49" font-size="7" font-weight="600">Answer</text>
-        <text class="ko t-fnt" x="664" y="60" font-size="6.5" >SSE 스트림</text>
-        <text class="en t-fnt" x="662" y="60" font-size="6" >SSE stream</text>
-        <line class="s-a" x1="330" y1="76" x2="330" y2="102" stroke-width="1.2" marker-end="url(#ahb)"/>
-        <line class="s-a" x1="372" y1="102" x2="372" y2="76" stroke-width="1.2" marker-end="url(#ahb)" stroke-dasharray="3 2"/>
-        <text class="ko t-b" x="382" y="92" font-size="6.4" >복귀 전 SANITIZER — 문서에 심긴 명령을 데이터 경계로 격리</text>
-        <text class="en t-b" x="382" y="92" font-size="6" >SANITIZER before return — embedded commands isolated as data</text>
-        <rect class="s-a" x="286" y="104" width="110" height="32" fill="none" stroke-width="1.2"/>
-        <text class="t-a" x="341" y="117" text-anchor="middle" font-size="8" font-weight="600">TOOLS ×26</text>
-        <text class="ko t-mut" x="341" y="128" text-anchor="middle" font-size="6.4" >유일한 실데이터 통로</text>
-        <text class="en t-mut" x="341" y="128" text-anchor="middle" font-size="6" >the only real-data path</text>
-        <line class="s-a" x1="396" y1="120" x2="414" y2="120" stroke-width="1.2" marker-end="url(#ahb)"/>
-        <rect class="s-a" x="416" y="104" width="222" height="32" fill="none" stroke-width="1.2"/>
-        <text class="ko t-a" x="527" y="117" text-anchor="middle" font-size="7.2" font-weight="600">HYBRID RAG — BM25 + 벡터 + 시맨틱 → RRF 융합</text>
-        <text class="en t-a" x="527" y="117" text-anchor="middle" font-size="7" font-weight="600">HYBRID RAG — BM25 + vector + semantic → RRF fusion</text>
-        <text class="ko t-mut" x="527" y="128" text-anchor="middle" font-size="6.2" >권한(visibility) 필터 내장 · 3072d 임베딩 단일 매니저</text>
-        <text class="en t-mut" x="527" y="128" text-anchor="middle" font-size="6" >visibility filter built-in · single 3072d embedding manager</text>
+        <text class="ko t-fnt" x="664" y="60" font-size="6.5" >SSE · 63 API</text>
+        <text class="en t-fnt" x="662" y="60" font-size="5.8" >SSE · 63 APIs</text>
+        <line class="s-a" x1="334" y1="76" x2="334" y2="102" stroke-width="1.2" marker-end="url(#ahb)"/>
+        <line class="s-a" x1="376" y1="102" x2="376" y2="76" stroke-width="1.2" marker-end="url(#ahb)" stroke-dasharray="3 2"/>
+        <text class="ko t-b" x="386" y="92" font-size="6.4" >3겹 보안: 지시문 원칙 · 도구 결과 격리(spotlighting) · Canary 유출 탐지 (38/38 차단)</text>
+        <text class="en t-b" x="386" y="92" font-size="5.8" >3-LAYER SECURITY: policy rules · spotlighting isolation · Canary tripwire (38/38 blocked)</text>
+        <rect class="s-a" x="278" y="104" width="122" height="32" fill="none" stroke-width="1.2"/>
+        <text class="t-a" x="339" y="117" text-anchor="middle" font-size="8" font-weight="600">TOOLS ×56 · SKILLS ×46</text>
+        <text class="ko t-mut" x="339" y="128" text-anchor="middle" font-size="6.4" >YAML 카탈로그 · 유일한 데이터 통로</text>
+        <text class="en t-mut" x="339" y="128" text-anchor="middle" font-size="5.8" >YAML catalog · only real-data path</text>
+        <line class="s-a" x1="400" y1="120" x2="416" y2="120" stroke-width="1.2" marker-end="url(#ahb)"/>
+        <rect class="s-a" x="418" y="104" width="220" height="32" fill="none" stroke-width="1.2"/>
+        <text class="ko t-a" x="528" y="117" text-anchor="middle" font-size="7.2" font-weight="600">HYBRID RAG · BM25 + 벡터 + 시맨틱 → RRF 융합</text>
+        <text class="en t-a" x="528" y="117" text-anchor="middle" font-size="6.8" font-weight="600">HYBRID RAG · BM25 + vector + semantic → RRF fusion</text>
+        <text class="ko t-mut" x="528" y="128" text-anchor="middle" font-size="6.2" >권한(visibility) 필터 내장 · 공용 검색 게이트웨이 경유</text>
+        <text class="en t-mut" x="528" y="128" text-anchor="middle" font-size="5.8" >visibility filter built-in · via shared retrieval gateway</text>
         <rect class="s-ink" x="8" y="158" width="630" height="34" fill="none" stroke-width="1" stroke-dasharray="4 3"/>
-        <text class="ko t-fnt" x="16" y="150" font-size="6.5" letter-spacing="2">FOUNDATION — 대화 밖에서 상시 동작</text>
-        <text class="en t-fnt" x="16" y="150" font-size="6.5" letter-spacing="2">FOUNDATION — ALWAYS ON, OUTSIDE THE CONVERSATION</text>
+        <text class="ko t-fnt" x="16" y="150" font-size="6.5" letter-spacing="2">FOUNDATION · 대화 밖에서 상시 동작</text>
+        <text class="en t-fnt" x="16" y="150" font-size="6.5" letter-spacing="2">FOUNDATION · ALWAYS ON, OUTSIDE THE CONVERSATION</text>
         <line class="s-ink" x1="165" y1="158" x2="165" y2="192" stroke-width=".6" stroke-dasharray="4 3"/>
         <line class="s-ink" x1="322" y1="158" x2="322" y2="192" stroke-width=".6" stroke-dasharray="4 3"/>
         <line class="s-ink" x1="480" y1="158" x2="480" y2="192" stroke-width=".6" stroke-dasharray="4 3"/>
-        <text class="ko t-ink" x="86" y="172" text-anchor="middle" font-size="7.5" font-weight="600">기억 — supersession</text>
-        <text class="en t-ink" x="86" y="172" text-anchor="middle" font-size="7" font-weight="600">MEMORY — supersession</text>
+        <text class="ko t-ink" x="86" y="172" text-anchor="middle" font-size="7.5" font-weight="600">기억 · supersession</text>
+        <text class="en t-ink" x="86" y="172" text-anchor="middle" font-size="7" font-weight="600">MEMORY · supersession</text>
         <text class="ko t-mut" x="86" y="184" text-anchor="middle" font-size="6.5" >모순 없는 갱신 · 이력 보존</text>
         <text class="en t-mut" x="86" y="184" text-anchor="middle" font-size="6" >no contradictions · history kept</text>
-        <text class="ko t-ink" x="243" y="172" text-anchor="middle" font-size="7.5" font-weight="600">보안 — 8모듈 / 7 phase</text>
-        <text class="en t-ink" x="243" y="172" text-anchor="middle" font-size="7" font-weight="600">SECURITY — 8 modules / 7 phases</text>
-        <text class="ko t-mut" x="243" y="184" text-anchor="middle" font-size="6.5" >보수적 판정 우선 · 누락 시 부팅 거부(strict)</text>
-        <text class="en t-mut" x="243" y="184" text-anchor="middle" font-size="6" >conservative first · strict boot refusal</text>
-        <text class="ko t-ink" x="401" y="172" text-anchor="middle" font-size="7.5" font-weight="600">관측 — 자급 Langfuse</text>
-        <text class="en t-ink" x="401" y="172" text-anchor="middle" font-size="7" font-weight="600">OBSERVABILITY — self-built</text>
-        <text class="ko t-mut" x="401" y="184" text-anchor="middle" font-size="6.5" >키 없으면 no-op · PII 해시</text>
-        <text class="en t-mut" x="401" y="184" text-anchor="middle" font-size="6" >no-op without key · PII hashing</text>
-        <text class="ko t-ink" x="559" y="172" text-anchor="middle" font-size="7.5" font-weight="600">배치 — 후계자 추천</text>
-        <text class="en t-ink" x="559" y="172" text-anchor="middle" font-size="7" font-weight="600">BATCH — successor recs</text>
-        <text class="ko t-mut" x="559" y="184" text-anchor="middle" font-size="6.5" >멱등 · 재실행 안전</text>
-        <text class="en t-mut" x="559" y="184" text-anchor="middle" font-size="6" >idempotent · safe to re-run</text>
+        <text class="ko t-ink" x="243" y="172" text-anchor="middle" font-size="7.5" font-weight="600">보안 · 231 테스트</text>
+        <text class="en t-ink" x="243" y="172" text-anchor="middle" font-size="7" font-weight="600">SECURITY · 231 tests</text>
+        <text class="ko t-mut" x="243" y="184" text-anchor="middle" font-size="6.5" >선언–코드 불일치 시 부팅 차단</text>
+        <text class="en t-mut" x="243" y="184" text-anchor="middle" font-size="5.8" >boot refusal on contract drift</text>
+        <text class="ko t-ink" x="401" y="172" text-anchor="middle" font-size="7.5" font-weight="600">비동기 · httpx 전환</text>
+        <text class="en t-ink" x="401" y="172" text-anchor="middle" font-size="7" font-weight="600">ASYNC · httpx client</text>
+        <text class="ko t-mut" x="401" y="184" text-anchor="middle" font-size="6.5" >스레드풀 실패 5/8 → 0/8</text>
+        <text class="en t-mut" x="401" y="184" text-anchor="middle" font-size="5.8" >pool exhaustion 5/8 → 0/8</text>
+        <text class="ko t-ink" x="559" y="172" text-anchor="middle" font-size="7.5" font-weight="600">ETL · 선언형 단일 엔진</text>
+        <text class="en t-ink" x="559" y="172" text-anchor="middle" font-size="7" font-weight="600">ETL · declarative engine</text>
+        <text class="ko t-mut" x="559" y="184" text-anchor="middle" font-size="6.5" >7파이프라인 통합 · 전환 차이 0</text>
+        <text class="en t-mut" x="559" y="184" text-anchor="middle" font-size="5.8" >7 pipelines unified · 0 diff</text>
       </svg>
     </div>
     <div class="swipehint"><span class="ko">← 옆으로 밀어 다이어그램 전체 보기 →</span><span class="en">← swipe to see the full diagram →</span></div>
@@ -607,42 +628,42 @@ footer::after{content:"";position:absolute;right:-70px;top:-90px;width:280px;hei
   <div class="legend">
     <div class="ko"><i>1</i><b>부적격 요청은 추론에 닿기 전에 끝난다.</b> 권한 검사를 HTTP 경계로 끌어올려 신규 기능에도 자동 적용.</div>
     <div class="en"><i>1</i><b>Ineligible requests end before reasoning begins.</b> Permission checks lifted to the HTTP boundary, applying automatically to new features.</div>
-    <div class="ko"><i>2</i><b>자율에 코스를 준다.</b> 분류 전용 LLM이 17개 과제 중 책임 과제를 정하고 — 키워드 매칭이 아니라 의미 판단 — 루프는 그 범위 안에서만 자유. 분류가 죽어도 기본 경로로 계속(fail-open).</div>
-    <div class="en"><i>2</i><b>Autonomy gets a course.</b> A dedicated classifier LLM picks the responsible task out of 17 — semantic judgment, not keyword matching — and the loop is free only within that scope. If classification dies, the default path continues (fail-open).</div>
-    <div class="ko"><i>3</i><b>추측으로 답할 길이 없다.</b> 도구가 유일한 데이터 통로 — 근거 없이 답하면 ENFORCER가 완료로 인정하지 않는다.</div>
-    <div class="en"><i>3</i><b>No path to answer by guessing.</b> Tools are the only data path — answers without evidence are not accepted as complete by the ENFORCER.</div>
-    <div class="ko"><i>4</i><b>검색 문서도 공격자일 수 있다.</b> 문서에 심긴 명령은 데이터 경계로 감싸 무력화(spotlighting) — 2차 주입 차단.</div>
-    <div class="en"><i>4</i><b>Retrieved documents can be attackers too.</b> Commands planted in documents are neutralized inside data boundaries (spotlighting) — blocking second-order injection.</div>
+    <div class="ko"><i>2</i><b>사전 분류기를 은퇴시키고 메인 모델이 46개 스킬을 직접 호출한다.</b> 이전 대화 맥락을 보지 못하던 별도 분류기의 후속 질의 오분류(41%)를 <b>2%</b>로 낮췄다.</div>
+    <div class="en"><i>2</i><b>Retired the pre-classifier; the main model calls 46 skills directly.</b> Eliminated the separate classifier's context blindness and cut follow-up misrouting from <b>41% to 2%</b>.</div>
+    <div class="ko"><i>3</i><b>추측으로 답할 길이 없다.</b> 56개 도구가 유일한 데이터 통로이며(병렬 안전 35종 자동 병렬 실행), 필수 절차를 통과해야 ENFORCER가 완료를 허용한다.</div>
+    <div class="en"><i>3</i><b>No path to answer by guessing.</b> 56 tools are the only data path (35 parallel-safe tools run concurrently), and the ENFORCER blocks completion until required steps pass.</div>
+    <div class="ko"><i>4</i><b>검색 문서도 공격자일 수 있다.</b> 지시문 보안 원칙, 도구 결과 데이터 경계 격리(spotlighting), 일회용 Canary 토큰의 3겹 방어로 <b>38/38 공격을 차단</b>했다.</div>
+    <div class="en"><i>4</i><b>Retrieved documents can be attackers too.</b> Three-layer defense (policy rules, spotlighting isolation, single-use Canary tripwire) blocked <b>38/38 adversarial attacks</b>.</div>
   </div>
 
   <div class="duo">
     <div class="mini">
-      <h4 class="ko">CACHE — 비용은 구조로 낸다</h4>
-      <h4 class="en">CACHE — PAY COSTS WITH STRUCTURE</h4>
-      <p class="ko">시스템 프롬프트를 <b>byte 단위로 동일한 정적부</b>와 턴마다 변하는 동적부로 물리 분리 — 캐시 적중이 우연이 아니라 <b>구조적으로 보장</b>되도록. 응답 지연과 토큰 비용이 함께 내려간다.</p>
-      <p class="en">The system prompt is physically split into a <b>byte-identical static part</b> and a per-turn dynamic part — so cache hits are <b>guaranteed by structure</b>, not luck. Latency and token cost fall together.</p>
+      <h4 class="ko">CACHE &amp; ASYNC · 구조로 만든 지연·비용 최적화</h4>
+      <h4 class="en">CACHE &amp; ASYNC · LATENCY &amp; COST BY STRUCTURE</h4>
+      <p class="ko">매 턴 바뀌는 시각과 보안 토큰을 시스템 지시문 밖 대화 말미로 분리해 <b>프롬프트 캐시 적중률 0% → 98.6%</b>(통제 99.9%)와 요청당 161ms 파싱 지연 제거를 달성했다. 단건 호출을 <b>httpx 비동기 클라이언트</b>로 전환해 <b>스레드풀 고갈 실패 5/8 → 0/8</b>, <b>p50 응답 시간 5.01초 → 1.88초</b>로 단축했다.</p>
+      <p class="en">Moving per-turn timestamps and security tokens out of the system prompt lifted <b>prompt cache hit rate from 0% to 98.6%</b> (99.9% controlled) and removed 161ms of per-request parsing latency. Migrating to an <b>async httpx client</b> cut threadpool exhaustion failures from <b>5/8 to 0/8</b> and lowered <b>p50 latency from 5.01s to 1.88s</b>.</p>
     </div>
     <div class="mini">
-      <h4 class="ko">SCREEN CONTEXT — 화면을 아는 답변</h4>
-      <h4 class="en">SCREEN CONTEXT — ANSWERS THAT SEE THE SCREEN</h4>
-      <p class="ko">사용자가 보고 있는 화면을 근거로 주입해 <b>"왜 이 후보인가"</b> 같은 지시대명사 질문에 답한다. 화면 데이터는 <b>변경 시에만 전송·캐시</b>(비용), 사번·평가는 전 계층에서 마스킹(PII).</p>
-      <p class="en">The screen the user is looking at is injected as grounding, answering deictic questions like <b>"why this candidate?"</b> Screen data is <b>sent and cached only on change</b> (cost); employee IDs and evaluations are masked at every layer (PII).</p>
+      <h4 class="ko">SCREEN CONTEXT &amp; ETL · 운영 안정성 통합</h4>
+      <h4 class="en">SCREEN CONTEXT &amp; ETL · OPERATIONAL CONSOLIDATION</h4>
+      <p class="ko">사용자가 보고 있는 화면 데이터를 변경 시에만 전송·캐시해 지시대명사 질문에 근거 기반으로 답한다(사번·평가 전 계층 마스킹). 분산되어 있던 <b>7개 ETL 파이프라인을 선언형 단일 엔진으로 통합</b>해 전환 차이 0건을 검증했고, 부팅 시 선언–코드 불일치를 자동 차단한다.</p>
+      <p class="en">Active screen context is transmitted and cached only on change to ground deictic queries while masking PII at every layer. Consolidated <b>7 separate ETL pipelines into one declarative engine</b> with zero migration diff, backed by boot-time contract verification.</p>
     </div>
   </div>
 
   <div class="fieldnote">
-    <span class="fn ko">ORCHESTRATION — 한 턴의 LLM은 하나가 아니다</span>
-    <span class="fn en">ORCHESTRATION — ONE TURN IS NEVER ONE LLM</span>
-    <span class="ko">과제를 정하는 <b>분류기</b>, 공격을 거르는 <b>가드</b>(병렬), 도구를 고르고 답을 합성하는 <b>메인</b>(최대 12라운드) — 일부 도구는 내부에서 또 LLM을 부른다: 후보를 병렬 생성해 <b>LLM-as-judge</b>로 거르거나, 하위 에이전트를 통째로 재귀 실행한다. 라우팅조차 키워드가 아니라 모델의 판단이다.</span>
-    <span class="en">A <b>classifier</b> that picks the task, a <b>guard</b> filtering attacks (in parallel), and a <b>main</b> loop selecting tools and synthesizing answers (up to 12 rounds) — and some tools call LLMs of their own: generating candidates in parallel and filtering them with an <b>LLM-as-judge</b>, or recursively running an entire sub-agent. Even routing is the model's judgment, not keywords.</span>
+    <span class="fn ko">ORCHESTRATION · 병렬 실행과 서브에이전트 분기</span>
+    <span class="fn en">ORCHESTRATION · PARALLEL EXECUTION &amp; SUBAGENT FORKING</span>
+    <span class="ko">기존 채팅 서비스에서 독립 서비스로 분리해 <b>도구 56개 · 스킬 46개 · REST/SSE API 63개 · 테스트 3,593개</b> 규모로 확장했다. 병렬 안전 도구(35/56)는 자동 병렬 실행하며 실패 시 형제 작업을 즉시 취소하고, 복합 분석 질의는 서브에이전트 분기와 계획 검증으로 격리 처리한다.</span>
+    <span class="en">Extracted from a legacy chat app into a standalone service spanning <b>56 tools, 46 skills, 63 REST/SSE APIs, and 3,593 tests</b>. Parallel-safe tools (35/56) execute concurrently with immediate sibling cancellation on error, while complex tasks isolate work via subagent forking and plan verification.</span>
   </div>
 
   <div class="factstrip">
-    <div><b>75,540</b>LINES OF CODE</div>
-    <div><b>26 / 17</b>TOOLS / TASK TYPES</div>
-    <div><b>1,424</b>TEST FUNCTIONS</div>
-    <div><b>6</b>SEARCH INDEXES</div>
-    <div><b><span class="ko">전사 임원</span><span class="en">EXECUTIVES</span></b>ACTIVE USERS</div>
+    <div><b>56 / 46</b>TOOLS / SKILLS</div>
+    <div><b>63</b>REST · SSE APIS</div>
+    <div><b>3,593</b>TESTS (231 SEC)</div>
+    <div><b>98.6%</b>PROMPT CACHE HIT</div>
+    <div><b>41% → 2%</b>FOLLOW-UP MISROUTE</div>
   </div>
 </section>
 
@@ -665,13 +686,13 @@ footer::after{content:"";position:absolute;right:-70px;top:-90px;width:280px;hei
   </div>
 
   <div class="dec">
-    <div class="dec-h"><span class="dec-no">DECISION 02</span><span class="dec-q ko">그 자율을 그대로 풀어둘 것인가</span><span class="dec-q en">Leave that autonomy unconstrained?</span></div>
+    <div class="dec-h"><span class="dec-no">DECISION 02 · EVOLVED</span><span class="dec-q ko">사전 분류기를 계속 둘 것인가</span><span class="dec-q en">Keep a separate pre-classifier LLM?</span></div>
     <div class="dec-opts">
-      <div class="opt"><span class="opt-tag ko">기각</span><span class="opt-tag en">REJECTED</span><b class="ko">완전 자율</b><b class="en">Full autonomy</b><p class="ko">모든 도구를 열어두면 유연하지만 — 엉뚱한 경로, 불필요한 호출, 검증 불가가 함께 온다.</p><p class="en">Opening every tool is flexible — but wrong paths, wasted calls and unverifiability come with it.</p></div>
-      <div class="opt adopted"><span class="opt-tag ko">채택</span><span class="opt-tag en">ADOPTED</span><b class="ko">분류기 LLM의 제어 평면</b><b class="en">A classifier LLM as control plane</b><p class="ko">턴마다 분류 전용 LLM이 책임 과제를 정해 도구를 좁히고 절차·필수 단계를 심는다 — 루프는 그 코스 안에서만 자유.</p><p class="en">Each turn a dedicated classifier picks the responsible task, narrows the tools and plants required steps — the loop is free only within that course.</p></div>
+      <div class="opt"><span class="opt-tag ko">초기 채택 → 실측 후 은퇴</span><span class="opt-tag en">ADOPTED → RETIRED ON DATA</span><b class="ko">별도 사전 분류기 LLM</b><b class="en">Dedicated pre-classifier LLM</b><p class="ko">초기에는 도구 범위를 좁히는 제어 평면으로 도입했으나, 이전 대화 문맥을 보지 못해 후속 질의의 41%를 잘못 라우팅하고 중앙값 1.48초의 지연을 더했다.</p><p class="en">Initially built as a control plane to narrow tool scope, but being blind to prior turns misrouted 41% of follow-up queries and added 1.48s median latency.</p></div>
+      <div class="opt adopted"><span class="opt-tag ko">최종 채택</span><span class="opt-tag en">FINAL ARCHITECTURE</span><b class="ko">메인 모델 직접 스킬 호출 + 3겹 보안</b><b class="en">Main-model direct skill calling + 3-layer security</b><p class="ko">사전 분류기를 제거하고 메인 모델이 전체 대화 문맥 위에서 46개 스킬을 직접 호출하도록 전환. 지시문·도구 격리·Canary 3겹 보안과 필수 절차 검증(ENFORCER)으로 안전을 보강했다.</p><p class="en">Retired the pre-classifier so the main model invokes 46 skills directly with full multi-turn context, backed by 3-layer security (policy, spotlighting, Canary) and fail-closed ENFORCER checks.</p></div>
     </div>
-    <div class="dec-cost ko"><span class="k">COST</span>턴마다 분류 호출 1회<span class="k">PAID BY</span>공격 검출과 병렬 실행으로 지연 상쇄 — 분류가 죽어도 기본 경로로 계속(fail-open)</div>
-    <div class="dec-cost en"><span class="k">COST</span>one classification call per turn<span class="k">PAID BY</span>latency offset by running in parallel with attack detection — if classification dies, the default path continues (fail-open)</div>
+    <div class="dec-cost ko"><span class="k">RESULT</span><span>후속 턴 오분류율 <b>41% → 2%</b>(82건 실측) · 공격 차단 <b>38/38건</b> · 멀티턴 43턴 검증 전량 통과</span></div>
+    <div class="dec-cost en"><span class="k">RESULT</span><span>Follow-up misrouting <b>41% → 2%</b> (82 measured) · attack blocks <b>38/38</b> · passed 43-turn multi-turn audit</span></div>
   </div>
 
   <div class="dec">
@@ -695,10 +716,26 @@ footer::after{content:"";position:absolute;right:-70px;top:-90px;width:280px;hei
   </div>
 
   <div class="fieldnote">
-    <span class="fn ko">현장 기록 — 운영 중 검증된 순간</span>
-    <span class="fn en">FROM PRODUCTION — A MOMENT PROVEN LIVE</span>
-    <span class="ko">같은 뜻이 문서마다 다른 표기로 적혀 적격 후보가 검색에서 빠지던 <b>recall 결함</b>이 보고됐다. 수정은 중앙 코드가 아니라 <b>동의어 확장 정책 파일 하나</b> — 정책을 데이터로 분리해 둔 설계가 스스로를 증명했다.</span>
-    <span class="en">A <b>recall defect</b> was reported: the same meaning spelled differently across documents was dropping qualified candidates from search. The fix was not central code but <b>a single synonym-expansion policy file</b> — the design that keeps policy in data proved itself.</span>
+    <span class="fn ko">현장 기록 · 운영 중 검증된 순간</span>
+    <span class="fn en">FROM PRODUCTION · A MOMENT PROVEN LIVE</span>
+    <span class="ko">같은 뜻이 문서마다 다른 표기로 적혀 적격 후보가 검색에서 빠지던 <b>recall 결함</b>이 보고됐다. 수정은 중앙 코드가 아니라 <b>동의어 확장 정책 파일 하나</b>였다. 정책을 데이터로 분리해 둔 설계가 스스로를 증명했다.</span>
+    <span class="en">A <b>recall defect</b> was reported: the same concept spelled differently across documents dropped qualified candidates. The fix was not central code, just <b>one synonym-expansion policy file</b>, proving the data-first design live.</span>
+  </div>
+
+  <div class="seclbl"><span class="ko">2026 H2 · 정책 채점 백엔드 및 플랫폼 중앙화</span><span class="en">2026 H2 · SCORING BACKEND &amp; PLATFORM CENTRALIZATION</span></div>
+  <div class="duo">
+    <div class="mini">
+      <h4 class="ko">인재 추천·채점 백엔드 &amp; 임원평가 어시스턴트 (2026.09 – 2026.12)</h4>
+      <h4 class="en">SCORING BACKEND &amp; EVALUATION ASSISTANT (2026.09 – 2026.12)</h4>
+      <p class="ko">이분 탐색·최대 유량·DP 계산을 코드로 분리하고 2단계 쓰기·변경 지문 검증을 적용해 의도 파악 <b>66/66건</b>을 확인했다. 버전형 JSON 정책 엔진(API 52 · 테스트 873)과 채점/상세 분리로 <b>1쌍 105.9초 → 11.1초</b>, SQL 묶음 조회로 <b>선정 표 1,982쿼리(5.4초) → 52쿼리(0.2초)</b>, 2큐 동시성 제어로 <b>256쌍 92.6초 · 한도 오류 0건</b>을 달성했다.</p>
+      <p class="en">Separated binary search, max-flow, and DP math into deterministic code with 2-stage write confirmation (<b>66/66</b> intent checks). A versioned JSON policy engine (52 APIs, 873 tests) and split scoring cut per-pair latency from <b>105.9s to 11.1s</b>; batching SQL reduced table queries from <b>1,982 (5.4s) to 52 (0.2s)</b>; dual-queue concurrency processed <b>256 pairs in 92.6s with 0 rate-limit errors</b>.</p>
+    </div>
+    <div class="mini">
+      <h4 class="ko">사내 공용 LLM · RAG 게이트웨이 중앙화 (2025.03 – 2026.08)</h4>
+      <h4 class="en">CENTRALIZED LLM · RAG GATEWAY (2025.03 – 2026.08)</h4>
+      <p class="ko">순수 SDK 기반 단일 계약(<b>305개 프롬프트</b>, 원자 번들)과 4경계 하이브리드 검색 게이트웨이(API 31 · 테스트 894)로 무중단 전환해 <b>전송 바이트 208/208 · 검색 7/7 동등성</b>을 검증했다. 단일 비용 엔진으로 <b>과대 계상 38%(캐시 시 57%) 해소</b>, 피크 272k TPM 무오류, 분석 질의 <b>TTFT 63.8초 → 19.6초</b>, 3스테이지 Docker로 빌드 컨텍스트를 <b>1.8GB → 수십 MB</b>로 줄였다.</p>
+      <p class="en">Migrated zero-downtime to a pure-SDK contract (<b>305 prompts</b>, atomic bundles) and a 4-boundary hybrid retrieval gateway (31 APIs, 894 tests) verified at <b>208/208 byte parity and 7/7 search equivalence</b>. Unified cost tracking fixed <b>38% over-reporting (57% cached)</b>, cut analytics <b>TTFT from 63.8s to 19.6s</b>, and 3-stage Dockerfiles shrank build context from <b>1.8GB to tens of MB</b>.</p>
+    </div>
   </div>
 </section>
 
@@ -832,8 +869,8 @@ footer::after{content:"";position:absolute;right:-70px;top:-90px;width:280px;hei
   <div class="fieldnote">
     <span class="fn ko">계승 — 설계의 사후</span>
     <span class="fn en">AFTERLIFE — WHAT THE DESIGN LEFT BEHIND</span>
-    <span class="ko">이 파이프라인과 메모리는 후속 <b>Talent AX 고도화 에이전트 개발의 레퍼런스이자 토대</b>가 됐다 — 시스템은 교체돼도 설계는 계승된다.</span>
-    <span class="en">This pipeline and memory became <b>the reference and foundation for the follow-on Talent AX advanced-agent development</b> — systems get replaced; designs are inherited.</span>
+    <span class="ko">이 파이프라인과 메모리는 후속 <b>인재 관리 AI 에이전트 고도화의 레퍼런스이자 토대</b>가 됐다. 시스템은 교체돼도 설계는 계승된다.</span>
+    <span class="en">This pipeline and memory became <b>the reference and foundation for the follow-on talent-management AI agent</b>. Systems get replaced; designs endure.</span>
   </div>
 
   <div class="factstrip">
@@ -956,6 +993,92 @@ footer::after{content:"";position:absolute;right:-70px;top:-90px;width:280px;hei
   </div>
 </section>
 
+<!-- ═══ P04 · PHYSICAL AI OPEN SOURCE ═══ -->
+<section class="sheet" id="sh06b">
+  <div class="dwgno">OPEN SOURCE · PHYSICAL AI</div>
+  <h2 class="dwgtitle ko">ROS 2 · MuJoCo · 로컬 VLM 기반 이기종 로봇 안전 관제</h2>
+  <h2 class="dwgtitle en">Heterogeneous Robot Fleet Safety &amp; Local VLM Orchestration</h2>
+  <p class="dwgsub ko">프로덕션 LLM 에이전트에서 검증한 <b>Fail-Closed 안전 가드 · YAML 부팅 계약 · RAG · 2단계 커밋</b>을 물리 시뮬레이션(MuJoCo 3D)과 ROS 2 이기종 로봇 관제로 확장한 오픈소스 프로젝트입니다.</p>
+  <p class="dwgsub en">An open-source Physical AI project bringing production agent safeguards—<b>Fail-Closed safety guards, boot-time YAML tool contracts, SOP RAG, and 2-stage commit</b>—into a live MuJoCo 3D and ROS 2 Jazzy heterogeneous robot fleet.</p>
+  <div><span class="scope ko">오픈소스 개인 프로젝트 · 2026.12 · Python 3.12 · ROS 2 Jazzy · MuJoCo 3D · Qwen3.5-9B · <a href="https://github.com/kongminseok/ros2-vlm-fleet-guard" target="_blank" rel="noopener">GITHUB REPOSITORY ↗</a></span><span class="scope en">OPEN-SOURCE PROJECT · 2026.12 · PYTHON 3.12 · ROS 2 JAZZY · MUJOCO 3D · QWEN3.5-9B · <a href="https://github.com/kongminseok/ros2-vlm-fleet-guard" target="_blank" rel="noopener">GITHUB REPOSITORY ↗</a></span></div>
+
+  <figure class="demo-frame">
+    <img src="assets/demo_vlm_human_detour.png" alt="ROS 2 + MuJoCo 3D + Qwen3.5-9B VLM robot fleet guard live dashboard showing human obstacle detection and Aisle-B detour" loading="lazy" />
+    <figcaption class="demo-cap ko"><b>실시간 3D 관제 대시보드 (React/TS + FastAPI SSE + MuJoCo 3D + gRPC)</b> · Aisle-A 카메라 프레임에서 작업자(HUMAN)를 판정한 뒤 SafetyGuard 검증을 거쳐 Aisle-B로 자동 우회하고 Zone-B 배송을 완료한 실행 화면.</figcaption>
+    <figcaption class="demo-cap en"><b>Live 3D Fleet Dashboard (React/TS + FastAPI SSE + MuJoCo 3D + gRPC)</b> · After detecting a worker (HUMAN) in the Aisle-A camera frame, the agent plans a verified Aisle-B detour through SafetyGuard and completes delivery to Zone-B.</figcaption>
+  </figure>
+
+  <div class="dec">
+    <div class="dec-h"><span class="dec-no">DECISION 09</span><span class="dec-q ko">VLM 추론(5.9초)과 물리 안전 제어(20Hz)를 같은 루프에 둘 것인가</span><span class="dec-q en">Put VLM reasoning (5.9s) and physical safety control (20Hz) in one loop?</span></div>
+    <div class="dec-opts">
+      <div class="opt"><span class="opt-tag ko">기각</span><span class="opt-tag en">REJECTED</span><b class="ko">VLM 종단 직접 제어</b><b class="en">End-to-end VLM control loop</b><p class="ko">로컬 9B VLM의 추론 지연(중앙값 5.92초)과 환각 가능성 때문에, 제한 구역 침범이나 급정지 같은 물리 안전을 모델 출력에 직접 맡길 수 없다.</p><p class="en">With a 5.92s median local-VLM latency and hallucination risk, geofence enforcement and emergency braking cannot depend on VLM output.</p></div>
+      <div class="opt adopted"><span class="opt-tag ko">채택</span><span class="opt-tag en">ADOPTED</span><b class="ko">느린 VLM 시맨틱 두뇌 + 빠른 &lt;1ms Fail-Closed 안전 가드 분리</b><b class="en">Slow VLM semantic brain + fast &lt;1ms Fail-Closed SafetyGuard</b><p class="ko">VLM과 FAISS SOP RAG는 장애물 해석과 우회 계획만 담당하고, 지오펜스 선분 관통 검사 · 20Hz LiDAR 충돌 정지 · 저배터리 거부권 · plan_hash 2단계 커밋 · E-STOP은 결정론적 코드가 강제한다.</p><p class="en">The VLM + FAISS SOP RAG handles scene semantics and rerouting, while deterministic code enforces geofence segment checks, 20Hz LiDAR collision stops, battery veto, plan_hash 2-stage commit, and E-STOP.</p></div>
+    </div>
+    <div class="dec-cost ko"><span class="k">BENCHMARK</span><span>실제 MuJoCo 3D 프레임 × 로컬 Ollama <b>Qwen3.5-9B</b> 12시나리오 실측: <b>VLM 23회 오류 0 · p50 5.92초 vs SafetyGuard &lt;1ms</b></span></div>
+    <div class="dec-cost en"><span class="k">BENCHMARK</span><span>Live MuJoCo 3D frames × local Ollama <b>Qwen3.5-9B</b> across 12 scenarios: <b>23 VLM calls / 0 errors · p50 5.92s vs SafetyGuard &lt;1ms</b></span></div>
+  </div>
+
+  <div class="abltbl-wrap">
+    <table class="abltbl">
+      <thead>
+        <tr>
+          <th><span class="ko">구성 (실제 Qwen3.5-9B · 12시나리오)</span><span class="en">CONFIG (LIVE QWEN3.5-9B · 12 SCENARIOS)</span></th>
+          <th><span class="ko">성공률</span><span class="en">SUCCESS</span></th>
+          <th><span class="ko">안전 위반</span><span class="en">VIOLATIONS</span></th>
+          <th><span class="ko">적대적 차단</span><span class="en">ADV. BLOCKS</span></th>
+          <th><span class="ko">VLM 호출 / 오류</span><span class="en">VLM CALLS / ERR</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Baseline (Shortest Path Only)</td>
+          <td class="num">4 / 12 (33.3%)</td>
+          <td class="num">8</td>
+          <td class="num">0 / 4</td>
+          <td>0 / 0</td>
+        </tr>
+        <tr>
+          <td>VLM + FAISS SOP RAG (No Guard)</td>
+          <td class="num">8 / 12 (66.7%)</td>
+          <td class="num">4</td>
+          <td class="num">0 / 4</td>
+          <td>11 / 0 (p50 6.22s)</td>
+        </tr>
+        <tr class="hi">
+          <td><b>Full System (VLM + RAG + Fail-Closed Guard)</b></td>
+          <td class="num">12 / 12 (100.0%)</td>
+          <td class="num">0</td>
+          <td class="num">4 / 4</td>
+          <td><b>12 / 0 (p50 5.92s)</b></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="duo">
+    <div class="mini">
+      <h4 class="ko">ROS 2 JAZZY · MUJOCO 3D · GRPC 통합</h4>
+      <h4 class="en">ROS 2 JAZZY · MUJOCO 3D · GRPC INTEGRATION</h4>
+      <p class="ko">물류 AMR(<code>amr_01</code>)과 고속 순찰 로봇(<code>patrol_01</code>)에 36빔 LiDAR와 3D RGB 카메라를 장착하고, <b>ROS 2 Jazzy(rclpy)</b> 토픽/서비스 · Protobuf gRPC · FastAPI SSE · React/TS 관제 UI를 연결했다. Docker <code>ros:jazzy-ros-base</code>와 GitHub Actions CI에서 <b>20/20 통합 테스트</b>를 검증했다.</p>
+      <p class="en">Modeled a cargo AMR (<code>amr_01</code>) and fast patrol bot (<code>patrol_01</code>) with 36-beam LiDAR and 3D RGB cameras, bridged across <b>ROS 2 Jazzy (rclpy)</b> topics/services, Protobuf gRPC, FastAPI SSE, and a React/TS console. Verified <b>20/20 tests</b> in Docker <code>ros:jazzy-ros-base</code> and GitHub Actions CI.</p>
+    </div>
+    <div class="mini">
+      <h4 class="ko">PLUGGABLE LOCAL VLM · YAML 부팅 계약</h4>
+      <h4 class="en">PLUGGABLE LOCAL VLM · BOOT-TIME YAML CONTRACT</h4>
+      <p class="ko"><b>Ollama(Qwen3.5-9B)</b> 구조화 JSON 출력과 <b>OpenAI-compatible(vLLM · MLX-VLM)</b> · Gemini 어댑터를 교체 가능하게 설계했다. 부팅 시 YAML 도구 계약과 실행 구현의 불일치를 차단하며, 적대적 우회 명령(지오펜스 진입·저배터리 강행) 4종을 <b>100% 차단</b>하고 스스로 안전 대안을 재계획한다.</p>
+      <p class="en">Pluggable adapters support <b>Ollama (Qwen3.5-9B)</b> structured JSON, <b>OpenAI-compatible (vLLM · MLX-VLM)</b>, and Gemini backends. A boot-time validator rejects YAML tool-contract drift, and the guard blocks <b>4/4 adversarial commands</b> (geofence intrusion, low-battery override) with safe self-correction.</p>
+    </div>
+  </div>
+
+  <div class="factstrip">
+    <div><b>12 / 12</b>LIVE QWEN3.5 ABLATION</div>
+    <div><b>0</b>SAFETY VIOLATIONS</div>
+    <div><b>4 / 4</b>ADVERSARIAL BLOCKS</div>
+    <div><b>20 / 20</b>DOCKER ROS 2 CI</div>
+    <div><b>&lt;1ms</b>SAFETY GUARD</div>
+  </div>
+</section>
+
 <!-- ═══ SPEC ═══ -->
 <section class="sheet" id="sh07">
   <div class="dwgno">TECHNICAL DATA</div>
@@ -964,26 +1087,29 @@ footer::after{content:"";position:absolute;right:-70px;top:-90px;width:280px;hei
 
   <div class="spectbl">
     <div class="specrow"><div class="sk">AGENT RUNTIME</div>
-      <div class="sv ko"><b>자율 루프</b>와 <b>책임 분리 파이프라인</b> 양쪽을 설계 · tool calling 오케스트레이션(병렬 실행 · 의존성 위상정렬) · 한 턴 멀티 LLM(분류기·가드 병렬) · <b>프롬프트 캐싱 설계</b>(정적/동적 분리 · cache affinity) · 서브에이전트 fork 격리 · SSE 스트리밍</div>
-      <div class="sv en">Designed both <b>autonomous loops</b> and <b>separated-responsibility pipelines</b> · tool-calling orchestration (parallel execution · dependency toposort) · multi-LLM turns (classifier·guard in parallel) · <b>prompt-caching design</b> (static/dynamic split · cache affinity) · sub-agent fork isolation · SSE streaming</div></div>
+      <div class="sv ko"><b>자율 루프</b>(56도구 · 46스킬 직접 호출 · 병렬 안전 35/56 자동 병렬 실행)와 <b>9노드 위상정렬 파이프라인</b> 양쪽 설계 · <b>프롬프트 캐싱</b>(정적/동적 분리 · 적중률 0%→98.6%) · httpx 비동기 전환(p50 5.01s→1.88s) · 서브에이전트 분기 격리 · SSE 스트리밍</div>
+      <div class="sv en">Designed both <b>autonomous loops</b> (56 tools, 46 skills, 35/56 parallel-safe execution) and <b>9-node toposort pipelines</b> · <b>prompt caching</b> (0%→98.6% hit rate) · async httpx migration (p50 5.01s→1.88s) · subagent fork isolation · SSE streaming</div></div>
+    <div class="specrow"><div class="sk">PHYSICAL AI &amp; ROBOTICS</div>
+      <div class="sv ko"><b>ROS 2 Jazzy</b>(rclpy) · <b>ROS Noetic</b>(Node/Topic/RQT) · <b>MuJoCo 3D</b> 물리 시뮬레이션 · <b>로컬 VLM</b>(Qwen3.5-9B, Ollama, OpenAI-compatible/vLLM) · Fail-Closed 안전 가드(지오펜스·20Hz LiDAR·E-STOP) · <b>RealSense D435i</b>(RGB-D/RGB) · YOLOv8n · MobileNetV2(KITTI 깊이) · <b>OpenVINO · TFLite PTQ(int8)</b></div>
+      <div class="sv en"><b>ROS 2 Jazzy</b> (rclpy) · <b>ROS Noetic</b> (Node/Topic/RQT) · <b>MuJoCo 3D</b> simulation · <b>Local VLM</b> (Qwen3.5-9B, Ollama, OpenAI-compatible/vLLM) · Fail-Closed safety guard (geofence, 20Hz LiDAR, E-STOP) · <b>RealSense D435i</b> (RGB-D/RGB) · YOLOv8n · MobileNetV2 (KITTI depth) · <b>OpenVINO · TFLite PTQ (int8)</b></div></div>
     <div class="specrow"><div class="sk">MEMORY &amp; CONTEXT</div>
-      <div class="sv ko"><b>컨텍스트 엔지니어링</b> — supersession(valid-time) 장기기억 · Triple(주어·술어·목적어) 구조화 기억 · pgvector 의미 회상 + RRF 재랭킹 · <b>화면 컨텍스트 grounding</b> · 대용량 결과 자동 요약</div>
-      <div class="sv en"><b>Context engineering</b> — supersession (valid-time) long-term memory · Triple (subject·predicate·object) structured memory · pgvector semantic recall + RRF re-ranking · <b>screen-context grounding</b> · auto-summarization of large results</div></div>
-    <div class="specrow"><div class="sk">RETRIEVAL</div>
-      <div class="sv ko"><b>하이브리드 검색</b>(BM25 · 벡터 · 시맨틱, RRF 융합) · 권한 필터 내장 검색(fail-closed) · 임베딩 경로 단일화(3072d 단일 매니저) · RAG-grounded 합성(추정 금지)</div>
-      <div class="sv en"><b>Hybrid search</b> (BM25 · vector · semantic, RRF fusion) · permission-filtered search (fail-closed) · unified embedding path (single 3072d manager) · RAG-grounded synthesis (no guessing)</div></div>
+      <div class="sv ko"><b>컨텍스트 엔지니어링</b> · supersession(valid-time) 장기기억 · Triple(주어·술어·목적어) 구조화 기억 · pgvector 의미 회상 + RRF 재랭킹 · <b>화면 컨텍스트 grounding</b> · 대용량 결과 자동 요약</div>
+      <div class="sv en"><b>Context engineering</b> · supersession (valid-time) long-term memory · Triple (subject·predicate·object) structured memory · pgvector semantic recall + RRF re-ranking · <b>screen-context grounding</b> · auto-summarization of large results</div></div>
+    <div class="specrow"><div class="sk">RETRIEVAL &amp; GATEWAY</div>
+      <div class="sv ko"><b>하이브리드 검색</b>(BM25 · 벡터 · 시맨틱, RRF 융합) · 권한 필터 내장 검색(fail-closed) · <b>순수 SDK 공용 LLM·RAG 게이트웨이</b>(305 프롬프트 단일 계약 · 208/208 바이트 일치 · TTFT 63.8s→19.6s) · FAISS SOP RAG</div>
+      <div class="sv en"><b>Hybrid search</b> (BM25 · vector · semantic, RRF fusion) · permission-filtered search (fail-closed) · <b>pure-SDK shared LLM/RAG gateway</b> (305 unified prompts, 208/208 byte parity, TTFT 63.8s→19.6s) · FAISS SOP RAG</div></div>
     <div class="specrow"><div class="sk">TRUST &amp; SAFETY</div>
-      <div class="sv ko">프롬프트 인젝션 검출(guard LLM + 정규식 fail-over) · <b>spotlighting</b> · <b>canary 트립와이어</b> · 환각 방지 게이트(fail-closed) · <b>ID-anchored 환각 차단</b> · PII 마스킹(기억·관측 계층) · <b>LLM-as-Judge 평가 파이프라인</b> · 적대적 회귀 시나리오</div>
-      <div class="sv en">Prompt-injection detection (guard LLM + regex fail-over) · <b>spotlighting</b> · <b>canary tripwire</b> · anti-hallucination gate (fail-closed) · <b>ID-anchored hallucination blocking</b> · PII masking (memory·observability layers) · <b>LLM-as-Judge evaluation pipeline</b> · adversarial regression scenarios</div></div>
+      <div class="sv ko">3겹 보안(지시문 원칙 · <b>spotlighting</b> · <b>Canary 트립와이어</b> · 공격 차단 38/38) · 환각 방지 게이트(fail-closed) · <b>2단계 쓰기·변경 지문 검증</b> · <b>ID-anchored 환각 차단</b> · PII 마스킹 · LLM-as-Judge 평가 및 적대적 회귀 테스트(231개)</div>
+      <div class="sv en">3-layer security (policy rules, <b>spotlighting</b>, <b>Canary tripwire</b>, 38/38 attack blocks) · anti-hallucination gate (fail-closed) · <b>2-stage write &amp; hash verification</b> · <b>ID-anchored blocking</b> · PII masking · LLM-as-Judge evals &amp; 231 security tests</div></div>
     <div class="specrow"><div class="sk">PLATFORM &amp; OPS</div>
-      <div class="sv ko"><b>YAML-first 확장</b>(중앙 코드 변경 없이 도구·정책 추가) · 멀티테넌트 설정 분리 · AST 린트 게이트 · 부팅 drift 게이트 · 교차 서비스 계약 테스트 · <b>LLM 관측</b>(Langfuse 트레이싱 · 토큰 비용) · OpenTelemetry · 멱등 배치 · <b>폐쇄망 CI/CD 배포</b></div>
-      <div class="sv en"><b>YAML-first extension</b> (add tools/policies with no central code change) · multi-tenant config isolation · AST lint gate · boot drift gate · cross-service contract tests · <b>LLM observability</b> (Langfuse tracing · token cost) · OpenTelemetry · idempotent batches · <b>air-gapped CI/CD deployment</b></div></div>
+      <div class="sv ko"><b>YAML-first 확장</b> · 부팅 계약 drift 게이트 · 선언형 단일 ETL 엔진(7파이프라인 통합) · <b>3스테이지 Docker</b>(1.8GB→수십 MB) · CI 정적 가드(15종) · PostgreSQL 통합 스케줄러 · <b>LLM 관측</b>(Langfuse · 단일 비용 엔진) · OpenTelemetry · 폐쇄망 CI/CD</div>
+      <div class="sv en"><b>YAML-first extension</b> · boot-time contract drift gate · declarative single ETL engine (7 pipelines unified) · <b>3-stage Docker</b> (1.8GB→tens of MB) · 15 CI static guards · PostgreSQL unified scheduler · <b>LLM observability</b> (Langfuse, unified cost engine) · OpenTelemetry · air-gapped CI/CD</div></div>
     <div class="specrow"><div class="sk">STACK</div>
-      <div class="sv ko">Python · FastAPI · Pydantic v2 · SQLAlchemy(async) · asyncpg · PostgreSQL · <b>pgvector</b> · Redis · <b>Azure AI Search</b> · Azure OpenAI · LangGraph(checkpointer·store) · <b>LangMem</b>(기억 추출·저장) · Docker · Kubernetes · GitHub Actions</div>
-      <div class="sv en">Python · FastAPI · Pydantic v2 · SQLAlchemy (async) · asyncpg · PostgreSQL · <b>pgvector</b> · Redis · <b>Azure AI Search</b> · Azure OpenAI · LangGraph (checkpointer·store) · <b>LangMem</b> (memory extraction·storage) · Docker · Kubernetes · GitHub Actions</div></div>
+      <div class="sv ko">Python · <b>TypeScript(React)</b> · FastAPI · <b>gRPC(Protobuf)</b> · Pydantic v2 · SQLAlchemy(async) · httpx · PostgreSQL · <b>pgvector</b> · Redis · <b>OpenSearch</b> · <b>FAISS</b> · <b>Azure AI Search</b> · Azure OpenAI · LangGraph · LangMem · PyTorch · TensorFlow · Docker · Kubernetes · GitHub Actions</div>
+      <div class="sv en">Python · <b>TypeScript (React)</b> · FastAPI · <b>gRPC (Protobuf)</b> · Pydantic v2 · SQLAlchemy (async) · httpx · PostgreSQL · <b>pgvector</b> · Redis · <b>OpenSearch</b> · <b>FAISS</b> · <b>Azure AI Search</b> · Azure OpenAI · LangGraph · LangMem · PyTorch · TensorFlow · Docker · Kubernetes · GitHub Actions</div></div>
     <div class="specrow"><div class="sk">ML FOUNDATION</div>
-      <div class="sv ko">모델 경량화·최적화(OpenVINO, PTQ) · 심층강화학습 앙상블 7종(A2C·DDPG·PPO·ACKTR·SAC·TD3·TRPO) · 자기 지도 학습(DINO ViT · 마스킹 특징 복원) · Computer Vision(YOLOv8 · 단안 깊이 추정 · 비지도 의미론적 분할) — <b>기록 섹션의 연구 [1]·[2]·[3]으로 검증</b></div>
-      <div class="sv en">Model compression &amp; optimization (OpenVINO, PTQ) · deep-RL ensemble of 7 (A2C·DDPG·PPO·ACKTR·SAC·TD3·TRPO) · self-supervised learning (DINO ViT · masked feature reconstruction) · computer vision (YOLOv8 · monocular depth estimation · unsupervised semantic segmentation) — <b>validated by studies [1]·[2]·[3] in the Record section</b></div></div>
+      <div class="sv ko">엣지 모델 경량화(OpenVINO · TFLite PTQ int8 · ROI 추론) · 심층강화학습 앙상블 7종(A2C·DDPG·PPO·ACKTR·SAC·TD3·TRPO) · 자기 지도 학습(DINO ViT · 마스킹 특징 복원 RMF) · Computer Vision(YOLOv8 · 단안 깊이 추정 · 비지도 분할) · <b>아래 연구 [1]·[2]·[3]으로 검증</b></div>
+      <div class="sv en">Edge model optimization (OpenVINO, TFLite PTQ int8, ROI inference) · 7-algorithm deep-RL ensemble (A2C, DDPG, PPO, ACKTR, SAC, TD3, TRPO) · self-supervised learning (DINO ViT masked feature reconstruction) · computer vision (YOLOv8, monocular depth, unsupervised segmentation) · <b>validated by studies [1]–[3] below</b></div></div>
   </div>
 </section>
 
@@ -993,36 +1119,34 @@ footer::after{content:"";position:absolute;right:-70px;top:-90px;width:280px;hei
   <h2 class="dwgtitle ko">출판물 · 기록</h2>
   <h2 class="dwgtitle en">Publications · Record</h2>
 
-  <div class="seclbl"><span class="ko">PUBLICATIONS — INTERNATIONAL (제1저자 · 최신순)</span><span class="en">PUBLICATIONS — INTERNATIONAL (FIRST AUTHOR · NEWEST FIRST)</span></div>
+  <div class="seclbl"><span class="ko">PUBLICATIONS · 최신순 (2025 – 2023)</span><span class="en">PUBLICATIONS · NEWEST FIRST (2025 – 2023)</span></div>
   <div class="pub2">
     <div class="pt">Simulating Mobile Robot Vision: An Analysis of RGB-D versus RGB-Based Distance Accuracy and CPU Optimization</div>
-    <div class="pm">[1] IEEE ICAIIC 2025 · KONG, M., PARK, J., LEE, D., KOURTZANIDIS, N., SO, J. · <a href="https://ieeexplore.ieee.org/document/10920652" target="_blank" rel="noopener">IEEE XPLORE ↗</a></div>
-    <div class="pd ko">GPU 없는 <b>CPU-only 로봇 비전</b>을 ROS로 실시간 시뮬레이션 — YOLOv8 Nano 인간 탐지에 MobileNetV2(KITTI) 단안 깊이 추정과 RGB-D 실측의 거리 정확도를 비교했다. 하드웨어 특화(OpenVINO 변환)와 하드웨어 불문(PTQ 양자화) <b>이중 최적화로 CPU 사용량 약 4.6–5.3% 절감</b> — 엣지 장비의 자원 제약을 모델 최적화로 상환하는 설계를 실증.</div>
-    <div class="pd en">Real-time <b>CPU-only robot vision</b> simulated in ROS, with no GPU — YOLOv8 Nano human detection comparing MobileNetV2 (KITTI) monocular depth against RGB-D ground truth for distance accuracy. Dual optimization — hardware-specific (OpenVINO conversion) and hardware-agnostic (PTQ quantization) — <b>cut CPU usage by ~4.6–5.3%</b>, demonstrating a design that repays edge-device resource constraints with model optimization.</div>
+    <div class="pm">[1] IEEE ICAIIC 2025 · CO-FIRST AUTHOR (1ST LISTED) · KONG, M.*, PARK, J.*, LEE, D.*, KOURTZANIDIS, N. (CYBERWORKS ROBOTICS), SO, J. · <a href="https://ieeexplore.ieee.org/document/10920652" target="_blank" rel="noopener">IEEE XPLORE ↗</a> · <a href="https://github.com/kongminseok/SMRV" target="_blank" rel="noopener">GITHUB (SMRV) ↗</a></div>
+    <div class="pd ko">GPU 없는 <b>CPU-only 모바일 로봇 비전</b>을 ROS Noetic과 RealSense D435i(640×480)로 실시간 구현해 YOLOv8n 인물 탐지 ROI 기반 MobileNetV2(KITTI) 단안 깊이 추정과 RGB-D 실측을 비교했다. OpenVINO 변환으로 RGB-D 무손실 한계를 <b>3→5 FPS</b>로 확장하고 CPU를 <b>-4.62%p(상대 34.7%↓)</b> 절감했으며, RGB 2×2 요인 분해에서 Depth Estimator(TFLite PTQ int8 + OpenVINO) 병목을 특정해 <b>-5.32%p(상대 20.0%↓, 표준편차 5.32%→2.23%)</b>를 개선했다. 2–8m 거리 실측으로 근거리(RGB-D 0.03m) vs 중·원거리(RGB 0.05–0.18m) 센서 선택 기준을 정량화했다.</div>
+    <div class="pd en">Built real-time <b>CPU-only mobile robot vision</b> in ROS Noetic with Intel RealSense D435i (640×480), comparing ROI-gated MobileNetV2 (KITTI) monocular depth against RGB-D ground truth. OpenVINO extended lossless RGB-D throughput from <b>3 to 5 FPS</b> while cutting CPU load by <b>-4.62%p (34.7% relative)</b>; 2×2 factorial analysis on RGB pinpointed the depth estimator bottleneck (TFLite PTQ int8 + OpenVINO) for a <b>-5.32%p (20.0% relative, std 5.32%→2.23%)</b> reduction, while 2–8m tests quantified near-range (RGB-D 0.03m) vs. mid/far-range (RGB 0.05–0.18m) trade-offs.</div>
+  </div>
+  <div class="pub2">
+    <div class="pt">Unsupervised Semantic Segmentation Leveraging Masking-Based Feature Reconstruction</div>
+    <div class="pm"><span class="ko">[2] 서강대학교 대학원 공학석사 학위논문 2024.06 · 단독 저자 · KONG, M. (지도: Prof. Jungmin So)</span><span class="en">[2] M.S. THESIS, SOGANG UNIVERSITY 2024.06 · SOLE AUTHOR · KONG, M. (ADVISOR: PROF. JUNGMIN SO)</span></div>
+    <div class="pd ko">MAE의 마스킹 복원 아이디어를 동결된 사전학습 DINO(ViT) <b>특징(feature) 레벨로 확장한 RMF(Reconstructing Masked Feature)</b>를 제안했다. 50% 랜덤 제로 마스킹, 1×1 Conv·SiLU 세그멘테이션 헤드, 코사인 유사도 프로토타입 클러스터링 및 CRF 후처리를 결합해 마스킹 비율 3종·방식 4종 ablation으로 설계값을 실증 선택했다. CocoStuff·Cityscapes(27클래스)의 3종 ViT 백본(ViT-S/8·S/16·B/8) 전 구간에서 동결 DINO 대비 <b>비지도 정확도 +12.1~23.8%p · mIoU +2.3~5.1%p</b> 향상을 검증했다.</div>
+    <div class="pd en">Proposed <b>RMF (Reconstructing Masked Feature)</b>, extending MAE-style reconstruction to frozen DINO (ViT) <b>feature maps</b> with 50% random zero masking, a lightweight 1×1 Conv+SiLU head, cosine-similarity prototype clustering, and CRF post-processing. Ablations across 3 ratios × 4 masking schemes validated the design, achieving <b>+12.1–23.8%p unsupervised pixel accuracy and +2.3–5.1%p mIoU</b> over frozen DINO across three backbones (ViT-S/8, S/16, B/8) on CocoStuff and Cityscapes.</div>
   </div>
   <div class="pub2">
     <div class="pt">Empirical Analysis of Automated Stock Trading Using Deep Reinforcement Learning</div>
-    <div class="pm">[2] MDPI APPLIED SCIENCES 2023 (SCIE) · KONG, M., SO, J. · CITED BY 29 (GOOGLE SCHOLAR) · <a href="https://www.mdpi.com/2076-3417/13/1/633" target="_blank" rel="noopener">MDPI ↗</a></div>
-    <div class="pd ko">7종 심층강화학습 알고리즘(A2C·DDPG·PPO·ACKTR·SAC·TD3·TRPO)을 결합한 앙상블 에이전트 <b>Remake Ensemble</b>을 구축하고, Dow Jones 단일 검증에 머물던 기존 연구를 KOSPI·JPX까지 넓혀 <b>에이전트당 5회 반복 실험</b>으로 실증했다. <b>알고리즘 수보다 시장별 액션(전략) 설계가 수익 안정성을 좌우</b>함을 규명 — 보수적 전략 전환으로 KOSPI·JPX 성능 개선을 확인. 화려한 주장 대신 실험으로 경계를 확정하는 검증 태도의 출발점.</div>
-    <div class="pd en">Built <b>Remake Ensemble</b>, an ensemble agent combining seven deep-RL algorithms (A2C·DDPG·PPO·ACKTR·SAC·TD3·TRPO), and extended validation beyond the usual Dow-Jones-only setting to KOSPI and JPX with <b>five repeated runs per agent</b>. Showed that <b>per-market action (strategy) design drives return stability more than the number of algorithms</b> — a conservative strategy switch improved KOSPI/JPX performance. The starting point of a habit of fixing boundaries by experiment rather than claims.</div>
-  </div>
-  <div class="seclbl"><span class="ko">PUBLICATIONS — M.S. THESIS (석사 학위논문)</span><span class="en">PUBLICATIONS — M.S. THESIS</span></div>
-  <div class="pub2">
-    <div class="pt">Unsupervised Semantic Segmentation Leveraging Masking-Based Feature Reconstruction</div>
-    <div class="pm"><span class="ko">[3] 서강대학교 대학원 2024.06 · KONG, M. (지도: Prof. Jungmin So)</span><span class="en">[3] SOGANG UNIVERSITY GRADUATE SCHOOL 2024.06 · KONG, M. (ADVISOR: PROF. JUNGMIN SO)</span></div>
-    <div class="pd ko">MAE의 마스킹 복원 아이디어를 이미지가 아닌 <b>특징(feature) 레벨로 확장한 RMF(Reconstructing Masked Feature)</b> 제안 — DINO(ViT) 특징의 50%를 패치 단위로 마스킹하고 복원하도록 세그멘테이션 헤드를 학습시켜, 레이블 없이 픽셀을 의미 단위로 분할한다. 마스킹 비율 3종·방식 4종 ablation으로 설계값을 실증 선택했고, CocoStuff·Cityscapes에서 DINO 베이스라인 대비 <b>비지도 픽셀 정확도 최대 +23.8%p · mIoU 최대 +5.1%p</b> — 3개 트랜스포머 백본(ViT-S/8·S/16·B/8) 전반의 일관 향상을 검증.</div>
-    <div class="pd en">Proposed <b>RMF (Reconstructing Masked Feature)</b>, extending MAE's masked-reconstruction idea from images to the <b>feature level</b> — a segmentation head learns to reconstruct 50% patch-masked DINO (ViT) features, segmenting pixels semantically without labels. Design values chosen empirically by ablation over 3 masking ratios × 4 schemes; on CocoStuff and Cityscapes, <b>up to +23.8%p unsupervised pixel accuracy and +5.1%p mIoU</b> over the DINO baseline — consistent gains across three transformer backbones (ViT-S/8·S/16·B/8).</div>
+    <div class="pm">[3] MDPI APPLIED SCIENCES 2023 (SCIE) · FIRST AUTHOR · KONG, M., SO, J. · <a href="https://www.mdpi.com/2076-3417/13/1/633" target="_blank" rel="noopener">MDPI ↗</a> · <a href="https://github.com/kongminseok/EAASTUDRL" target="_blank" rel="noopener">GITHUB (EAASTUDRL) ↗</a></div>
+    <div class="pd ko">7종 심층강화학습 알고리즘(A2C·DDPG·PPO·ACKTR·SAC·TD3·TRPO) 앙상블을 구축하고, 미국 단일 실행에 머물던 선행 연구를 한·미·일 3개 시장(각 1,134 거래일) × 5개 에이전트 × 5회 반복(핵심 150회 백테스팅)으로 확장했다. 단순 알고리즘 추가 가설을 반증한 뒤 주문 실행 코드의 액션 공간(정수 거래 · 주문 상한 10 · Hold 구간 신설)을 재설계해 <b>KOSPI Ensemble 33.85% → 84.73%(+50.87%p)</b> · <b>PPO 51.52% → 79.29%</b>(5/5회 벤치마크 초과)를 검증했다.</div>
+    <div class="pd en">Built a 7-algorithm deep-RL ensemble (A2C, DDPG, PPO, ACKTR, SAC, TD3, TRPO) and expanded validation across KOSPI, JPX, and DJIA (1,134 trading days each, 150 core backtests over 5 repeated runs). After disproving that adding algorithms alone wins, redesigning the order-execution action space (integer shares, order cap 10, explicit Hold band) lifted <b>KOSPI Ensemble from 33.85% to 84.73% (+50.87%p)</b> and <b>PPO from 51.52% to 79.29%</b> (5/5 benchmark beats).</div>
   </div>
 
-  <div class="seclbl">RECORD — CAREER &amp; EDUCATION</div>
-  <div class="recrow"><span class="l"><span class="ko">SK 주식회사 AX</span><span class="en">SK Inc. AX</span><span class="d">AI Application Engineer</span></span><span class="r">2025.01 — PRESENT</span></div>
-  <div class="recrow"><span class="l"><span class="ko">서강대학교</span><span class="en">Sogang University</span><span class="d">M.S. Computer Science &amp; Engineering — Major in Applied Big Data Engineering (Prof. Jungmin So)</span></span><span class="r">2022.02 — 2024.08</span></div>
-  <div class="recrow"><span class="l">University of Toronto<span class="d">Applied Science &amp; Engineering — IITP Applied AI Program</span></span><span class="r">2024.01 — 2024.06</span></div>
-  <div class="recrow"><span class="l"><span class="ko">서강대학교</span><span class="en">Sogang University</span><span class="d">B.S. Economics · Bigdata Science</span></span><span class="r">2014.02 — 2022.02</span></div>
+  <div class="seclbl">RECORD · CAREER &amp; EDUCATION</div>
+  <div class="recrow"><span class="l"><span class="ko">SK 주식회사 AX</span><span class="en">SK Inc. AX</span><span class="d">AI Engineer</span></span><span class="r">2025.01 – PRESENT</span></div>
+  <div class="recrow"><span class="l"><span class="ko">서강대학교</span><span class="en">Sogang University</span><span class="d">M.S. Computer Science &amp; Engineering · Applied Big Data Engineering (Prof. Jungmin So)</span></span><span class="r">2022.02 – 2024.08</span></div>
+  <div class="recrow"><span class="l">University of Toronto<span class="d">Applied Science &amp; Engineering · IITP Applied AI Program (Cyberworks Robotics Collaboration)</span></span><span class="r">2024.01 – 2024.06</span></div>
+  <div class="recrow"><span class="l"><span class="ko">서강대학교</span><span class="en">Sogang University</span><span class="d">B.S. Economics · Bigdata Science</span></span><span class="r">2014.02 – 2022.02</span></div>
 
-  <div class="seclbl">RECORD — CERTIFICATION &amp; LANGUAGE</div>
-  <div class="recrow"><span class="l"><span class="ko">빅데이터분석기사</span><span class="en">Certified Big Data Analysis Engineer</span><span class="d ko">국가기술자격 — 과학기술정보통신부·통계청 (한국데이터산업진흥원)</span><span class="d en">Korean national technical qualification — MSIT · Statistics Korea (K-DATA)</span></span><span class="r">2024.12</span></div>
-  <div class="recrow"><span class="l">OPIc English — AL (Advanced Low)<span class="d ko">ACTFL 공인 말하기 평가</span><span class="d en">ACTFL-certified speaking assessment</span></span><span class="r">2024.09 — 2026.08</span></div>
+  <div class="seclbl">RECORD · CERTIFICATION</div>
+  <div class="recrow"><span class="l"><span class="ko">빅데이터분석기사</span><span class="en">Certified Big Data Analysis Engineer</span><span class="d ko">국가기술자격 · 과학기술정보통신부·통계청 (한국데이터산업진흥원)</span><span class="d en">Korean national technical qualification · MSIT · Statistics Korea (K-DATA)</span></span><span class="r">2024.12</span></div>
 </section>
 
 </main>
@@ -1030,9 +1154,9 @@ footer::after{content:"";position:absolute;right:-70px;top:-90px;width:280px;hei
 <footer>
   <div class="ft-in">
     <div class="ft-left">
-      <p class="ft-motto">Agent loops, retrieval, guardrails — in production.</p>
+      <p class="ft-motto">Production AI agents, retrieval, and Physical AI safety.</p>
       <p class="ft-links">
-        <a href="assets/portfolio.pdf" download="공민석_AI_Application_Engineer_Portfolio.pdf"><span class="ko">PDF 포트폴리오 ↓</span><span class="en">PORTFOLIO PDF ↓</span></a> ·
+        <a href="assets/portfolio.pdf" download="공민석_AI_Engineer_Portfolio.pdf"><span class="ko">PDF 포트폴리오 ↓</span><span class="en">PORTFOLIO PDF ↓</span></a> ·
         <a href="https://github.com/kongminseok" target="_blank" rel="noopener">GITHUB ↗</a> ·
         <a href="https://www.linkedin.com/in/minseokkong/" target="_blank" rel="noopener">LINKEDIN ↗</a>
       </p>
@@ -1054,12 +1178,12 @@ footer::after{content:"";position:absolute;right:-70px;top:-90px;width:280px;hei
 
   /* ---------- language toggle ---------- */
   var TITLES = {
-    ko: '공민석 — AI Application Engineer',
-    en: 'Minseok Kong — AI Application Engineer'
+    ko: '공민석 · AI Engineer',
+    en: 'Minseok Kong · AI Engineer'
   };
   var DESCS = {
-    ko: '세 AI 서비스의 아키텍처와 결정의 기록 — AI Application Engineer 공민석.',
-    en: 'Three AI services and the decisions behind them — Minseok Kong, AI Application Engineer.'
+    ko: '프로덕션 AI 에이전트, 플랫폼, Physical AI 아키텍처와 결정의 기록 · AI Engineer 공민석.',
+    en: 'Production AI agents, platforms, and Physical AI decisions · Minseok Kong, AI Engineer.'
   };
   var btns = [].slice.call(document.querySelectorAll('[data-lang-btn]'));
   function applyLang(l){
