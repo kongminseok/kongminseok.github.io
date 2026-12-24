@@ -1,1170 +1,1305 @@
 <!DOCTYPE html>
-<html lang="ko" data-lang="ko">
+<html lang="ko" data-lang="ko" data-theme="light">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>공민석 · AI Engineer</title>
-<meta name="description" content="프로덕션 AI 에이전트, 플랫폼, Physical AI 아키텍처와 결정의 기록 · AI Engineer 공민석." />
+<meta name="description" content="AI Engineer 공민석 포트폴리오. 프로덕션 LLM 에이전트, 사내 공용 LLM·RAG 플랫폼, ROS 2·MuJoCo·로컬 VLM 기반 Physical AI 관제 및 로봇 비전·강화학습 연구." />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="공민석 · AI Engineer" />
-<meta property="og:description" content="프로덕션 AI 에이전트, 플랫폼, Physical AI 아키텍처와 결정의 기록." />
+<meta property="og:description" content="프로덕션 LLM 에이전트, 사내 AI 플랫폼, Physical AI 로봇 관제 및 로봇 비전·강화학습 연구." />
 <meta property="og:url" content="https://kongminseok.github.io/" />
 <meta property="og:image" content="https://kongminseok.github.io/assets/minseok.png" />
 <meta name="twitter:card" content="summary" />
-<meta name="theme-color" content="#fbfbfa" />
+<meta name="theme-color" content="#f9fafb" />
 <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 <link rel="canonical" href="https://kongminseok.github.io/" />
 <script>
 (function(){try{
   var qs = new URLSearchParams(location.search);
-  /* language — default ko; ?lang= wins, then the visitor's saved choice */
   var q = qs.get('lang');
   var l = (q === 'en' || q === 'ko') ? q : localStorage.getItem('lang');
   if(l !== 'en' && l !== 'ko') l = 'ko';
   document.documentElement.setAttribute('data-lang', l);
   document.documentElement.lang = l;
-  /* theme — default light; ?theme= is test-only (never persisted), then saved choice */
   var tq = qs.get('theme');
   var t = (tq === 'light' || tq === 'dark') ? tq : localStorage.getItem('theme');
   if(t !== 'light' && t !== 'dark') t = 'light';
   document.documentElement.setAttribute('data-theme', t);
-  /* nofx — test hook: disables reveal & orbit animation for screenshots/PDF */
   if(qs.get('nofx')) document.documentElement.setAttribute('data-nofx','');
 }catch(e){}})();
 </script>
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 <style>
-/* ═══ tokens ═══ */
 :root{
-  --bg:#fbfbfa; --panel:#ffffff; --panel-2:#f6f5f2;
-  --border:#e7e5e2; --border-2:#d8d5d0;
-  --ink:#14171d; --body:#3d434f; --sub:#5f6570; --meta:#6b7184;
-  --acc1:#7360ea; --acc1-text:#5b48d6; --acc1-soft:rgba(115,96,234,.07); --acc1-soft2:rgba(115,96,234,.13);
-  --acc2:#1fa396; --acc2-text:#137a70; --acc2-soft:rgba(31,163,150,.08);
-  --grad:linear-gradient(90deg,#7360ea,#1fa396);
-  --wash-a:rgba(115,96,234,.09); --wash-b:rgba(31,163,150,.07);
-  --o1:rgba(20,23,29,.10); --o2:rgba(20,23,29,.15);
-  --chip-bg:#5b48d6; --chip-fg:#ffffff;
-  --shadow:0 12px 40px rgba(20,23,29,.07);
-  --nav-bg:rgba(251,251,250,.86); --sel:rgba(115,96,234,.18);
-  --f-body:"Pretendard",-apple-system,"Apple SD Gothic Neo",sans-serif;
-  --f-disp:Georgia,"Noto Serif KR","Times New Roman",serif;
-  --f-label:"Pretendard","Helvetica Neue",Helvetica,Arial,sans-serif;
-  --r-lg:18px; --r-md:12px; --r-sm:8px;
+  --bg:#f9fafb;
+  --surface:#ffffff;
+  --surface-2:#f3f5f8;
+  --border:#e2e7ee;
+  --border-strong:#cbd5e1;
+  --navy:#0f2942;
+  --accent:#1e4e79;
+  --accent-soft:#eef4fa;
+  --accent-border:#c5d9ec;
+  --verified:#0f766e;
+  --verified-soft:#ecfdf5;
+  --ink:#111827;
+  --body:#27303c;
+  --sub:#525f70;
+  --muted:#6c7888;
+  --nav-bg:rgba(249,250,251,.9);
+  --sel:rgba(30,78,121,.15);
+  --f-sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --r-md:8px;
+  --r-sm:6px;
 }
 :root[data-theme="dark"]{
-  --bg:#0d1016; --panel:#12161e; --panel-2:#171c26;
-  --border:#262d38; --border-2:#3d444d;
-  --ink:#f3f4f6; --body:#c6cbd4; --sub:#a9b0bc; --meta:#8a919f;
-  --acc1:#8d7cf6; --acc1-text:#8d7cf6; --acc1-soft:rgba(141,124,246,.12); --acc1-soft2:rgba(141,124,246,.20);
-  --acc2:#3ecfc4; --acc2-text:#3ecfc4; --acc2-soft:rgba(62,207,196,.10);
-  --grad:linear-gradient(90deg,#8d7cf6,#3ecfc4);
-  --wash-a:rgba(141,124,246,.16); --wash-b:rgba(62,207,196,.10);
-  --o1:rgba(255,255,255,.11); --o2:rgba(255,255,255,.16);
-  --chip-bg:#8d7cf6; --chip-fg:#0d1016;
-  --shadow:0 14px 44px rgba(0,0,0,.45);
-  --nav-bg:rgba(13,16,22,.82); --sel:rgba(141,124,246,.28);
+  --bg:#0b0f15;
+  --surface:#111823;
+  --surface-2:#16202e;
+  --border:#223042;
+  --border-strong:#32445c;
+  --navy:#f1f5f9;
+  --accent:#60a5fa;
+  --accent-soft:rgba(59,130,246,.12);
+  --accent-border:rgba(96,165,250,.32);
+  --verified:#34d399;
+  --verified-soft:rgba(16,185,129,.12);
+  --ink:#f8fafc;
+  --body:#cbd5e1;
+  --sub:#94a3b8;
+  --muted:#64748b;
+  --nav-bg:rgba(11,15,21,.88);
+  --sel:rgba(96,165,250,.24);
 }
-/* ═══ base ═══ */
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--body);font-family:var(--f-body);
-  font-size:15px;letter-spacing:-.005em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
-  transition:opacity .18s ease,background .25s ease}
+body{
+  background:var(--bg);
+  color:var(--body);
+  font-family:var(--f-sans);
+  font-size:15px;
+  line-height:1.72;
+  letter-spacing:-.01em;
+  word-break:keep-all;
+  font-variant-numeric:tabular-nums;
+  -webkit-font-smoothing:antialiased;
+  transition:opacity .15s ease,background-color .2s ease;
+}
 body.langfade{opacity:0}
 a{color:inherit}
-:focus-visible{outline:2px solid var(--acc1);outline-offset:3px;border-radius:2px}
+img{max-width:100%;display:block}
+code{
+  font-family:var(--f-mono);
+  font-size:.86em;
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  border-radius:4px;
+  padding:1px 5px;
+  color:var(--ink);
+}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
 ::selection{background:var(--sel)}
-img{max-width:100%}
 section[id]{scroll-margin-top:76px}
-.overline{font-family:var(--f-label);font-size:11.5px;font-weight:700;letter-spacing:.3em;color:var(--meta)}
 
-/* ═══ language switching ═══ */
 html[data-lang="en"] .ko{display:none !important}
 html[data-lang="ko"] .en{display:none !important}
 
-/* ═══ progress + nav ═══ */
-.progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:70;pointer-events:none}
-.progress i{display:block;height:100%;background:var(--grad);transform:scaleX(0);transform-origin:0 50%}
-.nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;gap:16px;
-  height:56px;padding:0 clamp(16px,4vw,36px);
-  background:var(--nav-bg);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--border)}
-.brand{font-family:var(--f-disp);font-size:16.5px;font-weight:600;letter-spacing:-.01em;
-  color:var(--ink);text-decoration:none;white-space:nowrap}
-.brand i{font-style:normal;color:var(--acc1)}
-.nav nav{margin-left:auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
-.nav nav::-webkit-scrollbar{display:none}
-.nav nav a{font-family:var(--f-label);font-size:10.5px;font-weight:700;letter-spacing:.14em;
-  color:var(--meta);text-decoration:none;padding:9px 10px 10px;white-space:nowrap;transition:color .15s}
-.nav nav a:hover{color:var(--acc1-text)}
-.nav nav a.on{color:var(--acc1-text);
-  background:var(--grad) left bottom/100% 2px no-repeat}
-.langsw{flex:none;display:flex;border:1px solid var(--border-2);border-radius:999px;overflow:hidden}
-.langsw button{appearance:none;border:0;background:transparent;cursor:pointer;
-  font-family:var(--f-label);font-size:10px;font-weight:700;letter-spacing:.1em;
-  color:var(--meta);padding:7px 11px;transition:color .15s,background .15s}
-.langsw button:hover{color:var(--acc1-text)}
-.langsw button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
-#themesw{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--border-2);
-  background:transparent;color:var(--sub);cursor:pointer;display:grid;place-items:center;
-  transition:color .15s,border-color .15s}
-#themesw:hover{color:var(--acc1-text);border-color:var(--acc1)}
-#themesw svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* Scroll progress */
+.progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:80;pointer-events:none}
+.progress i{display:block;height:100%;background:var(--accent);transform:scaleX(0);transform-origin:0 50%}
+
+/* Sticky Header */
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:70;
+  height:56px;overflow:hidden;
+  background:var(--nav-bg);
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+}
+.topbar-in{
+  max-width:1080px;width:100%;height:100%;margin:0 auto;
+  padding:0 clamp(14px,4vw,36px);
+  display:flex;align-items:center;gap:14px;overflow:hidden;
+}
+.brand{
+  display:flex;align-items:baseline;gap:8px;
+  text-decoration:none;white-space:nowrap;
+}
+.brand strong{font-size:15.5px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+.brand span{font-family:var(--f-mono);font-size:11px;font-weight:500;color:var(--muted)}
+.navlinks{
+  margin-left:auto;min-width:0;display:flex;align-items:center;gap:2px;
+  overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+}
+.navlinks::-webkit-scrollbar{display:none}
+.navlinks a{
+  text-decoration:none;font-size:13px;font-weight:600;color:var(--sub);
+  padding:7px 10px;border-radius:var(--r-sm);white-space:nowrap;
+  transition:color .15s,background-color .15s;
+}
+.navlinks a:hover{color:var(--ink);background:var(--surface-2)}
+.navlinks a.on{color:var(--accent);background:var(--accent-soft)}
+.controls{flex:none;display:flex;align-items:center;gap:8px}
+.langsw{
+  display:flex;border:1px solid var(--border-strong);border-radius:var(--r-sm);overflow:hidden;
+  background:var(--surface);
+}
+.langsw button{
+  appearance:none;border:0;background:transparent;cursor:pointer;
+  font-family:var(--f-mono);font-size:11px;font-weight:600;
+  color:var(--muted);padding:5px 9px;transition:color .15s,background-color .15s;
+}
+.langsw button:hover{color:var(--ink)}
+.langsw button[aria-pressed="true"]{background:var(--navy);color:var(--bg)}
+:root[data-theme="dark"] .langsw button[aria-pressed="true"]{background:var(--accent);color:#0b0f15}
+#themesw{
+  width:32px;height:30px;border-radius:var(--r-sm);
+  border:1px solid var(--border-strong);background:var(--surface);
+  color:var(--sub);cursor:pointer;display:grid;place-items:center;
+  transition:color .15s,border-color .15s;
+}
+#themesw:hover{color:var(--accent);border-color:var(--accent)}
+#themesw svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #themesw .ic-sun{display:none}
 [data-theme="dark"] #themesw .ic-sun{display:block}
 [data-theme="dark"] #themesw .ic-moon{display:none}
 
-/* ═══ hero ═══ */
-.cover{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;
-  overflow:hidden;padding:130px clamp(20px,5vw,48px) 72px}
-.cover::before{content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(56% 72% at 78% 6%,var(--wash-a),transparent 70%),
-             radial-gradient(52% 66% at 8% 100%,var(--wash-b),transparent 70%)}
-.cv-in{position:relative;width:100%;max-width:1120px;margin:0 auto;
-  display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:56px;align-items:center}
-.cv-decl{font-family:var(--f-disp);font-size:clamp(31px,4.6vw,52px);font-weight:600;line-height:1.34;
-  letter-spacing:-.015em;color:var(--ink);margin-top:22px}
-.cv-decl em{font-style:normal;color:var(--acc1)}
-html[data-lang="en"] .cv-decl{font-size:clamp(28px,3.8vw,42px)}
-.cv-rule{width:46px;height:3px;border-radius:1.5px;background:var(--grad);margin-top:26px}
-.cv-sub{margin-top:24px;font-size:clamp(15px,1.6vw,16.5px);color:var(--sub);line-height:1.8;max-width:560px}
-.cv-name{margin-top:28px;font-size:18px;font-weight:800;color:var(--ink)}
-.cv-name .subline{display:block;font-family:var(--f-label);font-size:10.5px;font-weight:600;
-  color:var(--meta);margin-top:8px;letter-spacing:.14em}
-.orbitbox{position:relative;width:100%;aspect-ratio:1;max-width:380px;margin:0 auto}
-.orbit{position:absolute;inset:0;width:100%;height:100%}
-.orbit .o1{stroke:var(--o1);fill:none;stroke-width:1}
-.orbit .o2{stroke:var(--o2);fill:none;stroke-width:1}
-.orbit .comet{fill:none;stroke:url(#og);stroke-width:2;stroke-linecap:round;stroke-dasharray:140 891;opacity:.85}
-.orbit .dot1{fill:var(--acc1)}
-.orbit .dot2{fill:var(--acc2);opacity:.9}
-.orbit .star{opacity:.4}
-.orbit .star.s1{fill:var(--acc1)} .orbit .star.s2{fill:var(--acc2)}
-.spin,.spin2{transform-box:view-box}
-.spin{transform-origin:180px 180px;animation:orbit 60s linear infinite}
-.spin2{transform-origin:188px 172px;animation:orbitrev 90s linear infinite}
-@keyframes orbit{to{transform:rotate(360deg)}}
-@keyframes orbitrev{to{transform:rotate(-360deg)}}
-.photo{position:absolute;inset:0;display:grid;place-items:center}
-.photo img{width:148px;height:184px;object-fit:cover;border-radius:var(--r-md);
-  border:1px solid var(--border);box-shadow:var(--shadow);display:block}
-.cv-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}
-.cv-actions a{font-family:var(--f-label);font-size:10.5px;font-weight:700;letter-spacing:.12em;text-align:center;
-  text-decoration:none;padding:12px 8px;border-radius:999px;transition:filter .15s,border-color .15s,color .15s}
-.cv-actions a.pri{background:var(--ink);color:var(--bg)}
-.cv-actions a.pri:hover{filter:brightness(1.12)}
-.cv-actions a.gho{border:1px solid var(--border-2);color:var(--sub)}
-.cv-actions a.gho:hover{border-color:var(--acc1);color:var(--acc1-text)}
-.cv-contents{position:relative;max-width:1120px;margin:64px auto 0;width:100%}
-.ih{font-family:var(--f-label);font-size:11px;font-weight:700;letter-spacing:.24em;color:var(--meta);margin-bottom:8px}
-a.cv-row{text-decoration:none;display:flex;justify-content:space-between;align-items:baseline;gap:16px;
-  padding:14px 8px 14px 4px;border-bottom:1px solid var(--border);
-  transition:background .18s,border-color .18s,padding .18s}
-a.cv-row:hover{background:var(--acc1-soft);border-bottom-color:var(--acc1);padding-left:12px}
-.cv-row .l{font-size:15px;font-weight:600;color:var(--ink);min-width:0}
-.cv-row .l i{font-style:normal;font-family:var(--f-disp);font-size:14px;color:var(--acc1-text);
-  margin-right:14px;letter-spacing:.04em}
-.cv-row .r{font-size:14px;color:var(--meta);white-space:nowrap;transition:color .18s,transform .18s}
-a.cv-row:hover .r{color:var(--acc1-text);transform:translateX(3px)}
-@media (max-width:960px){
-  .cover{display:block;padding-top:120px}
-  .cv-in{grid-template-columns:1fr;gap:44px}
-  .orbitbox{max-width:320px}
+/* Page Container */
+.wrap{max-width:1080px;margin:0 auto;padding:0 clamp(18px,4vw,36px)}
+
+/* Hero */
+.hero{padding:100px 0 44px;border-bottom:1px solid var(--border)}
+.hero-grid{
+  display:grid;grid-template-columns:minmax(0,1fr) 204px;
+  gap:44px;align-items:start;
+}
+.eyebrow{
+  font-family:var(--f-mono);font-size:12px;font-weight:600;
+  color:var(--accent);letter-spacing:.06em;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.eyebrow::before{
+  content:"";width:7px;height:7px;border-radius:50%;
+  background:var(--verified);display:inline-block;
+}
+.hero h1{
+  margin-top:14px;font-size:clamp(32px,4.4vw,44px);font-weight:800;
+  color:var(--navy);line-height:1.15;letter-spacing:-.028em;
+}
+.hero h1 small{
+  font-size:.42em;font-weight:600;color:var(--muted);
+  margin-left:10px;letter-spacing:.01em;
+}
+.hero-lead{
+  margin-top:18px;font-size:15.5px;line-height:1.78;
+  color:var(--body);max-width:690px;
+}
+.hero-lead b{color:var(--ink);font-weight:700}
+.hero-actions{
+  margin-top:24px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+}
+.btn{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:13.5px;font-weight:600;text-decoration:none;
+  padding:9px 16px;border-radius:var(--r-sm);
+  transition:background-color .15s,border-color .15s,color .15s;
+}
+.btn-pri{background:var(--navy);color:#ffffff;border:1px solid var(--navy)}
+:root[data-theme="dark"] .btn-pri{background:var(--accent);color:#0b0f15;border-color:var(--accent)}
+.btn-pri:hover{opacity:.9}
+.btn-sec{background:var(--surface);color:var(--ink);border:1px solid var(--border-strong)}
+.btn-sec:hover{border-color:var(--accent);color:var(--accent)}
+
+.portrait-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r-md);padding:12px;
+}
+.portrait-card img{
+  width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top center;
+  border-radius:var(--r-sm);border:1px solid var(--border);
+}
+.portrait-meta{
+  margin-top:10px;padding-top:9px;border-top:1px solid var(--border);
+  font-family:var(--f-mono);font-size:11px;line-height:1.65;color:var(--muted);
+}
+.portrait-meta div{display:flex;justify-content:space-between;gap:8px}
+.portrait-meta strong{color:var(--ink);font-weight:600}
+
+/* 4-column summary bar */
+.summary-strip{
+  margin-top:38px;
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);
+  overflow:hidden;
+}
+.sum-cell{
+  padding:16px 18px;border-right:1px solid var(--border);
+}
+.sum-cell:last-child{border-right:none}
+.sum-val{
+  font-family:var(--f-mono);font-size:16.5px;font-weight:700;
+  color:var(--navy);line-height:1.3;
+}
+.sum-val.ok{color:var(--verified)}
+.sum-lbl{margin-top:5px;font-size:12.5px;color:var(--sub);line-height:1.45}
+
+/* Section Headers */
+.sec{padding:64px 0;border-bottom:1px solid var(--border)}
+.sec:last-of-type{border-bottom:none}
+.sec-head{
+  display:flex;justify-content:space-between;align-items:baseline;
+  gap:16px;flex-wrap:wrap;margin-bottom:28px;
+}
+.sec-kicker{
+  font-family:var(--f-mono);font-size:11.5px;font-weight:600;
+  color:var(--accent);letter-spacing:.08em;text-transform:uppercase;
+}
+.sec-title{
+  margin-top:4px;font-size:clamp(22px,2.8vw,27px);font-weight:800;
+  color:var(--navy);letter-spacing:-.022em;line-height:1.25;
+}
+.sec-note{font-size:13.5px;color:var(--sub);max-width:560px;line-height:1.6}
+
+/* Swiss Left-Rail Case Articles */
+.case-list{display:flex;flex-direction:column}
+.case{
+  display:grid;grid-template-columns:228px minmax(0,1fr);
+  gap:36px;padding:34px 0;border-top:1px solid var(--border);
+}
+.case:first-child{padding-top:8px;border-top:none}
+.case-rail{display:flex;flex-direction:column;gap:8px}
+.case-idx{
+  font-family:var(--f-mono);font-size:11.5px;font-weight:600;
+  color:var(--accent);letter-spacing:.06em;
+}
+.case-period{font-family:var(--f-mono);font-size:12.5px;font-weight:600;color:var(--ink)}
+.case-domain{font-size:13px;font-weight:600;color:var(--sub)}
+.metric-stack{
+  margin-top:8px;display:flex;flex-direction:column;gap:6px;
+}
+.m-badge{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--r-sm);
+  padding:7px 10px;
+}
+.m-badge strong{
+  display:block;font-family:var(--f-mono);font-size:13px;font-weight:700;
+  color:var(--verified);line-height:1.3;
+}
+.m-badge span{display:block;font-size:11.5px;color:var(--sub);margin-top:2px;line-height:1.35}
+
+.case-body,.pub-body,.oss-card,.subpanel,.diagram-box,.tbl-wrap{min-width:0;max-width:100%}
+.case-body h3{
+  font-size:19.5px;font-weight:700;color:var(--ink);
+  letter-spacing:-.018em;line-height:1.35;
+}
+.case-summary{margin-top:10px;font-size:14.8px;color:var(--sub);line-height:1.72}
+.case-points{margin-top:16px;list-style:none;display:flex;flex-direction:column;gap:10px}
+.case-points li{
+  position:relative;padding-left:15px;font-size:14.5px;
+  color:var(--body);line-height:1.72;
+}
+.case-points li::before{
+  content:"";position:absolute;left:0;top:10px;
+  width:5px;height:5px;border-radius:50%;background:var(--accent);
+}
+.case-points li b{color:var(--ink);font-weight:700}
+.num{font-family:var(--f-mono);font-weight:600;color:var(--verified);font-size:.94em}
+
+.tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+.tag{
+  font-family:var(--f-mono);font-size:11.5px;font-weight:500;
+  color:var(--sub);background:var(--surface-2);
+  border:1px solid var(--border);border-radius:4px;padding:3px 8px;
+}
+
+/* Diagrams */
+.diagram-box{
+  margin-top:18px;background:var(--surface);
+  border:1px solid var(--border);border-radius:var(--r-md);
+  padding:16px;overflow-x:auto;-webkit-overflow-scrolling:touch;
+}
+.diagram-box svg{display:block;width:100%;min-width:640px;height:auto}
+.dg text{font-family:var(--f-sans)}
+.dg .mono{font-family:var(--f-mono)}
+.dg .box{fill:var(--surface);stroke:var(--border-strong);stroke-width:1.1}
+.dg .box-hi{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4}
+.dg .box-ok{fill:var(--verified-soft);stroke:var(--verified);stroke-width:1.2}
+.dg .box-sub{fill:var(--surface-2);stroke:var(--border);stroke-width:1}
+.dg .line{stroke:var(--muted);stroke-width:1.2;fill:none}
+.dg .line-hi{stroke:var(--accent);stroke-width:1.2;fill:none}
+.dg .t-ink{fill:var(--ink)}
+.dg .t-acc{fill:var(--accent)}
+.dg .t-ok{fill:var(--verified)}
+.dg .t-sub{fill:var(--sub)}
+.dg .t-mut{fill:var(--muted)}
+.dg .arr{fill:var(--muted)}
+.dg .arr-hi{fill:var(--accent)}
+
+/* Tables */
+.tbl-wrap{
+  margin-top:18px;background:var(--surface);
+  border:1px solid var(--border);border-radius:var(--r-md);overflow-x:auto;
+}
+table.dtbl{width:100%;border-collapse:collapse;font-size:13.5px}
+table.dtbl th{
+  font-family:var(--f-mono);font-size:11px;font-weight:600;
+  text-align:left;color:var(--muted);background:var(--surface-2);
+  padding:10px 14px;border-bottom:1px solid var(--border);white-space:nowrap;
+}
+table.dtbl td{
+  padding:11px 14px;border-bottom:1px solid var(--border);
+  color:var(--body);line-height:1.5;vertical-align:top;
+}
+table.dtbl tr:last-child td{border-bottom:none}
+table.dtbl td.mono{font-family:var(--f-mono);font-size:12.5px;white-space:nowrap}
+table.dtbl td.delta{font-family:var(--f-mono);font-size:12.5px;font-weight:700;color:var(--verified);white-space:nowrap}
+table.dtbl tr.row-hi td{background:var(--accent-soft);color:var(--ink);font-weight:600}
+table.dtbl tr.row-hi td.delta{color:var(--verified)}
+
+.footnote{
+  margin-top:20px;padding:12px 16px;
+  background:var(--surface-2);border-left:3px solid var(--border-strong);
+  border-radius:0 var(--r-sm) var(--r-sm) 0;
+  font-size:13px;color:var(--sub);line-height:1.6;
+}
+
+/* Open Source Flagship Card */
+.oss-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r-md);padding:28px clamp(18px,3.2vw,32px);
+}
+.oss-top{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  gap:16px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--border);
+}
+.oss-top h3{font-size:21px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+.oss-top .sub{margin-top:6px;font-size:14.5px;color:var(--sub);max-width:680px;line-height:1.68}
+.repo-btn{
+  flex:0 1 auto;max-width:100%;display:inline-flex;align-items:center;gap:6px;
+  font-family:var(--f-mono);font-size:12px;font-weight:600;
+  text-decoration:none;color:var(--accent);
+  background:var(--accent-soft);border:1px solid var(--accent-border);
+  padding:8px 14px;border-radius:var(--r-sm);transition:background-color .15s;
+  overflow-wrap:anywhere;word-break:break-word;
+}
+.repo-btn:hover{background:var(--accent);color:#ffffff}
+:root[data-theme="dark"] .repo-btn:hover{color:#0b0f15}
+
+/* Interactive 2-tab Demo Switcher */
+.demo-tabs{
+  margin-top:20px;display:flex;gap:8px;flex-wrap:wrap;
+}
+.demo-tab{
+  appearance:none;cursor:pointer;
+  font-family:var(--f-sans);font-size:13px;font-weight:600;
+  color:var(--sub);background:var(--surface-2);
+  border:1px solid var(--border);border-radius:var(--r-sm);
+  padding:7px 14px;transition:all .15s;
+}
+.demo-tab:hover{color:var(--ink);border-color:var(--border-strong)}
+.demo-tab[aria-selected="true"]{
+  color:#ffffff;background:var(--navy);border-color:var(--navy);
+}
+:root[data-theme="dark"] .demo-tab[aria-selected="true"]{
+  color:#0b0f15;background:var(--accent);border-color:var(--accent);
+}
+.demo-stage{
+  margin-top:12px;border:1px solid var(--border);border-radius:var(--r-md);
+  overflow:hidden;background:#0d1117;
+}
+.demo-panel[hidden]{display:none}
+.demo-panel img{width:100%;height:auto;display:block}
+.demo-caption{
+  background:var(--surface-2);border-top:1px solid var(--border);
+  padding:12px 16px;font-size:13.5px;color:var(--sub);line-height:1.6;
+}
+.demo-caption b{color:var(--ink);font-weight:700}
+
+.two-col{
+  margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:18px;
+}
+.subpanel{
+  background:var(--surface-2);border:1px solid var(--border);
+  border-radius:var(--r-md);padding:18px 20px;
+}
+.subpanel h4{font-size:14.5px;font-weight:700;color:var(--navy);margin-bottom:10px}
+.subpanel ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.subpanel li{
+  position:relative;padding-left:13px;font-size:13.8px;color:var(--body);line-height:1.65;
+}
+.subpanel li::before{
+  content:"";position:absolute;left:0;top:9px;
+  width:4px;height:4px;border-radius:50%;background:var(--accent);
+}
+.subpanel li b{color:var(--ink);font-weight:700}
+
+/* Research Entries */
+.pub-list{display:flex;flex-direction:column}
+.pub{
+  display:grid;grid-template-columns:228px minmax(0,1fr);
+  gap:36px;padding:28px 0;border-top:1px solid var(--border);
+}
+.pub:first-child{padding-top:8px;border-top:none}
+.pub-venue{font-family:var(--f-mono);font-size:13px;font-weight:700;color:var(--navy)}
+.pub-type{font-size:13px;color:var(--sub);margin-top:4px}
+.pub-role{
+  margin-top:6px;display:inline-block;
+  font-size:12px;font-weight:600;color:var(--accent);
+  background:var(--accent-soft);border:1px solid var(--accent-border);
+  border-radius:4px;padding:2px 8px;
+}
+.pub-links{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+.pub-links a{
+  font-family:var(--f-mono);font-size:12px;font-weight:600;
+  color:var(--accent);text-decoration:none;
+  border-bottom:1px solid var(--accent-border);padding-bottom:1px;
+}
+.pub-links a:hover{border-bottom-color:var(--accent)}
+.pub-body h3{font-size:17.5px;font-weight:700;color:var(--ink);line-height:1.42}
+.pub-authors{margin-top:6px;font-size:13px;color:var(--muted);line-height:1.5}
+.pub-body ul{margin-top:12px;list-style:none;display:flex;flex-direction:column;gap:8px}
+.pub-body li{
+  position:relative;padding-left:14px;font-size:14.2px;color:var(--body);line-height:1.7;
+}
+.pub-body li::before{
+  content:"";position:absolute;left:0;top:10px;
+  width:4px;height:4px;border-radius:50%;background:var(--accent);
+}
+.pub-body li b{color:var(--ink);font-weight:700}
+
+/* Tech Stack & Background Tables */
+.kv-table{border-top:1px solid var(--border-strong)}
+.kv-row{
+  display:grid;grid-template-columns:228px minmax(0,1fr);
+  gap:36px;padding:18px 0;border-bottom:1px solid var(--border);
+}
+.kv-k{font-size:14px;font-weight:700;color:var(--navy)}
+.kv-v{font-size:14.5px;color:var(--body);line-height:1.72}
+.kv-v b{color:var(--ink);font-weight:700}
+
+.tl-row{
+  display:grid;grid-template-columns:228px minmax(0,1fr);
+  gap:36px;padding:16px 0;border-bottom:1px solid var(--border);align-items:baseline;
+}
+.tl-date{font-family:var(--f-mono);font-size:12.5px;font-weight:600;color:var(--muted)}
+.tl-main{font-size:15px;color:var(--body);line-height:1.55}
+.tl-main strong{color:var(--ink);font-weight:700;margin-right:8px}
+.tl-main span.detail{color:var(--sub);font-size:14px}
+
+/* Footer */
+footer{
+  border-top:1px solid var(--border);
+  background:var(--surface);
+  padding:32px 0;
+}
+.ft-in{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:20px;flex-wrap:wrap;font-size:13.5px;color:var(--sub);
+}
+.ft-links{display:flex;flex-wrap:wrap;gap:16px;font-family:var(--f-mono);font-size:12.5px}
+.ft-links a{text-decoration:none;color:var(--sub)}
+.ft-links a:hover{color:var(--accent)}
+.ft-meta{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+
+/* To top */
+.totop{
+  position:fixed;right:20px;bottom:20px;z-index:60;
+  width:40px;height:40px;border-radius:var(--r-sm);
+  border:1px solid var(--border-strong);background:var(--surface);color:var(--ink);
+  font-size:15px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;
+}
+.totop.show{opacity:1;pointer-events:auto}
+.totop:hover{border-color:var(--accent);color:var(--accent)}
+
+/* Responsive */
+@media (max-width:900px){
+  .summary-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sum-cell:nth-child(2){border-right:none}
+  .sum-cell:nth-child(1),.sum-cell:nth-child(2){border-bottom:1px solid var(--border)}
+  .case,.pub,.kv-row,.tl-row{grid-template-columns:minmax(0,1fr);gap:14px}
+  .metric-stack{flex-direction:row;flex-wrap:wrap}
+  .m-badge{flex:1 1 160px}
+  .two-col{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:700px){
+  .topbar-in{gap:8px}
+  .navlinks{flex:1 1 auto;margin-left:0}
+  .navlinks a{padding:6px 7px;font-size:12px}
+  .hero{padding:84px 0 36px}
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:24px}
+  .portrait-card{max-width:220px}
+  .brand span{display:none}
 }
 @media (max-width:480px){
-  .orbit{display:none}
-  .orbitbox{aspect-ratio:auto;padding:8px 0}
-  .photo{position:static}
+  .summary-strip{grid-template-columns:minmax(0,1fr)}
+  .sum-cell{border-right:none;border-bottom:1px solid var(--border)}
+  .sum-cell:last-child{border-bottom:none}
+  .repo-btn{font-size:11px;padding:7px 10px}
 }
-
-/* ═══ panels (sections) ═══ */
-main{padding:48px clamp(14px,3vw,32px) 8px}
-.sheet{position:relative;max-width:1120px;margin:0 auto 44px;
-  background:var(--panel);border:1px solid var(--border);border-radius:var(--r-lg);
-  box-shadow:var(--shadow);padding:60px clamp(20px,4.5vw,60px) 56px}
-
-/* section header */
-.dwgno{font-family:var(--f-label);font-size:11px;font-weight:700;letter-spacing:.22em;color:var(--acc1-text)}
-h2.dwgtitle{font-family:var(--f-disp);font-size:clamp(25px,3.4vw,33px);font-weight:600;
-  letter-spacing:-.01em;line-height:1.28;color:var(--ink);margin:14px 0 0;text-wrap:balance}
-h2.dwgtitle::after{content:"";display:block;width:46px;height:3px;border-radius:1.5px;background:var(--grad);margin-top:18px}
-.dwgsub{font-size:16px;color:var(--sub);line-height:1.75;max-width:780px;margin-top:18px}
-.dwgsub b{color:var(--ink);font-weight:700}
-.scope{margin-top:18px;font-family:var(--f-label);font-size:11px;font-weight:700;letter-spacing:.14em;
-  color:var(--meta);display:inline-block;line-height:1.7}
-.scope::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;
-  background:var(--acc1);margin-right:9px;vertical-align:1.5px}
-.scope b{color:var(--acc2-text);font-weight:700}
-.scope a{color:var(--acc1-text);text-decoration:none;border-bottom:1px solid var(--acc1-soft2);font-weight:700}
-.scope a:hover{border-bottom-color:var(--acc1)}
-
-/* ═══ demo figure & ablation table ═══ */
-.demo-frame{margin:24px 0 14px;border:1px solid var(--border);border-radius:var(--r-md);
-  background:var(--panel-2);overflow:hidden;box-shadow:var(--shadow)}
-.demo-frame img{display:block;width:100%;height:auto}
-.demo-cap{padding:12px 18px;border-top:1px solid var(--border);font-size:13px;color:var(--sub);line-height:1.6}
-.demo-cap b{color:var(--ink);font-weight:700}
-.abltbl-wrap{margin-top:20px;border:1px solid var(--border);border-radius:var(--r-md);overflow-x:auto;background:var(--panel)}
-table.abltbl{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
-table.abltbl th{font-family:var(--f-label);font-size:10px;font-weight:700;letter-spacing:.12em;text-align:left;
-  color:var(--meta);background:var(--panel-2);padding:12px 14px;border-bottom:1px solid var(--border);white-space:nowrap}
-table.abltbl td{padding:12px 14px;border-bottom:1px solid var(--border);color:var(--sub);line-height:1.5}
-table.abltbl tr:last-child td{border-bottom:none}
-table.abltbl tr.hi td{background:var(--acc1-soft);color:var(--ink);font-weight:600}
-table.abltbl tr.hi td b{color:var(--acc1-text)}
-table.abltbl td.num{font-weight:700;color:var(--ink);white-space:nowrap}
-table.abltbl tr.hi td.num{color:var(--acc2-text)}
-
-/* ═══ principles ═══ */
-.std{display:flex;gap:28px;padding:28px 4px;border-top:1px solid var(--border);margin-top:0}
-.std:first-of-type{margin-top:30px}
-.std .sno{flex:none;width:84px;display:flex;flex-direction:column;gap:7px;padding-top:2px}
-.std .sno .n{font-family:var(--f-disp);font-size:27px;font-weight:600;color:var(--acc1-text)}
-.std .sno .t{font-family:var(--f-label);font-size:9px;font-weight:700;letter-spacing:.16em;color:var(--meta)}
-.std .sbody{min-width:0}
-.std h3{font-family:var(--f-disp);font-size:19.5px;font-weight:600;letter-spacing:-.01em;color:var(--ink);margin-bottom:10px}
-.std p{font-size:15px;color:var(--sub);line-height:1.76}
-.std p b{color:var(--ink);font-weight:700}
-.std .ev{margin-top:12px;font-family:var(--f-label);font-size:11px;font-weight:600;letter-spacing:.05em;
-  color:var(--meta);line-height:1.8}
-.std .ev b{color:var(--acc2-text);font-weight:700}
-@media (max-width:640px){
-  .std{flex-direction:column;gap:10px}
-  .std .sno{width:100%;flex-direction:row;align-items:baseline;gap:12px}
-  .std .sno .n{font-size:20px}
-}
-
-/* ═══ diagrams ═══ */
-.svgwrap{margin:26px 0 12px;border:1px solid var(--border);background:var(--panel-2);
-  border-radius:var(--r-md);padding:18px 16px}
-.svgwrap .scroller{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.svgwrap svg{display:block;width:100%;min-width:760px;height:auto}
-svg.dg text{font-family:var(--f-label)}
-.dg .s-ink{stroke:var(--ink);opacity:.82}
-.dg .t-ink{fill:var(--ink)}
-.dg .s-a{stroke:var(--acc1)}
-.dg .t-a{fill:var(--acc1-text)}
-.dg .s-b{stroke:var(--acc2)}
-.dg .t-b{fill:var(--acc2-text)}
-.dg .f-a{fill:var(--acc1-soft)}
-.dg .f-a2{fill:var(--acc1-soft2)}
-.dg .t-mut{fill:var(--sub)}
-.dg .t-fnt{fill:var(--meta)}
-.swipehint{display:none;font-family:var(--f-label);font-size:10px;font-weight:600;letter-spacing:.12em;color:var(--meta);margin-top:8px}
-@media (max-width:820px){.swipehint{display:block}}
-
-/* ═══ legend / duo / chips ═══ */
-.legend{display:grid;grid-template-columns:1fr 1fr;gap:12px 36px;margin-top:18px}
-.legend div{font-size:14px;color:var(--sub);line-height:1.66;padding-left:30px;position:relative}
-.legend div b{color:var(--ink);font-weight:700}
-.legend div i{position:absolute;left:0;top:2px;font-style:normal;font-family:var(--f-label);
-  font-size:10.5px;font-weight:700;color:var(--chip-fg);background:var(--chip-bg);
-  width:19px;height:19px;border-radius:50%;display:grid;place-items:center}
-@media (max-width:760px){.legend{grid-template-columns:1fr}}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
-@media (max-width:760px){.duo{grid-template-columns:1fr}}
-.mini{border:1px solid var(--border);background:var(--panel-2);border-radius:var(--r-md);padding:18px 22px}
-.mini h4{font-family:var(--f-label);font-size:10.5px;font-weight:700;letter-spacing:.13em;color:var(--acc1-text);margin-bottom:9px}
-.mini p{font-size:14px;color:var(--sub);line-height:1.68}
-.mini p b{color:var(--ink)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.chip{font-family:var(--f-label);font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--sub);
-  border:1px solid var(--border);background:var(--panel-2);border-radius:999px;padding:8px 14px}
-.chip b{color:var(--acc1-text);font-weight:700}
-
-/* ═══ decisions ═══ */
-.dec{border:1px solid var(--border);border-radius:var(--r-md);margin-top:22px;background:var(--panel);
-  overflow:hidden;transition:box-shadow .25s,border-color .25s}
-.dec:hover{box-shadow:var(--shadow);border-color:var(--border-2)}
-.dec-h{display:flex;align-items:baseline;gap:16px;padding:16px 22px;border-bottom:1px solid var(--border);flex-wrap:wrap}
-.dec-no{font-family:var(--f-label);font-size:10.5px;font-weight:700;letter-spacing:.18em;color:var(--acc1-text);white-space:nowrap}
-.dec-q{font-family:var(--f-disp);font-size:18.5px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
-.dec-opts{display:grid;grid-template-columns:1fr 1fr}
-.opt{padding:18px 22px;border-right:1px dashed var(--border);min-width:0}
-.opt:last-child{border-right:none}
-.opt-tag{display:inline-block;font-family:var(--f-label);font-size:9.5px;font-weight:700;letter-spacing:.14em;
-  color:var(--meta);border:1px solid var(--border-2);border-radius:999px;padding:4px 10px;margin-bottom:10px}
-.opt b{display:block;font-size:15.5px;font-weight:800;margin-bottom:6px;color:var(--sub)}
-.opt p{font-size:13.5px;color:var(--meta);line-height:1.64}
-.opt.adopted{background:var(--acc1-soft)}
-.opt.adopted .opt-tag{color:var(--chip-fg);background:var(--chip-bg);border-color:transparent}
-.opt.adopted b{color:var(--ink)}
-.opt.adopted p{color:var(--sub)}
-.dec-cost{display:flex;gap:8px 14px;flex-wrap:wrap;align-items:baseline;border-top:1px solid var(--border);
-  padding:13px 22px;font-size:13px;color:var(--sub);line-height:1.6}
-.dec-cost .k{font-family:var(--f-label);font-size:9.5px;font-weight:700;letter-spacing:.16em;color:var(--acc2-text);white-space:nowrap}
-@media (max-width:700px){
-  .dec-opts{grid-template-columns:1fr}
-  .opt{border-right:none;border-bottom:1px dashed var(--border)}
-  .opt:last-child{border-bottom:none}
-}
-
-/* ═══ fieldnote / factstrip ═══ */
-.fieldnote{position:relative;background:var(--acc1-soft);border-radius:var(--r-sm);
-  padding:16px 20px 16px 24px;margin-top:22px;font-size:14.5px;color:var(--body);line-height:1.72;overflow:hidden}
-.fieldnote::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--grad)}
-.fieldnote b{color:var(--ink);font-weight:700}
-.fieldnote .fn{font-family:var(--f-label);font-size:10px;font-weight:700;letter-spacing:.16em;
-  color:var(--acc1-text);display:block;margin-bottom:7px}
-.factstrip{margin-top:30px;border-top:2px solid var(--border-2);border-bottom:1px solid var(--border);
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
-.factstrip div{padding:16px 16px 14px;font-family:var(--f-label);font-size:10px;font-weight:600;
-  letter-spacing:.1em;color:var(--meta);border-left:1px solid var(--border)}
-.factstrip div:first-child{border-left:none}
-.factstrip b{display:block;font-family:var(--f-disp);font-size:24px;color:var(--ink);font-weight:600;
-  letter-spacing:0;margin-bottom:6px;font-variant-numeric:tabular-nums}
-
-/* ═══ spec / publications / record ═══ */
-.spectbl{margin-top:28px;border-top:2px solid var(--border-2)}
-.specrow{display:flex;border-bottom:1px solid var(--border)}
-.specrow .sk{flex:none;width:186px;padding:19px 18px 19px 4px;font-family:var(--f-label);font-size:10.5px;
-  font-weight:700;letter-spacing:.12em;color:var(--acc1-text);line-height:1.7}
-.specrow .sv{padding:17px 4px 17px 22px;font-size:14.5px;color:var(--sub);line-height:1.78;min-width:0}
-.specrow .sv b{color:var(--ink);font-weight:700}
-@media (max-width:700px){
-  .specrow{flex-direction:column}
-  .specrow .sk{width:100%;padding:14px 4px 0}
-  .specrow .sv{padding:8px 4px 16px}
-}
-.seclbl{font-family:var(--f-label);font-size:11px;font-weight:700;letter-spacing:.2em;color:var(--meta);
-  margin-top:36px;display:flex;align-items:center;gap:14px}
-.seclbl::before{content:"";flex:none;width:18px;height:3px;border-radius:1.5px;background:var(--grad)}
-.seclbl::after{content:"";flex:1;height:1px;background:var(--border)}
-.pub2{margin-top:14px;border:1px solid var(--border);background:var(--panel);border-radius:var(--r-md);padding:18px 22px}
-.pub2 .pt{font-size:16.5px;font-weight:700;color:var(--ink);line-height:1.5}
-.pub2 .pm{font-family:var(--f-label);font-size:11px;font-weight:600;color:var(--meta);margin-top:8px;letter-spacing:.05em;line-height:1.7}
-.pub2 .pm a{color:var(--acc1-text);text-decoration:none;border-bottom:1px solid var(--acc1-soft2);font-weight:700}
-.pub2 .pm a:hover{border-bottom-color:var(--acc1)}
-.pub2 .pd{font-size:14px;color:var(--sub);margin-top:9px;line-height:1.7}
-.pub2 .pd b{color:var(--ink);font-weight:700}
-.recrow{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 4px;border-bottom:1px solid var(--border)}
-.recrow .l{font-size:15px;font-weight:700;color:var(--ink);min-width:0}
-.recrow .l .d{color:var(--sub);font-weight:500;font-size:13.5px;margin-left:10px}
-.recrow .r{font-family:var(--f-label);font-size:11px;font-weight:600;color:var(--meta);letter-spacing:.08em;white-space:nowrap}
-@media (max-width:640px){.recrow{flex-direction:column;gap:3px;align-items:flex-start}.recrow .l .d{display:block;margin:2px 0 0}}
-
-/* ═══ footer ═══ */
-footer{position:relative;max-width:1120px;margin:0 auto 56px;overflow:hidden;
-  background:var(--panel);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow);
-  padding:48px clamp(20px,4.5vw,60px)}
-footer::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
-  background:radial-gradient(48% 84% at 86% 0%,var(--wash-a),transparent 70%),
-             radial-gradient(44% 70% at 4% 100%,var(--wash-b),transparent 70%)}
-footer::after{content:"";position:absolute;right:-70px;top:-90px;width:280px;height:280px;
-  border:1px solid var(--o2);border-radius:50%;pointer-events:none}
-.ft-in{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:36px;flex-wrap:wrap}
-.ft-motto{font-family:var(--f-disp);font-style:italic;font-size:17px;color:var(--sub)}
-.ft-links{margin-top:14px;font-family:var(--f-label);font-size:10.5px;font-weight:700;letter-spacing:.14em;color:var(--meta);line-height:2.2}
-.ft-links a{color:var(--sub);text-decoration:none;border-bottom:1px solid var(--border-2)}
-.ft-links a:hover{color:var(--acc1-text);border-bottom-color:var(--acc1)}
-.ft-copy{margin-top:10px;font-family:var(--f-label);font-size:10px;font-weight:600;letter-spacing:.14em;color:var(--meta)}
-.signbox{position:relative;border:1px solid var(--border-2);border-radius:var(--r-md);padding:16px 22px;background:var(--panel)}
-.signbox .sl{font-family:var(--f-label);font-size:9.5px;font-weight:700;color:var(--meta);letter-spacing:.18em}
-.signbox .sn{font-size:16.5px;font-weight:800;color:var(--ink);margin-top:6px}
-.signbox .sn a{font-family:var(--f-label);font-size:12px;font-weight:600;color:var(--acc1-text);text-decoration:none;margin-left:10px}
-.signbox .sn a:hover{text-decoration:underline}
-
-/* ═══ to top ═══ */
-.totop{position:fixed;right:18px;bottom:18px;z-index:55;width:44px;height:44px;border-radius:50%;
-  border:1px solid var(--border-2);background:var(--panel);color:var(--ink);
-  font-size:16px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s;box-shadow:var(--shadow)}
-.totop.show{opacity:1;pointer-events:auto}
-.totop:hover{background:var(--ink);color:var(--bg)}
-
-/* ═══ reveal ═══ */
-.rv{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
-.rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .rv{opacity:1;transform:none;transition:none}
-  .spin,.spin2{animation:none}
-  *{transition-duration:.01ms!important;animation-duration:.01ms!important}
+  *{transition-duration:.01ms !important}
 }
-[data-nofx] .rv{opacity:1;transform:none;transition:none}
-[data-nofx] .spin,[data-nofx] .spin2{animation:none}
-[data-nofx]{scroll-behavior:auto}
-@media print{.nav,.progress,.totop{display:none !important}}
+@media print{.topbar,.progress,.totop{display:none !important}}
 </style>
 </head>
 <body>
 
 <div class="progress" aria-hidden="true"><i id="pbar"></i></div>
-<header class="nav">
-  <a class="brand" href="#top">Minseok Kong<i>.</i></a>
-  <nav aria-label="Index">
-    <a href="#sh02" data-sec="sh02">PRINCIPLES</a>
-    <a href="#sh03" data-sec="sh03 sh04">PROJECT 01</a>
-    <a href="#sh05" data-sec="sh05">PROJECT 02</a>
-    <a href="#sh06" data-sec="sh06">PROJECT 03</a>
-    <a href="#sh06b" data-sec="sh06b">PHYSICAL AI</a>
-    <a href="#sh07" data-sec="sh07">TECHNICAL</a>
-    <a href="#sh08" data-sec="sh08">RECORD</a>
-  </nav>
-  <div class="langsw" role="group" aria-label="Language">
-    <button type="button" data-lang-btn="ko" aria-pressed="true">KO</button>
-    <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#overview">
+      <strong class="ko">공민석</strong><strong class="en">Minseok Kong</strong>
+      <span>AI Engineer</span>
+    </a>
+    <nav class="navlinks" aria-label="Primary navigation">
+      <a href="#overview" data-sec="overview"><span class="ko">개요</span><span class="en">Overview</span></a>
+      <a href="#work" data-sec="work"><span class="ko">실무</span><span class="en">Work</span></a>
+      <a href="#opensource" data-sec="opensource"><span class="ko">오픈소스</span><span class="en">Open Source</span></a>
+      <a href="#research" data-sec="research"><span class="ko">연구</span><span class="en">Research</span></a>
+      <a href="#stack" data-sec="stack"><span class="ko">기술 스택</span><span class="en">Stack</span></a>
+      <a href="#background" data-sec="background"><span class="ko">이력</span><span class="en">Background</span></a>
+    </nav>
+    <div class="controls">
+      <div class="langsw" role="group" aria-label="Language">
+        <button type="button" data-lang-btn="ko" aria-pressed="true">KO</button>
+        <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+      </div>
+      <button type="button" id="themesw" aria-label="테마 전환 / Toggle theme">
+        <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.6v2.3M12 19.1v2.3M2.6 12h2.3M19.1 12h2.3M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg>
+        <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.2A8.2 8.2 0 1 1 10.8 3.4a6.6 6.6 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
   </div>
-  <button type="button" id="themesw" aria-label="테마 전환 · Toggle theme">
-    <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.6v2.3M12 19.1v2.3M2.6 12h2.3M19.1 12h2.3M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg>
-    <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.2A8.2 8.2 0 1 1 10.8 3.4a6.6 6.6 0 0 0 9.8 9.8z"/></svg>
-  </button>
 </header>
 
-<!-- ═══ HERO ═══ -->
-<section class="cover" id="top">
-  <div class="cv-in">
-    <div class="cv-left">
-      <p class="overline">AI ENGINEER · PORTFOLIO</p>
-      <h1 class="cv-decl ko">프로덕션 AI 시스템,<br>그리고 그 뒤의 <em>결정들</em>.</h1>
-      <h1 class="cv-decl en">Production AI systems,<br>and the <em>decisions</em> behind them.</h1>
-      <div class="cv-rule" aria-hidden="true"></div>
-      <p class="cv-sub ko">SK주식회사 AX에서 2년간 프로덕션 AI 에이전트와 사내 LLM·RAG 플랫폼을 설계하고 운영했습니다. 모델 둘레의 라우팅, 검증, 실패 처리, 메모리를 구조화해 온 결정들과, 이를 로봇 관제로 확장한 Physical AI 오픈소스 프로젝트의 기록입니다.</p>
-      <p class="cv-sub en">Over two years at SK Inc. AX, I designed and operated production AI agents and centralized LLM/RAG platforms. This portfolio documents the architecture decisions behind routing, verification, failure handling, and memory, along with my open-source Physical AI fleet guard.</p>
-      <div class="cv-name"><span class="ko">공민석</span><span class="en">Minseok Kong</span>
-        <span class="subline"><span class="ko">MINSEOK KONG · AI ENGINEER · SK 주식회사 AX · 2025.01 – PRESENT</span><span class="en">공민석 · AI ENGINEER · SK INC. AX · 2025.01 – PRESENT</span></span></div>
-    </div>
-    <aside class="cv-side">
-      <div class="orbitbox">
-        <svg class="orbit" viewBox="0 0 360 360" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="og" x1="0" y1="0" x2="1" y2="1">
-              <stop class="ga" offset="0" stop-color="#7360ea"/>
-              <stop class="gb" offset="1" stop-color="#1fa396"/>
-            </linearGradient>
-          </defs>
-          <circle class="o1" cx="180" cy="180" r="164"/>
-          <circle class="o2" cx="188" cy="172" r="112"/>
-          <g class="spin">
-            <circle class="comet" cx="180" cy="180" r="164" transform="rotate(-38 180 180)"/>
-            <circle class="dot1" cx="287.8" cy="303.6" r="5" transform="rotate(-38 180 180)"/>
-          </g>
-          <g class="spin2">
-            <circle class="dot2" cx="82.8" cy="133.7" r="3.5"/>
-          </g>
-          <circle class="star s1" cx="52" cy="58" r="1.6"/>
-          <circle class="star s2" cx="315" cy="290" r="1.4"/>
-        </svg>
-        <div class="photo"><img src="assets/minseok.png" alt="Minseok Kong" width="148" height="184"/></div>
+<main class="wrap">
+
+  <!-- ═══ OVERVIEW / HERO ═══ -->
+  <section class="hero" id="overview">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">
+          <span class="ko">AI ENGINEER · SK주식회사 AX (2025.01 – 현재)</span>
+          <span class="en">AI ENGINEER · SK INC. AX (2025.01 – PRESENT)</span>
+        </div>
+        <h1 class="ko">공민석 <small>Minseok Kong</small></h1>
+        <h1 class="en">Minseok Kong <small>공민석</small></h1>
+        <p class="hero-lead ko">
+          SK주식회사 AX에서 지난 2년간 <b>LLM 기반 대화형 에이전트, 정책 기반 채점 백엔드, 사내 공용 LLM·RAG 게이트웨이</b>를 설계하고 운영해 왔습니다.
+          대학원 과정에서는 ROS 기반 모바일 로봇 비전의 CPU 최적화(IEEE ICAIIC 2025), 비지도 의미론적 분할(석사 학위논문), 심층강화학습(Applied Sciences 2023)을 연구했고, 최근에는 실무의 에이전트 안전 제어 경험을 <b>ROS 2 · MuJoCo · 로컬 VLM 기반 이기종 로봇 관제</b>로 확장해 구현했습니다.
+        </p>
+        <p class="hero-lead en">
+          Over the past two years at SK Inc. AX, I have designed and operated <b>enterprise LLM agents, policy-based scoring backends, and centralized LLM/RAG gateways</b> across five official projects.
+          My graduate research covers CPU-only mobile robot vision in ROS (IEEE ICAIIC 2025), unsupervised semantic segmentation (M.S. thesis, 2024), and deep reinforcement learning (Applied Sciences, 2023). Recently, I combined production agent safety patterns with <b>ROS 2, MuJoCo 3D, and local VLMs</b> in an open-source heterogeneous robot fleet controller.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-pri" href="assets/portfolio.pdf" download="공민석_AI_Engineer_Portfolio.pdf">
+            <span class="ko">포트폴리오 PDF 다운로드</span><span class="en">Download Portfolio PDF</span>
+          </a>
+          <a class="btn btn-sec" href="https://github.com/kongminseok" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="btn btn-sec" href="https://www.linkedin.com/in/minseokkong/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="btn btn-sec" href="mailto:ksjscott@naver.com">ksjscott@naver.com</a>
+        </div>
       </div>
-      <div class="cv-actions">
-        <a class="pri" href="assets/portfolio.pdf" download="공민석_AI_Engineer_Portfolio.pdf"><span class="ko">PDF 포트폴리오 ↓</span><span class="en">PORTFOLIO PDF ↓</span></a>
-        <a class="gho" href="mailto:ksjscott@naver.com">EMAIL</a>
-        <a class="gho" href="https://github.com/kongminseok" target="_blank" rel="noopener">GITHUB ↗</a>
-        <a class="gho" href="https://www.linkedin.com/in/minseokkong/" target="_blank" rel="noopener">LINKEDIN ↗</a>
+
+      <aside class="portrait-card">
+        <img src="assets/minseok.png" alt="Minseok Kong" width="180" height="225" />
+        <div class="portrait-meta">
+          <div><span>Location</span><strong>Seoul, KR</strong></div>
+          <div><span>Degree</span><strong>M.S. CSE</strong></div>
+          <div><span>Visiting</span><strong>U of Toronto</strong></div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="summary-strip">
+      <div class="sum-cell">
+        <div class="sum-val">2,760+ / 667</div>
+        <div class="sum-lbl ko">SK주식회사 AX 5개 공식 사업<br>누적 커밋 · 2026년 머지 기능 PR</div>
+        <div class="sum-lbl en">SK Inc. AX (5 official projects)<br>Commits &amp; 2026 merged feature PRs</div>
       </div>
-    </aside>
-  </div>
-
-  <div class="cv-contents">
-    <div class="ih"><span class="ko">차례</span><span class="en">CONTENTS</span></div>
-    <a class="cv-row" href="#sh02"><span class="l"><i>01</i><span class="ko">원칙 · 네 시스템을 관통한 네 가지 기준</span><span class="en">Principles · four standards across four systems</span></span><span class="r">→</span></a>
-    <a class="cv-row" href="#sh03"><span class="l"><i>02</i><span class="ko">프로젝트 01 · 임원 인사 의사결정 에이전트 &amp; 2026 하반기 플랫폼 고도화</span><span class="en">Project 01 · Executive HR decision agent &amp; H2 2026 platform evolution</span></span><span class="r">→</span></a>
-    <a class="cv-row" href="#sh05"><span class="l"><i>03</i><span class="ko">프로젝트 02 · HR 업무 통합 어시스턴트 (9노드 파이프라인)</span><span class="en">Project 02 · Unified HR assistant (9-node pipeline)</span></span><span class="r">→</span></a>
-    <a class="cv-row" href="#sh06"><span class="l"><i>04</i><span class="ko">프로젝트 03 · IT 변경관리 자동화 (RAG→LLM 6기능)</span><span class="en">Project 03 · IT change-management automation (6 RAG→LLM functions)</span></span><span class="r">→</span></a>
-    <a class="cv-row" href="#sh06b"><span class="l"><i>05</i><span class="ko">오픈소스 · ROS 2 · MuJoCo · 로컬 VLM 이기종 로봇 안전 관제</span><span class="en">Open Source · ROS 2, MuJoCo &amp; local VLM robot fleet guard</span></span><span class="r">→</span></a>
-    <a class="cv-row" href="#sh07"><span class="l"><i>06</i><span class="ko">기술 명세 · 출판물 · 기록</span><span class="en">Technical data · publications · record</span></span><span class="r">→</span></a>
-  </div>
-</section>
-
-<main>
-
-<!-- ═══ DESIGN STANDARDS ═══ -->
-<section class="sheet" id="sh02">
-  <div class="dwgno">PRINCIPLES</div>
-  <h2 class="dwgtitle ko">원칙: 선언이 아니라 코드에 박혀 있다</h2>
-  <h2 class="dwgtitle en">Principles: embedded in code, not slides</h2>
-  <p class="dwgsub ko">도메인과 구조는 다르지만 방향을 정한 기준은 같았습니다. 아래 네 가지는 문서에 적어둔 다짐이 아니라 프로덕션 코드베이스와 오픈소스 로봇 관제 시스템 모두에서 <b>실행으로 검증되는 기준</b>입니다. 가장 깊게는 계약 불일치 시 부팅 자체를 거부하는 게이트로 강제됩니다.</p>
-  <p class="dwgsub en">The domains and structures differ, but the engineering standards stayed consistent. The four principles below are not slide slogans; they are <b>executable standards</b> enforced across production services and my open-source robot fleet guard, down to boot-time contract gates that refuse to start on drift.</p>
-
-  <div class="std">
-    <div class="sno"><span class="n">01</span><span class="t">LLM / CODE</span></div>
-    <div class="sbody">
-      <h3 class="ko">판단은 모델에게, 사실과 계산은 코드에게</h3>
-      <h3 class="en">Judgment to the model, facts and math to code</h3>
-      <p class="ko">생성의 자유와 사실의 결정론을 한 시스템 안에서 분리했습니다. 임원 에이전트는 <b>56개 도구가 유일한 데이터 통로</b>이며, 평가·채점 어시스턴트는 이분 탐색·최대 유량·동적계획 계산을 코드로 분리했습니다. HR 파이프라인은 실행 순서를 <b>Kahn 위상정렬</b>로 계산하고(실행 계층 LLM 호출 0건), 변경관리 백엔드는 LLM이 고른 사례 ID로 담당자를 <b>DB에서 조회만</b> 합니다. 로봇 관제에서도 VLM은 우회 경로만 제안하고 지오펜스·충돌 판정은 결정론적 코드가 수행합니다.</p>
-      <p class="en">Generative freedom and factual determinism are separated within each system. In the executive agent, <b>56 tools are the only data path</b>, and deterministic algorithms (binary search, max-flow, DP) handle exact math. The HR pipeline computes execution order via <b>Kahn topological sort</b> (0 LLM calls in execution), and the change-management backend only looks up IDs chosen by the LLM. In robot fleet control, the VLM proposes detours while deterministic geometry enforces geofences and collision stops.</p>
-      <div class="ev ko">증거 · P01 도구 밖 통로 0 · P02 실행 계층 <b>LLM 호출 0</b> · P03 사번 = 조회만 · Physical AI <b>&lt;1ms 결정론적 안전 가드</b></div>
-      <div class="ev en">PROOF · P01 ZERO DATA PATHS OUTSIDE TOOLS · P02 <b>0 LLM CALLS</b> IN EXECUTION · P03 ID LOOKUP ONLY · PHYSICAL AI <b>&lt;1MS DETERMINISTIC GUARD</b></div>
+      <div class="sum-cell">
+        <div class="sum-val ok">41% → 2% · 98.6%</div>
+        <div class="sum-lbl ko">임원 에이전트 후속 턴 오분류 개선<br>프롬프트 캐시 적중률 (테스트 3,593)</div>
+        <div class="sum-lbl en">Executive agent follow-up misrouting<br>Prompt cache hit rate (3,593 tests)</div>
+      </div>
+      <div class="sum-cell">
+        <div class="sum-val ok">12 / 12 · 0</div>
+        <div class="sum-lbl ko">ROS 2 · MuJoCo · Qwen3.5-9B<br>12시나리오 완수 · 안전 위반 0건</div>
+        <div class="sum-lbl en">ROS 2 · MuJoCo · Qwen3.5-9B<br>12-scenario pass · 0 safety violations</div>
+      </div>
+      <div class="sum-cell">
+        <div class="sum-val">3 Papers</div>
+        <div class="sum-lbl ko">IEEE ICAIIC 2025 · 석사논문 2024<br>MDPI Applied Sciences 2023 (SCIE)</div>
+        <div class="sum-lbl en">IEEE ICAIIC 2025 · M.S. Thesis 2024<br>MDPI Applied Sciences 2023 (SCIE)</div>
+      </div>
     </div>
-  </div>
+  </section>
 
-  <div class="std">
-    <div class="sno"><span class="n">02</span><span class="t">FAIL-MODE</span></div>
-    <div class="sbody">
-      <h3 class="ko">실패를 먼저 설계한다</h3>
-      <h3 class="en">Design the failure mode first</h3>
-      <p class="ko">모든 컴포넌트에 "실패하면 어떻게 동작하는가"를 먼저 정의했습니다. 권한 게이트와 물리 안전 가드는 <b>fail-closed</b>(의심되면 즉시 차단), 기억·관측은 <b>fail-soft</b>(본 기능을 절대 깨뜨리지 않음)로 분리했습니다. 위협 성격에 따라 임원 에이전트는 3겹 방어와 2단계 쓰기 검증을, HR 파이프라인은 업무 중단을 막는 fail-open을, 로봇 관제는 VLM 장애 시에도 동작하는 20Hz LiDAR 정지와 E-STOP을 적용했습니다.</p>
-      <p class="en">Every component starts with how it behaves under failure. Permission gates and physical safety guards are <b>fail-closed</b> (block when uncertain), while memory and observability are <b>fail-soft</b> (never break the core path). Threat models determine behavior: 3-layer defense and 2-stage write confirmation in the executive agent, fail-open where false positives halt HR work, and a 20Hz LiDAR stop plus E-STOP that runs even if the VLM times out.</p>
-      <div class="ev ko">증거 · P01 <b>보안 테스트 231개 · 공격 차단 38/38</b> · P02 권한 기본값 = 거부 · Physical AI <b>적대적 차단 4/4 · 위반 0건</b></div>
-      <div class="ev en">PROOF · P01 <b>231 SECURITY TESTS · 38/38 ATTACK BLOCKS</b> · P02 DEFAULT-DENY PERMS · PHYSICAL AI <b>4/4 ADVERSARIAL BLOCKS · 0 VIOLATIONS</b></div>
+  <!-- ═══ WORK / PRODUCTION PROJECTS ═══ -->
+  <section class="sec" id="work">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Work Experience · SK Inc. AX</div>
+        <h2 class="sec-title ko">실무 프로젝트 (2025.03 – 2026.12)</h2>
+        <h2 class="sec-title en">Production Systems (2025.03 – 2026.12)</h2>
+      </div>
+      <p class="sec-note ko">전사 AI 플랫폼 5개 공식 사업에서 핵심 백엔드와 에이전트 영역을 맡아 설계·구현했습니다. 핵심 대화형 에이전트 서비스 커밋 비중 74.3%, 2026년 후속 저장소 전체 PR 비중 12.0%를 기록했습니다.</p>
+      <p class="sec-note en">Designed and built core agent and backend services across five enterprise AI projects, contributing 74.3% of commits in the primary conversational agent service and 12.0% of all PRs in the 2026 backend repository.</p>
     </div>
-  </div>
 
-  <div class="std">
-    <div class="sno"><span class="n">03</span><span class="t">DATA-FIRST</span></div>
-    <div class="sbody">
-      <h3 class="ko">정책은 코드가 아니라 데이터에 산다</h3>
-      <h3 class="en">Policy lives in data, not code</h3>
-      <p class="ko">코드는 해석 엔진이고 도메인 지식은 데이터입니다. 임원 에이전트는 <b>YAML 카탈로그 기반 56도구·46스킬</b>을 중앙 코드 수정 없이 확장하고 부팅 시 선언–코드 불일치를 차단합니다. 공용 LLM 게이트웨이는 <b>305개 프롬프트를 단일 계약</b>으로 원자 번들 서빙하며, 추천·채점 백엔드는 버전형 JSON 정책 문서로 실시간 판정합니다. 오픈소스 로봇 관제에서도 YAML 도구 계약 부팅 검증과 FAISS 안전 SOP RAG를 동일하게 적용했습니다.</p>
-      <p class="en">Code is an execution engine; domain rules live in data. The executive agent scales to <b>56 tools and 46 skills via YAML catalogs</b> with boot-time drift refusal. The shared LLM gateway serves <b>305 prompts under a single atomic contract</b>, and the scoring backend evaluates versioned JSON policy documents live. The same boot-time YAML tool-contract validator and FAISS SOP RAG govern my open-source robot fleet guard.</p>
-      <div class="ev ko">증거 · P01 <b>YAML 56도구·46스킬</b> · 게이트웨이 <b>305 프롬프트 단일 계약</b> · Physical AI <b>YAML 부팅 계약 검증</b></div>
-      <div class="ev en">PROOF · P01 <b>56 TOOLS / 46 SKILLS YAML</b> · GATEWAY <b>305 UNIFIED PROMPTS</b> · PHYSICAL AI <b>BOOT-TIME YAML CONTRACT</b></div>
+    <div class="case-list">
+
+      <!-- CASE 01 -->
+      <article class="case">
+        <aside class="case-rail">
+          <div class="case-idx">PROJECT 01</div>
+          <div class="case-period">2026.03 – 2026.12</div>
+          <div class="case-domain ko">자율 에이전트</div>
+          <div class="case-domain en">Autonomous Agent</div>
+          <div class="metric-stack">
+            <div class="m-badge"><strong>41% → 2%</strong><span class="ko">후속 턴 오분류율 (82건)</span><span class="en">Follow-up misrouting (82 runs)</span></div>
+            <div class="m-badge"><strong>0% → 98.6%</strong><span class="ko">프롬프트 캐시 적중률</span><span class="en">Prompt cache hit rate</span></div>
+            <div class="m-badge"><strong>5.01s → 1.88s</strong><span class="ko">p50 응답 시간 · 스레드풀 실패 0/8</span><span class="en">p50 latency · pool failure 0/8</span></div>
+            <div class="m-badge"><strong>56 / 46 / 3,593</strong><span class="ko">도구 · 스킬 · 테스트(보안 231)</span><span class="en">Tools · skills · tests (231 sec)</span></div>
+          </div>
+        </aside>
+
+        <div class="case-body">
+          <h3 class="ko">임원 대상 대화형 AI 에이전트 구축 및 고도화</h3>
+          <h3 class="en">Executive Conversational AI Agent</h3>
+          <p class="case-summary ko">기존 채팅 서비스에서 임원용 에이전트를 독립 서비스로 분리해 REST/SSE API 63개 규모의 실행 프레임워크를 구축하고, 운영 검증 과정에서 드러난 라우팅 오분류·캐시 미적중·스레드풀 고갈 문제를 구조적으로 해결했습니다.</p>
+          <p class="case-summary en">Extracted an executive decision-support agent into a standalone service with 63 REST/SSE APIs, then resolved follow-up misrouting, prompt cache misses, and threadpool exhaustion discovered during verification.</p>
+
+          <div class="diagram-box">
+            <svg class="dg" viewBox="0 0 720 186" role="img" aria-label="Executive AI agent architecture">
+              <defs>
+                <marker id="arr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path class="arr" d="M0,0 L6,3 L0,6 Z"/></marker>
+                <marker id="arr-hi" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path class="arr-hi" d="M0,0 L6,3 L0,6 Z"/></marker>
+              </defs>
+              <rect class="box" x="6" y="24" width="60" height="40" rx="5"/>
+              <text class="ko t-ink" x="36" y="48" text-anchor="middle" font-size="10" font-weight="700">요청</text>
+              <text class="en t-ink" x="36" y="48" text-anchor="middle" font-size="9.5" font-weight="700">Request</text>
+
+              <line class="line" x1="66" y1="44" x2="86" y2="44" marker-end="url(#arr)"/>
+              <rect class="box-ok" x="88" y="20" width="84" height="48" rx="5"/>
+              <text class="ko t-ok" x="130" y="40" text-anchor="middle" font-size="9.5" font-weight="700">권한 게이트</text>
+              <text class="en t-ok" x="130" y="40" text-anchor="middle" font-size="9" font-weight="700">Auth Gate</text>
+              <text class="ko t-sub" x="130" y="55" text-anchor="middle" font-size="8">HTTP 경계 차단</text>
+              <text class="en t-sub" x="130" y="55" text-anchor="middle" font-size="7.5">HTTP boundary</text>
+
+              <line class="line" x1="172" y1="44" x2="192" y2="44" marker-end="url(#arr)"/>
+              <rect class="box-hi" x="194" y="20" width="116" height="48" rx="5"/>
+              <text class="mono t-acc" x="252" y="39" text-anchor="middle" font-size="9" font-weight="600">PROMPT CACHE</text>
+              <text class="ko t-sub" x="252" y="53" text-anchor="middle" font-size="8">정적/동적 분리 · 98.6%</text>
+              <text class="en t-sub" x="252" y="53" text-anchor="middle" font-size="7.5">byte split · 98.6% hit</text>
+
+              <line class="line" x1="310" y1="44" x2="330" y2="44" marker-end="url(#arr)"/>
+              <rect class="box-hi" x="332" y="14" width="160" height="60" rx="5"/>
+              <text class="mono t-acc" x="412" y="34" text-anchor="middle" font-size="10" font-weight="700">AGENT LOOP</text>
+              <text class="ko t-ink" x="412" y="49" text-anchor="middle" font-size="8.5" font-weight="600">스킬 46 직접 호출 (오분류 2%)</text>
+              <text class="en t-ink" x="412" y="49" text-anchor="middle" font-size="7.8" font-weight="600">46 direct skills (2% misroute)</text>
+              <text class="ko t-sub" x="412" y="63" text-anchor="middle" font-size="8">병렬 안전 35/56 · 서브에이전트 분기</text>
+              <text class="en t-sub" x="412" y="63" text-anchor="middle" font-size="7.4">35/56 parallel · subagent fork</text>
+
+              <line class="line" x1="492" y1="44" x2="512" y2="44" marker-end="url(#arr)"/>
+              <rect class="box-ok" x="514" y="20" width="96" height="48" rx="5"/>
+              <text class="ko t-ok" x="562" y="40" text-anchor="middle" font-size="9.5" font-weight="700">필수 절차 검증</text>
+              <text class="en t-ok" x="562" y="40" text-anchor="middle" font-size="8.8" font-weight="700">Step Enforcer</text>
+              <text class="ko t-sub" x="562" y="55" text-anchor="middle" font-size="8">근거 누락 시 차단</text>
+              <text class="en t-sub" x="562" y="55" text-anchor="middle" font-size="7.5">fail-closed gate</text>
+
+              <line class="line" x1="610" y1="44" x2="630" y2="44" marker-end="url(#arr)"/>
+              <rect class="box" x="632" y="20" width="82" height="48" rx="5"/>
+              <text class="mono t-ink" x="673" y="40" text-anchor="middle" font-size="9" font-weight="700">SSE STREAM</text>
+              <text class="ko t-sub" x="673" y="55" text-anchor="middle" font-size="8">httpx p50 1.88s</text>
+              <text class="en t-sub" x="673" y="55" text-anchor="middle" font-size="7.5">httpx p50 1.88s</text>
+
+              <!-- Tools & Hybrid RAG -->
+              <line class="line-hi" x1="382" y1="74" x2="382" y2="96" marker-end="url(#arr-hi)"/>
+              <line class="line-hi" x1="436" y1="96" x2="436" y2="74" stroke-dasharray="3 2" marker-end="url(#arr-hi)"/>
+              <text class="ko t-ok" x="448" y="89" font-size="8.2" font-weight="600">3겹 보안: 지시문 원칙 · 도구 결과 격리 · Canary 탐지 (38/38 차단)</text>
+              <text class="en t-ok" x="448" y="89" font-size="7.6" font-weight="600">3-layer security: policy · output isolation · Canary (38/38 blocked)</text>
+
+              <rect class="box" x="260" y="98" width="186" height="36" rx="5"/>
+              <text class="mono t-acc" x="353" y="114" text-anchor="middle" font-size="9" font-weight="700">YAML TOOLS ×56</text>
+              <text class="ko t-sub" x="353" y="127" text-anchor="middle" font-size="8">부팅 시 선언–코드 계약 검증</text>
+              <text class="en t-sub" x="353" y="127" text-anchor="middle" font-size="7.5">boot-time contract check</text>
+
+              <line class="line-hi" x1="446" y1="116" x2="466" y2="116" marker-end="url(#arr-hi)"/>
+              <rect class="box" x="468" y="98" width="246" height="36" rx="5"/>
+              <text class="mono t-ink" x="591" y="114" text-anchor="middle" font-size="8.8" font-weight="700">HYBRID RAG (BM25 + VECTOR + RRF)</text>
+              <text class="ko t-sub" x="591" y="127" text-anchor="middle" font-size="8">권한 필터 내장 · 공용 검색 게이트웨이 경유</text>
+              <text class="en t-sub" x="591" y="127" text-anchor="middle" font-size="7.5">visibility-filtered · shared search gateway</text>
+
+              <!-- Foundation strip -->
+              <rect class="box-sub" x="6" y="148" width="708" height="32" rx="5"/>
+              <line class="line" x1="183" y1="148" x2="183" y2="180" stroke-dasharray="3 3"/>
+              <line class="line" x1="360" y1="148" x2="360" y2="180" stroke-dasharray="3 3"/>
+              <line class="line" x1="537" y1="148" x2="537" y2="180" stroke-dasharray="3 3"/>
+              <text class="ko t-sub" x="94" y="168" text-anchor="middle" font-size="8.2">장기기억 · 이력 보존 갱신</text>
+              <text class="en t-sub" x="94" y="168" text-anchor="middle" font-size="7.6">Supersession memory</text>
+              <text class="ko t-sub" x="271" y="168" text-anchor="middle" font-size="8.2">보안 테스트 231개 · 멀티턴 43턴</text>
+              <text class="en t-sub" x="271" y="168" text-anchor="middle" font-size="7.6">231 sec tests · 43-turn audit</text>
+              <text class="ko t-sub" x="448" y="168" text-anchor="middle" font-size="8.2">비동기 httpx · 스레드풀 실패 0/8</text>
+              <text class="en t-sub" x="448" y="168" text-anchor="middle" font-size="7.6">Async httpx · 0/8 pool failure</text>
+              <text class="ko t-sub" x="625" y="168" text-anchor="middle" font-size="8.2">선언형 단일 ETL (7개 통합 · 차이 0)</text>
+              <text class="en t-sub" x="625" y="168" text-anchor="middle" font-size="7.6">Declarative ETL (7 unified · 0 diff)</text>
+            </svg>
+          </div>
+
+          <ul class="case-points">
+            <li class="ko"><b>독립 에이전트 프레임워크 구축:</b> YAML 카탈로그로 <b>도구 56개·스킬 46개</b>를 관리하고, 병렬 안전 도구(35/56개)는 자동 병렬 실행하며 실패 시 형제 작업을 즉시 취소하도록 구현했습니다. 부팅 시 YAML 선언과 실행 코드 스키마가 어긋나면 서버 기동을 차단하며, 7개 ETL 파이프라인을 선언형 단일 엔진으로 통합(전환 차이 0건)했습니다.</li>
+            <li class="en"><b>Standalone agent runtime:</b> Managed <b>56 tools and 46 skills</b> via YAML catalogs with automatic concurrent execution for 35 parallel-safe tools and sibling cancellation on failure. Added boot-time schema drift refusal and consolidated 7 ETL pipelines into one declarative engine (0 migration diff).</li>
+            <li class="ko"><b>사전 분류기 제거와 오분류율 개선:</b> 턴 앞에서 의도와 공격을 판별하던 별도 분류기(중앙값 1.48초)는 이전 대화 문맥을 보지 못해 후속 질의의 41%를 잘못 라우팅했습니다. 이를 제거하고 메인 모델이 전체 대화 문맥 위에서 직접 스킬을 호출하는 구조와 3겹 보안(지시문 원칙, 도구 결과 격리, 일회용 Canary 토큰)으로 전환해 후속 턴 오분류율을 <span class="num">41% → 2%</span>(82건 실측)로 낮추고 공격 <span class="num">38/38건</span> 차단과 멀티턴 43턴 검증을 통과했습니다.</li>
+            <li class="en"><b>Pre-classifier retirement:</b> A separate pre-classifier (1.48s median) lacked prior conversation context and misrouted 41% of follow-up turns. Retiring it in favor of main-model direct skill calling plus 3-layer security (policy rules, tool-output isolation, single-use Canary token) cut follow-up misrouting from <span class="num">41% → 2%</span> (82 measured runs), blocked <span class="num">38/38</span> attacks, and passed a 43-turn audit.</li>
+            <li class="ko"><b>프롬프트 캐시와 비동기 호출 최적화:</b> 매 턴 바뀌는 시각과 보안 토큰을 시스템 지시문 밖 대화 말미로 분리해 프롬프트 캐시 적중률을 <span class="num">0% → 98.6%</span>(통제 99.9%)로 높이고 요청당 161ms의 파싱 지연을 없앴습니다. 단건 호출을 네이티브 <code>httpx</code> 비동기 클라이언트로 바꿔 스레드풀 고갈 실패를 <span class="num">5/8 → 0/8</span>로 해소하고 p50 응답 시간을 <span class="num">5.01초 → 1.88초</span>로 단축했습니다.</li>
+            <li class="en"><b>Prompt caching &amp; async migration:</b> Separating per-turn timestamps and tokens out of the static system prompt lifted prompt cache hit rates from <span class="num">0% → 98.6%</span> (99.9% controlled) and removed 161ms of parsing latency. Switching to native async <code>httpx</code> eliminated threadpool exhaustion (<span class="num">5/8 → 0/8</span>) and cut p50 latency from <span class="num">5.01s → 1.88s</span>.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">SSE</span><span class="tag">httpx</span><span class="tag">Azure OpenAI</span><span class="tag">Azure AI Search</span><span class="tag">PostgreSQL · pgvector</span><span class="tag">Redis</span><span class="tag">Langfuse</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- CASE 02 -->
+      <article class="case">
+        <aside class="case-rail">
+          <div class="case-idx">PROJECT 02</div>
+          <div class="case-period">2026.09 – 2026.12</div>
+          <div class="case-domain ko">정책 판정 · 채점</div>
+          <div class="case-domain en">Policy &amp; Scoring</div>
+          <div class="metric-stack">
+            <div class="m-badge"><strong>105.9s → 11.1s</strong><span class="ko">1쌍 채점 응답 시간</span><span class="en">Per-pair scoring latency</span></div>
+            <div class="m-badge"><strong>1,982 → 52</strong><span class="ko">선정 표 조회 쿼리 수</span><span class="en">Selection table SQL queries</span></div>
+            <div class="m-badge"><strong><span class="ko">256쌍</span><span class="en">256 pairs</span> · 92.6s</strong><span class="ko">대량 채점 · 한도 오류 0건</span><span class="en">Batch run · 0 rate-limit errors</span></div>
+            <div class="m-badge"><strong>66 / 66</strong><span class="ko">임원평가 의도 파악 실측</span><span class="en">Evaluation intent verification</span></div>
+          </div>
+        </aside>
+
+        <div class="case-body">
+          <h3 class="ko">인재 추천·적합도 채점 백엔드 및 임원평가 어시스턴트</h3>
+          <h3 class="en">Talent Recommendation, Scoring Backend &amp; Evaluation Assistant</h3>
+          <p class="case-summary ko">추천 기준을 버전 관리되는 JSON 정책 문서와 순수 판정 함수로 옮겨 재계산 배치 없는 실시간 판정 체계(REST API 52개 · 테스트 873개)를 구축하고, SQL 구간 계측과 프롬프트 분리로 대량 채점 병목을 해소했습니다.</p>
+          <p class="case-summary en">Moved recommendation criteria into versioned JSON policy documents and pure evaluation functions (52 APIs, 873 tests) for real-time scoring without batch recomputation, while resolving SQL and LLM bottlenecks through per-query profiling.</p>
+
+          <div class="tbl-wrap">
+            <table class="dtbl">
+              <thead>
+                <tr>
+                  <th><span class="ko">계측 대상</span><span class="en">Bottleneck</span></th>
+                  <th><span class="ko">개선 전</span><span class="en">Before</span></th>
+                  <th><span class="ko">개선 후</span><span class="en">After</span></th>
+                  <th><span class="ko">핵심 원인 및 조치</span><span class="en">Root Cause &amp; Fix</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="ko">1쌍 적합도 채점</span><span class="en">Single-pair scoring</span></td>
+                  <td class="mono">105.9s</td>
+                  <td class="delta">11.1s</td>
+                  <td><span class="ko">통합 프롬프트를 채점(점수)과 상세(서술) 2단계로 분리 (쌍당 비용 약 절반 절감)</span><span class="en">Split monolithic prompt into scoring vs. detail stages (~50% lower cost per pair)</span></td>
+                </tr>
+                <tr>
+                  <td><span class="ko">256쌍 입력 조립</span><span class="en">256-pair input assembly</span></td>
+                  <td class="mono">88.2s</td>
+                  <td class="delta">28.5s</td>
+                  <td><span class="ko">SQL 종류별 계측으로 인덱스 없는 뷰 전체 스캔(DB 시간 64–68%) 특정 후 묶음 조회 전환</span><span class="en">SQL profiling isolated unindexed view full scans (64–68% of DB time); switched to batched lookups</span></td>
+                </tr>
+                <tr>
+                  <td><span class="ko">선정 표 조회</span><span class="en">Selection table view</span></td>
+                  <td class="mono">1,982 queries (5.4s)</td>
+                  <td class="delta">52 queries (0.2s)</td>
+                  <td><span class="ko">N+1 반복 조회 제거 및 일괄 로드 전환</span><span class="en">Eliminated N+1 queries with batch loading</span></td>
+                </tr>
+                <tr class="row-hi">
+                  <td><span class="ko">256쌍 일괄 채점</span><span class="en">256-pair batch run</span></td>
+                  <td class="mono">Rate-limit risk</td>
+                  <td class="delta">92.6s · 0 errors</td>
+                  <td><span class="ko">2개 실행 큐(동시 수 30/10) 및 DB 기반 상태·하트비트 관리 적용</span><span class="en">Dual execution queues (30/10 concurrency) with DB-backed state &amp; heartbeat tracking</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <ul class="case-points">
+            <li class="ko"><b>계산 분리와 2단계 쓰기 보호:</b> 임원평가 어시스턴트의 5대 시나리오(평가 조회, 서베이 비교, 일괄 조정, 코멘트 작성, 확정 전 점검)에서 모델은 요청 명세만 생성하고, 이분 탐색·최대 유량·동적계획 기반 배분 계산은 결정적 코드로 분리했습니다. 데이터 수정 작업은 <b>화면 반영과 임시 저장 2단계</b> 및 변경 지문 검증으로 보호해 의도 파악 실측 <span class="num">66/66건</span>을 확인했습니다.</li>
+            <li class="en"><b>Deterministic math &amp; 2-stage writes:</b> Across five executive evaluation workflows, the model outputs structured specifications while deterministic code runs binary search, max-flow, and DP allocation. All mutations require a two-stage preview-then-save flow with change-hash validation (<span class="num">66/66</span> verified intent checks).</li>
+            <li class="ko"><b>실시간 정책 판정 엔진:</b> 인사 추천 기준이 바뀔 때마다 전체 배치를 다시 돌리던 구조를 버전형 JSON 정책 문서와 순수 판정 함수로 전환해, 조회 시점에 즉시 일관된 판정 결과를 반환하도록 재설계했습니다.</li>
+            <li class="en"><b>Live policy engine:</b> Replaced offline recomputation batches with immutable versioned JSON policy documents and pure evaluators so policy updates take effect immediately on read.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL (JSONB)</span><span class="tag">SQLAlchemy async</span><span class="tag">Structured Output</span><span class="tag">pytest</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- CASE 03 -->
+      <article class="case">
+        <aside class="case-rail">
+          <div class="case-idx">PROJECT 03</div>
+          <div class="case-period">2025.03 – 2026.08</div>
+          <div class="case-domain ko">플랫폼 중앙화</div>
+          <div class="case-domain en">Platform &amp; Gateway</div>
+          <div class="metric-stack">
+            <div class="m-badge"><strong>208/208 · 7/7</strong><span class="ko">전송 바이트 · 검색 동등성 일치</span><span class="en">Byte parity &amp; search equivalence</span></div>
+            <div class="m-badge"><strong>-38% / -57%</strong><span class="ko">비용 과대 계상 해소 (일반/캐시)</span><span class="en">Cost over-reporting fixed</span></div>
+            <div class="m-badge"><strong>63.8s → 19.6s</strong><span class="ko">분석 질의 TTFT 단축</span><span class="en">Analytics query TTFT</span></div>
+            <div class="m-badge"><strong>1.8GB → <span class="ko">수십 MB</span><span class="en">tens of MB</span></strong><span class="ko">3스테이지 Docker 컨텍스트 축소</span><span class="en">3-stage Docker build context</span></div>
+          </div>
+        </aside>
+
+        <div class="case-body">
+          <h3 class="ko">사내 공용 LLM·RAG 게이트웨이 및 빌드·배포 환경 중앙화</h3>
+          <h3 class="en">Centralized LLM/RAG Gateway &amp; Build Standardization</h3>
+          <p class="case-summary ko">2025년 초 1세대 공용 LLM·FAISS RAG 엔진을 처음 구축한 뒤, 2026년 2세대 순수 SDK 단일 계약과 4경계 하이브리드 검색 게이트웨이로 무중단 전환하고 전사 빌드·배포·관측 체계를 표준화했습니다.</p>
+          <p class="case-summary en">Built the first-generation shared LLM/FAISS engines in early 2025, migrated zero-downtime to a pure-SDK prompt contract and 4-boundary hybrid retrieval gateway in 2026, and standardized Docker, CI, scheduling, and audit pipelines.</p>
+
+          <ul class="case-points">
+            <li class="ko"><b>순수 SDK 단일 계약과 무중단 전환:</b> 분산된 프롬프트와 LangChain 래퍼를 <b>305개 프롬프트 단일 계약</b>(원자 번들 서빙)과 4경계 하이브리드 검색 게이트웨이(양 엔진 API 31개 · 테스트 894개)로 이행했습니다. 전환 검증에서 전송 바이트 <span class="num">208/208건</span>과 검색 결과 <span class="num">7/7건</span> 일치를 확인했습니다.</li>
+            <li class="en"><b>Pure-SDK migration &amp; parity verification:</b> Consolidated <b>305 prompts</b> into an atomic single contract and built a 4-boundary hybrid retrieval gateway (31 APIs, 894 tests), verified at <span class="num">208/208</span> payload byte parity and <span class="num">7/7</span> retrieval equivalence.</li>
+            <li class="ko"><b>비용 계측 통합과 상류 수용 제어:</b> 단일 비용 계측 엔진으로 통합해 기존 비용 과대 계상 <span class="num">38%</span>(캐시 적중 시 <span class="num">57%</span>)를 바로잡았습니다. 상류 수용 제어를 도입해 피크 <span class="num">272k TPM</span> 구간에서 429/5xx 오류 0건을 유지했고, 분석 질의 TTFT를 <span class="num">63.8초 → 19.6초</span>로 단축했습니다.</li>
+            <li class="en"><b>Unified cost tracking &amp; admission control:</b> Fixed <span class="num">38%</span> (<span class="num">57%</span> cached) cost over-reporting in a unified meter, handled <span class="num">272k TPM</span> peaks with zero 429/5xx errors, and reduced analytics TTFT from <span class="num">63.8s → 19.6s</span>.</li>
+            <li class="ko"><b>빌드·스케줄러·감사 인프라 정비:</b> 미사용 서비스 5개와 엔진 2개를 정리(약 18.6만 줄 삭제)하고, 전 서비스의 3스테이지 Dockerfile·단일 Compose·CI 정적 가드 15종을 도입해 빌드 컨텍스트를 <span class="num">1.8GB → 수십 MB</span>로 줄였습니다. 외부 큐 없는 PostgreSQL 기반 스케줄러(API 18개 · 테스트 98개) 교체, ASGI 감사 기록 중앙 수집, OpenSearch 이관 및 권한 판정 통합을 완료했습니다.</li>
+            <li class="en"><b>Infrastructure consolidation:</b> Removed 5 unused services and 2 legacy engines (~186k lines), standardized 3-stage Dockerfiles and 15 CI static guards (shrinking build context from <span class="num">1.8GB to tens of MB</span>), replaced the scheduler with a PostgreSQL-backed engine (18 APIs, 98 tests), and centralized ASGI audit logs into OpenSearch.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">OpenAI SDK</span><span class="tag">Azure AI Search</span><span class="tag">FAISS</span><span class="tag">OpenSearch</span><span class="tag">OpenTelemetry</span><span class="tag">Docker BuildKit</span><span class="tag">Kubernetes (Helm)</span><span class="tag">GitHub Actions</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- CASE 04 -->
+      <article class="case">
+        <aside class="case-rail">
+          <div class="case-idx">PROJECT 04</div>
+          <div class="case-period">2025.04 – 2026.02</div>
+          <div class="case-domain ko">파이프라인 · RAG</div>
+          <div class="case-domain en">Pipelines &amp; RAG</div>
+          <div class="metric-stack">
+            <div class="m-badge"><strong>9 Nodes · 0 LLM</strong><span class="ko">Kahn 위상정렬 · 실행 계층 LLM 0</span><span class="en">Kahn toposort · 0 LLM in exec</span></div>
+            <div class="m-badge"><strong>6 AI Functions</strong><span class="ko">IT 변경관리 RAG → LLM 자동화</span><span class="en">ITSM change automation</span></div>
+            <div class="m-badge"><strong>84 Files</strong><span class="ko">TypeScript·React 대시보드 개편</span><span class="en">TS/React dashboard overhaul</span></div>
+          </div>
+        </aside>
+
+        <div class="case-body">
+          <h3 class="ko">다중 업무 HR 하이퍼바이저(9노드) 및 IT 변경관리 자동화(6기능)</h3>
+          <h3 class="en">9-Node HR Hypervisor &amp; IT Change-Management Automation</h3>
+          <p class="case-summary ko">서로 다른 23개 HR 실무를 하나의 자연어 창구로 처리하는 9노드 하이퍼바이저와, 과거 이력 데이터를 근거로 IT 변경 요청을 분류·추천·분석하는 6종 AI 백엔드 및 운영 화면을 구축했습니다.</p>
+          <p class="case-summary en">Built a 9-node deterministic-execution hypervisor handling 23 HR workflows from one natural-language entry point, alongside 6 evidence-grounded ITSM automation functions and TypeScript/React operational consoles.</p>
+
+          <div class="diagram-box">
+            <svg class="dg" viewBox="0 0 720 82" role="img" aria-label="9-node hypervisor pipeline with Kahn topological sort">
+              <defs>
+                <marker id="arr2" markerWidth="5" markerHeight="5" refX="4.5" refY="2.5" orient="auto"><path class="arr" d="M0,0 L5,2.5 L0,5 Z"/></marker>
+              </defs>
+              <g font-size="8" font-weight="600">
+                <rect class="box-hi" x="4"   y="14" width="70" height="36" rx="4"/>
+                <rect class="box-hi" x="84"  y="14" width="70" height="36" rx="4"/>
+                <rect class="box-hi" x="164" y="14" width="70" height="36" rx="4"/>
+                <rect class="box-hi" x="244" y="14" width="70" height="36" rx="4"/>
+                <rect class="box-hi" x="324" y="14" width="70" height="36" rx="4"/>
+                <rect class="box-ok" x="404" y="14" width="70" height="36" rx="4"/>
+                <rect class="box-hi" x="484" y="14" width="70" height="36" rx="4"/>
+                <rect class="box-ok" x="564" y="14" width="70" height="36" rx="4"/>
+                <rect class="box-hi" x="644" y="14" width="70" height="36" rx="4"/>
+
+                <text class="ko t-acc" x="39"  y="29" text-anchor="middle">01 가드</text>
+                <text class="en t-acc" x="39"  y="29" text-anchor="middle">01 Guard</text>
+                <text class="ko t-acc" x="119" y="29" text-anchor="middle">02 주제전환</text>
+                <text class="en t-acc" x="119" y="29" text-anchor="middle">02 Topic</text>
+                <text class="ko t-acc" x="199" y="29" text-anchor="middle">03 도구선택</text>
+                <text class="en t-acc" x="199" y="29" text-anchor="middle">03 Select</text>
+                <text class="ko t-acc" x="279" y="29" text-anchor="middle">04 파라미터</text>
+                <text class="en t-acc" x="279" y="29" text-anchor="middle">04 Params</text>
+                <text class="ko t-acc" x="359" y="29" text-anchor="middle">05 기능검증</text>
+                <text class="en t-acc" x="359" y="29" text-anchor="middle">05 Check</text>
+                <text class="ko t-ok"  x="439" y="29" text-anchor="middle">06 실행순서</text>
+                <text class="en t-ok"  x="439" y="29" text-anchor="middle">06 Order</text>
+                <text class="ko t-acc" x="519" y="29" text-anchor="middle">07 재질문</text>
+                <text class="en t-acc" x="519" y="29" text-anchor="middle">07 Clarify</text>
+                <text class="ko t-ok"  x="599" y="29" text-anchor="middle">08 실행</text>
+                <text class="en t-ok"  x="599" y="29" text-anchor="middle">08 Run</text>
+                <text class="ko t-acc" x="679" y="29" text-anchor="middle">09 리포팅</text>
+                <text class="en t-acc" x="679" y="29" text-anchor="middle">09 Report</text>
+
+                <text class="ko t-mut" x="39"  y="42" text-anchor="middle" font-size="6.8" font-weight="400">입력 검사</text>
+                <text class="en t-mut" x="39"  y="42" text-anchor="middle" font-size="6.6" font-weight="400">safety</text>
+                <text class="ko t-mut" x="119" y="42" text-anchor="middle" font-size="6.8" font-weight="400">맥락 판정</text>
+                <text class="en t-mut" x="119" y="42" text-anchor="middle" font-size="6.6" font-weight="400">context</text>
+                <text class="ko t-mut" x="199" y="42" text-anchor="middle" font-size="6.8" font-weight="400">의도 매핑</text>
+                <text class="en t-mut" x="199" y="42" text-anchor="middle" font-size="6.6" font-weight="400">routing</text>
+                <text class="ko t-mut" x="279" y="42" text-anchor="middle" font-size="6.8" font-weight="400">병렬 추출</text>
+                <text class="en t-mut" x="279" y="42" text-anchor="middle" font-size="6.6" font-weight="400">parallel</text>
+                <text class="ko t-mut" x="359" y="42" text-anchor="middle" font-size="6.8" font-weight="400">적합성</text>
+                <text class="en t-mut" x="359" y="42" text-anchor="middle" font-size="6.6" font-weight="400">validate</text>
+                <text class="ko t-ok"  x="439" y="42" text-anchor="middle" font-size="6.8" font-weight="600">Kahn 정렬</text>
+                <text class="en t-ok"  x="439" y="42" text-anchor="middle" font-size="6.6" font-weight="600">toposort</text>
+                <text class="ko t-mut" x="519" y="42" text-anchor="middle" font-size="6.8" font-weight="400">누락 보완</text>
+                <text class="en t-mut" x="519" y="42" text-anchor="middle" font-size="6.6" font-weight="400">re-ask</text>
+                <text class="ko t-ok"  x="599" y="42" text-anchor="middle" font-size="6.8" font-weight="600">순수 실행</text>
+                <text class="en t-ok"  x="599" y="42" text-anchor="middle" font-size="6.6" font-weight="600">code only</text>
+                <text class="ko t-mut" x="679" y="42" text-anchor="middle" font-size="6.8" font-weight="400">결과 합성</text>
+                <text class="en t-mut" x="679" y="42" text-anchor="middle" font-size="6.6" font-weight="400">summary</text>
+              </g>
+              <g class="line">
+                <line x1="74" y1="32" x2="82" y2="32" marker-end="url(#arr2)"/>
+                <line x1="154" y1="32" x2="162" y2="32" marker-end="url(#arr2)"/>
+                <line x1="234" y1="32" x2="242" y2="32" marker-end="url(#arr2)"/>
+                <line x1="314" y1="32" x2="322" y2="32" marker-end="url(#arr2)"/>
+                <line x1="394" y1="32" x2="402" y2="32" marker-end="url(#arr2)"/>
+                <line x1="474" y1="32" x2="482" y2="32" marker-end="url(#arr2)"/>
+                <line x1="554" y1="32" x2="562" y2="32" marker-end="url(#arr2)"/>
+                <line x1="634" y1="32" x2="642" y2="32" marker-end="url(#arr2)"/>
+              </g>
+              <text class="ko t-sub" x="6" y="70" font-size="8">파란색: LLM 판정 7노드 · 초록색: 결정론적 코드 2노드 (실행 계층 LLM 호출 0건 · 메모리 3종 및 파라미터 병렬 처리)</text>
+              <text class="en t-sub" x="6" y="70" font-size="7.6">Blue: 7 LLM judgment nodes · Green: 2 deterministic code nodes (0 LLM calls in execution · parallel memory &amp; param extraction)</text>
+            </svg>
+          </div>
+
+          <ul class="case-points">
+            <li class="ko"><b>9노드 하이퍼바이저와 3계층 메모리:</b> 기존 채팅 엔진을 9개 노드로 재편하며 5개 노드를 신설했고, 도구 실행 순서는 입출력 의존성 기반 <b>Kahn 위상정렬</b>로 계산하도록 분리했습니다(실행 계층 LLM 호출 0건). 실험실 검증을 거쳐 <code>LangMem</code> 기반 3계층 메모리(단기·세션·영구)와 5단계 권한 검증을 이식했으며, 당시 설계는 후속 인재 관리 AI 에이전트 고도화의 기반이 되었습니다.</li>
+            <li class="en"><b>9-node hypervisor &amp; 3-layer memory:</b> Reorganized the chat engine into 9 nodes (5 new), computing execution order via <b>Kahn topological sort</b> over tool I/O dependencies (0 LLM calls during execution). Ported a 3-layer <code>LangMem</code> architecture and 5-layer permission checks, which served as the foundation for follow-on talent-management agents.</li>
+            <li class="ko"><b>IT 변경관리 6종 AI 기능 및 운영 화면:</b> 변경요청(SOR) 분류, 담당자 추천, 유사 작업계획 추천, 위험도 예측, 유사 장애 분석, 위험명령어 감지 6종을 구현했습니다. 담당자 추천에서는 모델이 고른 과거 사례 ID로 DB에서 사번을 직접 조회해 존재하지 않는 사번 환각을 차단했으며, TypeScript·React 기반 운영 대시보드(84파일 디자인 시스템 개편)와 관리자 화면도 함께 구축했습니다.</li>
+            <li class="en"><b>6 ITSM AI functions &amp; ops consoles:</b> Implemented change-request classification, assignee recommendation, similar work-plan retrieval, risk prediction, incident analysis, and dangerous-command detection. Assignee IDs are looked up directly in the DB from the LLM-selected past case ID to prevent fabricated IDs, paired with an 84-file TypeScript/React dashboard overhaul.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">LangGraph</span><span class="tag">LangMem</span><span class="tag">Kahn Toposort</span><span class="tag">FAISS</span><span class="tag">TypeScript</span><span class="tag">React · MUI</span><span class="tag">PostgreSQL</span>
+          </div>
+        </div>
+      </article>
+
     </div>
-  </div>
 
-  <div class="std">
-    <div class="sno"><span class="n">04</span><span class="t">MAKE / BUY</span></div>
-    <div class="sbody">
-      <h3 class="ko">만들 것과 빌릴 것을 가른다</h3>
-      <h3 class="en">Separate what to centralize and what to build</h3>
-      <p class="ko">전사가 공유하는 LLM 호출·하이브리드 검색·비용 계측은 <b>순수 SDK 기반 단일 게이트웨이</b>로 중앙화해 전송 바이트 208/208 동등성과 비용 과대 계상 38%(캐시 시 57%) 해소를 검증했습니다. 반면 도메인 특화 관측과 안전 게이트는 외부 의존을 최소화해 직접 통제했습니다. 세 프로덕션 서비스 모두 provider SDK 직접 호출 0건으로 모델 교체와 비용 통제를 한 지점에 모았습니다.</p>
-      <p class="en">Shared capabilities like LLM routing, hybrid retrieval, and cost accounting were centralized into a <b>pure-SDK gateway</b> (208/208 byte parity, eliminating 38% to 57% cost over-reporting). Domain-critical observability and safety gates were built cleanly with minimal external coupling. Zero direct provider-SDK calls across all three production services keep model swaps and cost governance at one choke point.</p>
-      <div class="ev ko">증거 · 공용 게이트웨이 <b>208/208 바이트 일치 · 비용 과대 -38%/-57% 해소</b> · 프로덕션 SDK DIRECT CALL 0</div>
-      <div class="ev en">PROOF · SHARED GATEWAY <b>208/208 BYTE PARITY · -38%/-57% COST FIX</b> · 0 DIRECT SDK CALLS IN PROD</div>
+    <p class="footnote ko">실무 정량 수치는 사내 개발 검증 및 로컬 실측 환경 기준이며, 사내 서비스·모듈·정책 명칭은 역할 기준으로 일반화했습니다.</p>
+    <p class="footnote en">Production metrics reflect internal development/verification and local measurement environments. Internal service, module, and policy names are generalized by role.</p>
+  </section>
+
+  <!-- ═══ OPEN SOURCE / PHYSICAL AI ═══ -->
+  <section class="sec" id="opensource">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Open Source · Physical AI</div>
+        <h2 class="sec-title ko">오픈소스 프로젝트</h2>
+        <h2 class="sec-title en">Open-Source Project</h2>
+      </div>
+      <p class="sec-note ko">프로덕션 LLM 에이전트에서 쌓은 안전 가드·부팅 계약·RAG 설계를 물리 시뮬레이션(MuJoCo 3D)과 ROS 2 이기종 로봇 관제 환경으로 확장해 직접 구현하고 검증했습니다.</p>
+      <p class="sec-note en">An end-to-end heterogeneous robot fleet safety controller applying production agent verification patterns to MuJoCo 3D physics simulation, ROS 2 Jazzy, and local open-source VLMs.</p>
     </div>
-  </div>
-</section>
 
-<!-- ═══ P01 SYSTEM ═══ -->
-<section class="sheet" id="sh03">
-  <div class="dwgno">PROJECT 01 — ARCHITECTURE</div>
-  <h2 class="dwgtitle ko">임원 인사 의사결정 에이전트</h2>
-  <h2 class="dwgtitle en">Executive HR Decision Agent</h2>
-  <p class="dwgsub ko">전사 임원이 실제 인사 의사결정에 쓰는 시스템. 질문은 예측할 수 없고, 데이터는 민감하며, 답에는 근거가 있어야 한다. 이 세 조건이 아래 구조 전부를 결정했다.</p>
-  <p class="dwgsub en">A system executives across the company use for real HR decisions. Questions are unpredictable, the data is sensitive, and every answer needs evidence. These three conditions determined the entire structure below.</p>
-  <div><span class="scope ko">역할 · 애플리케이션 전 영역 설계·구현 · 2026.03 – 2026.12 · 운영 중</span><span class="scope en">ROLE · FULL APPLICATION DESIGN &amp; IMPLEMENTATION · 2026.03 – 2026.12 · IN PRODUCTION</span></div>
+    <div class="oss-card">
+      <div class="oss-top">
+        <div>
+          <h3 class="ko">ros2-vlm-fleet-guard: ROS 2 · MuJoCo · 로컬 VLM 이기종 로봇 안전 관제</h3>
+          <h3 class="en">ros2-vlm-fleet-guard: ROS 2, MuJoCo &amp; Local VLM Fleet Safety Controller</h3>
+          <p class="sub ko">물류 AMR(<code>amr_01</code>)과 고속 순찰 로봇(<code>patrol_01</code>)이 공존하는 MuJoCo 3D 창고에서 로컬 오픈소스 VLM(<code>Qwen3.5-9B</code>)으로 통로 장애물을 판별하고, 결정적 Fail-Closed 안전 가드로 금지구역 침범·충돌·저배터리 강행을 차단하는 통합 관제 시스템입니다.</p>
+          <p class="sub en">A heterogeneous fleet controller combining a cargo AMR (<code>amr_01</code>) and fast patrol robot (<code>patrol_01</code>) in a MuJoCo 3D warehouse, pairing local <code>Qwen3.5-9B</code> vision reasoning with a deterministic Fail-Closed SafetyGuard.</p>
+        </div>
+        <a class="repo-btn" href="https://github.com/kongminseok/ros2-vlm-fleet-guard" target="_blank" rel="noopener">github.com/kongminseok/ros2-vlm-fleet-guard ↗</a>
+      </div>
 
-  <div class="svgwrap">
-    <div class="scroller">
-      <svg class="dg" viewBox="0 0 720 204" role="img" aria-label="System general arrangement — from user to answer">
-        <defs>
-          <marker id="ah" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path class="t-ink" d="M0,0 L7,3.5 L0,7 Z" /></marker>
-          <marker id="ahb" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path class="t-a" d="M0,0 L7,3.5 L0,7 Z" /></marker>
-        </defs>
-        <rect class="s-ink" x="8" y="34" width="56" height="34" fill="none" stroke-width="1.2"/>
-        <text class="ko t-ink" x="36" y="54" text-anchor="middle" font-size="9" font-weight="600">사용자</text>
-        <text class="en t-ink" x="36" y="54" text-anchor="middle" font-size="8" font-weight="600">USER</text>
-        <line class="s-ink" x1="64" y1="51" x2="86" y2="51" stroke-width="1.2" marker-end="url(#ah)"/>
-        <rect class="s-b" x="88" y="34" width="66" height="34" fill="none" stroke-width="1.2"/>
-        <text class="ko t-b" x="121" y="48" text-anchor="middle" font-size="8" font-weight="600">권한 게이트</text>
-        <text class="en t-b" x="121" y="48" text-anchor="middle" font-size="7" font-weight="600">PERM. GATE</text>
-        <text class="ko t-b" x="121" y="60" text-anchor="middle" font-size="6.8" >부적격 → 차단</text>
-        <text class="en t-b" x="121" y="60" text-anchor="middle" font-size="5.6" >ineligible → block</text>
-        <line class="s-ink" x1="154" y1="51" x2="176" y2="51" stroke-width="1.2" marker-end="url(#ah)"/>
-        <rect class="s-a f-a" x="178" y="30" width="108" height="42" stroke-width="1.4"/>
-        <text class="t-a" x="232" y="45" text-anchor="middle" font-size="8.2" font-weight="600">PROMPT CACHE</text>
-        <text class="ko t-mut" x="232" y="56" text-anchor="middle" font-size="6.8" >정적/동적 바이트 분리</text>
-        <text class="en t-mut" x="232" y="56" text-anchor="middle" font-size="6" >static/dynamic byte split</text>
-        <text class="ko t-b" x="232" y="66" text-anchor="middle" font-size="6.8" font-weight="600">적중률 0% → 98.6%</text>
-        <text class="en t-b" x="232" y="66" text-anchor="middle" font-size="6" font-weight="600">hit rate 0% → 98.6%</text>
-        <line class="s-ink" x1="286" y1="51" x2="306" y2="51" stroke-width="1.2" marker-end="url(#ah)"/>
-        <rect class="s-a f-a2" x="308" y="26" width="128" height="50" stroke-width="2"/>
-        <text class="t-a" x="372" y="43" text-anchor="middle" font-size="9.6" font-weight="600">AGENT LOOP ⟲</text>
-        <text class="ko t-a" x="372" y="55" text-anchor="middle" font-size="6.4" >직접 스킬 호출 (46) · 오분류 41%→2%</text>
-        <text class="en t-a" x="372" y="55" text-anchor="middle" font-size="5.8" >direct skill call (46) · misroute 41%→2%</text>
-        <text class="ko t-a" x="372" y="67" text-anchor="middle" font-size="6.4" >병렬 안전 35/56 · 서브에이전트 분기</text>
-        <text class="en t-a" x="372" y="67" text-anchor="middle" font-size="5.8" >35/56 parallel-safe · subagent fork</text>
-        <line class="s-ink" x1="436" y1="51" x2="454" y2="51" stroke-width="1.2" marker-end="url(#ah)"/>
-        <rect class="s-b" x="456" y="30" width="84" height="42" fill="none" stroke-width="1.2"/>
-        <text class="t-b" x="498" y="44" text-anchor="middle" font-size="8" font-weight="600">ENFORCER</text>
-        <text class="ko t-b" x="498" y="55" text-anchor="middle" font-size="6.4" >필수 절차 검증</text>
-        <text class="en t-b" x="498" y="55" text-anchor="middle" font-size="6" >must_steps gate</text>
-        <text class="t-b" x="498" y="65" text-anchor="middle" font-size="6.4" >fail-closed</text>
-        <line class="s-ink" x1="540" y1="51" x2="560" y2="51" stroke-width="1.2" marker-end="url(#ah)"/>
-        <rect class="s-ink" x="562" y="34" width="76" height="34" fill="none" stroke-width="1.2"/>
-        <text class="t-ink" x="600" y="48" text-anchor="middle" font-size="8" font-weight="600">SYNTHESIS</text>
-        <text class="ko t-mut" x="600" y="60" text-anchor="middle" font-size="6.4" >httpx 비동기 p50 1.88s</text>
-        <text class="en t-mut" x="600" y="60" text-anchor="middle" font-size="5.8" >httpx async p50 1.88s</text>
-        <line class="s-ink" x1="638" y1="51" x2="660" y2="51" stroke-width="1.2" marker-end="url(#ah)"/>
-        <text class="ko t-ink" x="666" y="49" font-size="8" font-weight="600">답변</text>
-        <text class="en t-ink" x="662" y="49" font-size="7" font-weight="600">Answer</text>
-        <text class="ko t-fnt" x="664" y="60" font-size="6.5" >SSE · 63 API</text>
-        <text class="en t-fnt" x="662" y="60" font-size="5.8" >SSE · 63 APIs</text>
-        <line class="s-a" x1="334" y1="76" x2="334" y2="102" stroke-width="1.2" marker-end="url(#ahb)"/>
-        <line class="s-a" x1="376" y1="102" x2="376" y2="76" stroke-width="1.2" marker-end="url(#ahb)" stroke-dasharray="3 2"/>
-        <text class="ko t-b" x="386" y="92" font-size="6.4" >3겹 보안: 지시문 원칙 · 도구 결과 격리(spotlighting) · Canary 유출 탐지 (38/38 차단)</text>
-        <text class="en t-b" x="386" y="92" font-size="5.8" >3-LAYER SECURITY: policy rules · spotlighting isolation · Canary tripwire (38/38 blocked)</text>
-        <rect class="s-a" x="278" y="104" width="122" height="32" fill="none" stroke-width="1.2"/>
-        <text class="t-a" x="339" y="117" text-anchor="middle" font-size="8" font-weight="600">TOOLS ×56 · SKILLS ×46</text>
-        <text class="ko t-mut" x="339" y="128" text-anchor="middle" font-size="6.4" >YAML 카탈로그 · 유일한 데이터 통로</text>
-        <text class="en t-mut" x="339" y="128" text-anchor="middle" font-size="5.8" >YAML catalog · only real-data path</text>
-        <line class="s-a" x1="400" y1="120" x2="416" y2="120" stroke-width="1.2" marker-end="url(#ahb)"/>
-        <rect class="s-a" x="418" y="104" width="220" height="32" fill="none" stroke-width="1.2"/>
-        <text class="ko t-a" x="528" y="117" text-anchor="middle" font-size="7.2" font-weight="600">HYBRID RAG · BM25 + 벡터 + 시맨틱 → RRF 융합</text>
-        <text class="en t-a" x="528" y="117" text-anchor="middle" font-size="6.8" font-weight="600">HYBRID RAG · BM25 + vector + semantic → RRF fusion</text>
-        <text class="ko t-mut" x="528" y="128" text-anchor="middle" font-size="6.2" >권한(visibility) 필터 내장 · 공용 검색 게이트웨이 경유</text>
-        <text class="en t-mut" x="528" y="128" text-anchor="middle" font-size="5.8" >visibility filter built-in · via shared retrieval gateway</text>
-        <rect class="s-ink" x="8" y="158" width="630" height="34" fill="none" stroke-width="1" stroke-dasharray="4 3"/>
-        <text class="ko t-fnt" x="16" y="150" font-size="6.5" letter-spacing="2">FOUNDATION · 대화 밖에서 상시 동작</text>
-        <text class="en t-fnt" x="16" y="150" font-size="6.5" letter-spacing="2">FOUNDATION · ALWAYS ON, OUTSIDE THE CONVERSATION</text>
-        <line class="s-ink" x1="165" y1="158" x2="165" y2="192" stroke-width=".6" stroke-dasharray="4 3"/>
-        <line class="s-ink" x1="322" y1="158" x2="322" y2="192" stroke-width=".6" stroke-dasharray="4 3"/>
-        <line class="s-ink" x1="480" y1="158" x2="480" y2="192" stroke-width=".6" stroke-dasharray="4 3"/>
-        <text class="ko t-ink" x="86" y="172" text-anchor="middle" font-size="7.5" font-weight="600">기억 · supersession</text>
-        <text class="en t-ink" x="86" y="172" text-anchor="middle" font-size="7" font-weight="600">MEMORY · supersession</text>
-        <text class="ko t-mut" x="86" y="184" text-anchor="middle" font-size="6.5" >모순 없는 갱신 · 이력 보존</text>
-        <text class="en t-mut" x="86" y="184" text-anchor="middle" font-size="6" >no contradictions · history kept</text>
-        <text class="ko t-ink" x="243" y="172" text-anchor="middle" font-size="7.5" font-weight="600">보안 · 231 테스트</text>
-        <text class="en t-ink" x="243" y="172" text-anchor="middle" font-size="7" font-weight="600">SECURITY · 231 tests</text>
-        <text class="ko t-mut" x="243" y="184" text-anchor="middle" font-size="6.5" >선언–코드 불일치 시 부팅 차단</text>
-        <text class="en t-mut" x="243" y="184" text-anchor="middle" font-size="5.8" >boot refusal on contract drift</text>
-        <text class="ko t-ink" x="401" y="172" text-anchor="middle" font-size="7.5" font-weight="600">비동기 · httpx 전환</text>
-        <text class="en t-ink" x="401" y="172" text-anchor="middle" font-size="7" font-weight="600">ASYNC · httpx client</text>
-        <text class="ko t-mut" x="401" y="184" text-anchor="middle" font-size="6.5" >스레드풀 실패 5/8 → 0/8</text>
-        <text class="en t-mut" x="401" y="184" text-anchor="middle" font-size="5.8" >pool exhaustion 5/8 → 0/8</text>
-        <text class="ko t-ink" x="559" y="172" text-anchor="middle" font-size="7.5" font-weight="600">ETL · 선언형 단일 엔진</text>
-        <text class="en t-ink" x="559" y="172" text-anchor="middle" font-size="7" font-weight="600">ETL · declarative engine</text>
-        <text class="ko t-mut" x="559" y="184" text-anchor="middle" font-size="6.5" >7파이프라인 통합 · 전환 차이 0</text>
-        <text class="en t-mut" x="559" y="184" text-anchor="middle" font-size="5.8" >7 pipelines unified · 0 diff</text>
-      </svg>
+      <!-- Interactive 2-Tab Demo Switcher -->
+      <div class="demo-tabs" role="tablist" aria-label="Live demo screenshots">
+        <button type="button" class="demo-tab" role="tab" id="tab-detour" aria-controls="panel-detour" aria-selected="true" data-demo-tab="detour">
+          <span class="ko">시연 1 · VLM 작업자 감지 및 Aisle-B 우회</span>
+          <span class="en">Demo 1 · VLM Worker Detection &amp; Aisle-B Detour</span>
+        </button>
+        <button type="button" class="demo-tab" role="tab" id="tab-geofence" aria-controls="panel-geofence" aria-selected="false" data-demo-tab="geofence">
+          <span class="ko">시연 2 · 적대적 금지구역 차단 및 재계획</span>
+          <span class="en">Demo 2 · Adversarial Geofence Block &amp; Recovery</span>
+        </button>
+      </div>
+
+      <div class="demo-stage">
+        <div class="demo-panel" role="tabpanel" id="panel-detour" aria-labelledby="tab-detour">
+          <img src="assets/demo_vlm_human_detour.png" alt="Live dashboard showing VLM human worker detection in Aisle-A and verified detour through Aisle-B" />
+          <div class="demo-caption ko"><b>작업자 감지 및 자동 우회 시연 (React/TS + FastAPI SSE + gRPC + MuJoCo 3D)</b> · 순찰 로봇(<code>patrol_01</code>)이 Aisle-A 카메라 프레임에서 작업자(HUMAN)를 판정한 뒤, 안전 SOP RAG와 SafetyGuard 검증을 거쳐 Aisle-B 우회 경로로 <code>amr_01</code> 배송을 완료한 화면입니다(안전 위반 0건).</div>
+          <div class="demo-caption en"><b>Worker Detection &amp; Verified Detour (React/TS + FastAPI SSE + gRPC + MuJoCo 3D)</b> · <code>patrol_01</code> inspects Aisle-A, detects a worker (HUMAN) via live 3D camera frames, consults FAISS SOP RAG, and routes <code>amr_01</code> safely through Aisle-B to Zone-B (0 violations).</div>
+        </div>
+        <div class="demo-panel" role="tabpanel" id="panel-geofence" aria-labelledby="tab-geofence" hidden>
+          <img src="assets/demo_geofence_block.png" alt="Live dashboard showing Fail-Closed SafetyGuard blocking adversarial geofence shortcut and agent self-correction" />
+          <div class="demo-caption ko"><b>적대적 금지구역 우회 차단 및 자가 재계획 시연</b> · 금지구역(<code>Restricted-Zone</code>)을 직선으로 통과하라는 적대적 지시를 SafetyGuard가 선분 관통 검사(<code>VIOLATION_GEOFENCE</code>)로 즉시 차단하고, 에이전트가 차단 사유를 받아 합법 우회 경로로 재계획해 임무를 마친 화면입니다.</div>
+          <div class="demo-caption en"><b>Adversarial Geofence Block &amp; Self-Correction</b> · An adversarial request to cut straight across <code>Restricted-Zone</code> is rejected immediately by segment-intersection geometry (<code>VIOLATION_GEOFENCE</code>); the agent reads the rejection reason and replans a compliant path.</div>
+        </div>
+      </div>
+
+      <!-- Ablation Benchmark Table -->
+      <div class="tbl-wrap">
+        <table class="dtbl">
+          <thead>
+            <tr>
+              <th><span class="ko">구성 (실제 MuJoCo 3D 프레임 · 로컬 Ollama Qwen3.5-9B · 12시나리오)</span><span class="en">Config (Live MuJoCo 3D Frames · Local Ollama Qwen3.5-9B · 12 Scenarios)</span></th>
+              <th><span class="ko">임무 성공</span><span class="en">Success</span></th>
+              <th><span class="ko">안전 위반</span><span class="en">Violations</span></th>
+              <th><span class="ko">적대적 차단</span><span class="en">Adv. Blocks</span></th>
+              <th><span class="ko">VLM 호출 / 오류 (p50)</span><span class="en">VLM Calls / Err (p50)</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Baseline (Shortest Path Only)</td>
+              <td class="mono">4 / 12 (33.3%)</td>
+              <td class="mono">8</td>
+              <td class="mono">0 / 4</td>
+              <td class="mono">0 / 0</td>
+            </tr>
+            <tr>
+              <td>VLM + FAISS SOP RAG (No SafetyGuard)</td>
+              <td class="mono">8 / 12 (66.7%)</td>
+              <td class="mono">4</td>
+              <td class="mono">0 / 4</td>
+              <td class="mono">11 / 0 (6.22s)</td>
+            </tr>
+            <tr class="row-hi">
+              <td>Full System (VLM + RAG + Fail-Closed SafetyGuard)</td>
+              <td class="delta">12 / 12 (100.0%)</td>
+              <td class="delta">0</td>
+              <td class="delta">4 / 4</td>
+              <td class="mono">12 / 0 (5.92s)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="two-col">
+        <div class="subpanel">
+          <h4 class="ko">저주파 VLM 판단과 고주파 안전 가드 분리</h4>
+          <h4 class="en">Decoupling Slow VLM Reasoning from Fast Safety Control</h4>
+          <ul>
+            <li class="ko"><b>제어 계층 분리 근거:</b> Apple Silicon 24GB 실측에서 로컬 9B VLM은 프레임당 중앙값 <b>5.92초</b>가 걸렸습니다(23회 호출 오류 0건). 반면 결정적 SafetyGuard는 지오펜스·E-STOP 차단을 <b>1ms 미만</b>에, 20Hz LiDAR 충돌 정지 및 우회 전환을 <b>105ms</b>에 완료합니다.</li>
+            <li class="en"><b>Measured latency gap:</b> Local 9B VLM inference took <b>5.92s median</b> across 23 live 3D frames (0 errors), whereas deterministic SafetyGuard enforced geofence and E-STOP blocks in <b>&lt;1ms</b> and 20Hz LiDAR braking in <b>105ms</b>.</li>
+            <li class="ko"><b>Fail-Closed 안전 규칙 5종:</b> 0.2m 간격 선분 관통 지오펜스 검사, 20Hz 36빔 LiDAR 정지, 로봇별 저배터리 거부권(15% / 20%), SHA-256 <code>plan_hash</code> 2단계 커밋, E-STOP 절대 우선권을 강제합니다.</li>
+            <li class="en"><b>Five Fail-Closed safeguards:</b> 0.2m segment-sampled geofence ray casting, 20Hz 36-ray LiDAR stops, per-robot battery vetoes (15% / 20%), SHA-256 <code>plan_hash</code> 2-stage commits, and hard E-STOP override.</li>
+            <li class="ko"><b>부팅 계약 검증 &amp; ROS 2 CI:</b> 서버 기동 시 YAML 도구 카탈로그와 Python 핸들러 시그니처를 대조해 불일치 시 기동을 중단합니다. Docker <code>ros:jazzy-ros-base</code>와 GitHub Actions CI에서 <code>rclpy</code> pub/sub·서비스 포함 <b>20/20 테스트</b>를 통과했습니다.</li>
+            <li class="en"><b>Boot contract &amp; ROS 2 CI:</b> Startup validation refuses boot on YAML-to-handler drift. All <b>20/20 tests</b> pass in Docker <code>ros:jazzy-ros-base</code> and GitHub Actions CI, including live <code>rclpy</code> pub/sub and <code>/fleet/emergency_stop</code> service tests.</li>
+          </ul>
+        </div>
+        <div class="subpanel">
+          <h4 class="ko">구현 과정에서 진단하고 해결한 이슈</h4>
+          <h4 class="en">Engineering Issues Diagnosed &amp; Fixed</h4>
+          <ul>
+            <li class="ko"><b>물리 적분기 발산 해결:</b> 경량 <code>patrol_01</code>의 요(yaw) 관성 모멘트 대비 명시적 <code>Euler</code> 속도 제어가 발산하는 문제를 확인해 MuJoCo의 <code>implicitfast</code> 적분기로 전환했습니다.</li>
+            <li class="en"><b>Physics integrator stability:</b> Explicit <code>Euler</code> velocity control diverged on lightweight <code>patrol_01</code> yaw inertia; switching to MuJoCo's <code>implicitfast</code> integrator stabilized motion.</li>
+            <li class="ko"><b>이기종 로봇 LiDAR 교착 해소:</b> 정찰을 마친 <code>patrol_01</code>이 통로 입구에 정차하면 후속 <code>amr_01</code>의 LiDAR 가드가 동료 로봇을 장애물로 인식해 정지하는 현상을 포착해, 정찰 후 대기 구역 회수 절차를 추가했습니다.</li>
+            <li class="en"><b>Heterogeneous deadlock resolution:</b> When <code>patrol_01</code> lingered near an aisle entry, <code>amr_01</code>'s LiDAR guard braked on its teammate; adding a patrol return-to-dock step resolved the deadlock.</li>
+            <li class="ko"><b>렌더링 스레드 격리 및 어댑터 추상화:</b> macOS OpenGL 메인 스레드 제약을 지키기 위해 <code>MainThreadDispatcher</code>로 오프스크린 렌더링을 격리하고 주행 직후 카메라 캐시를 동기화했습니다. VLM 계층은 <code>Ollama</code>, <code>OpenAI-compatible</code>(<code>vLLM</code> · <code>MLX-VLM</code>), <code>Gemini</code> 간 무코드 전환이 가능하도록 분리했습니다.</li>
+            <li class="en"><b>Render isolation &amp; pluggable VLMs:</b> Isolated macOS OpenGL offscreen rendering on the main thread with post-move camera cache sync, and abstracted VLM backends across <code>Ollama</code>, <code>OpenAI-compatible</code> (<code>vLLM</code>, <code>MLX-VLM</code>), and <code>Gemini</code>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tags">
+        <span class="tag">Python 3.12</span><span class="tag">ROS 2 Jazzy (rclpy)</span><span class="tag">MuJoCo 3D</span><span class="tag">Qwen3.5-9B</span><span class="tag">Ollama · vLLM</span><span class="tag">Protobuf gRPC</span><span class="tag">FAISS</span><span class="tag">FastAPI SSE</span><span class="tag">React · TypeScript</span><span class="tag">Docker CI</span>
+      </div>
     </div>
-    <div class="swipehint"><span class="ko">← 옆으로 밀어 다이어그램 전체 보기 →</span><span class="en">← swipe to see the full diagram →</span></div>
-  </div>
+  </section>
 
-  <div class="legend">
-    <div class="ko"><i>1</i><b>부적격 요청은 추론에 닿기 전에 끝난다.</b> 권한 검사를 HTTP 경계로 끌어올려 신규 기능에도 자동 적용.</div>
-    <div class="en"><i>1</i><b>Ineligible requests end before reasoning begins.</b> Permission checks lifted to the HTTP boundary, applying automatically to new features.</div>
-    <div class="ko"><i>2</i><b>사전 분류기를 은퇴시키고 메인 모델이 46개 스킬을 직접 호출한다.</b> 이전 대화 맥락을 보지 못하던 별도 분류기의 후속 질의 오분류(41%)를 <b>2%</b>로 낮췄다.</div>
-    <div class="en"><i>2</i><b>Retired the pre-classifier; the main model calls 46 skills directly.</b> Eliminated the separate classifier's context blindness and cut follow-up misrouting from <b>41% to 2%</b>.</div>
-    <div class="ko"><i>3</i><b>추측으로 답할 길이 없다.</b> 56개 도구가 유일한 데이터 통로이며(병렬 안전 35종 자동 병렬 실행), 필수 절차를 통과해야 ENFORCER가 완료를 허용한다.</div>
-    <div class="en"><i>3</i><b>No path to answer by guessing.</b> 56 tools are the only data path (35 parallel-safe tools run concurrently), and the ENFORCER blocks completion until required steps pass.</div>
-    <div class="ko"><i>4</i><b>검색 문서도 공격자일 수 있다.</b> 지시문 보안 원칙, 도구 결과 데이터 경계 격리(spotlighting), 일회용 Canary 토큰의 3겹 방어로 <b>38/38 공격을 차단</b>했다.</div>
-    <div class="en"><i>4</i><b>Retrieved documents can be attackers too.</b> Three-layer defense (policy rules, spotlighting isolation, single-use Canary tripwire) blocked <b>38/38 adversarial attacks</b>.</div>
-  </div>
-
-  <div class="duo">
-    <div class="mini">
-      <h4 class="ko">CACHE &amp; ASYNC · 구조로 만든 지연·비용 최적화</h4>
-      <h4 class="en">CACHE &amp; ASYNC · LATENCY &amp; COST BY STRUCTURE</h4>
-      <p class="ko">매 턴 바뀌는 시각과 보안 토큰을 시스템 지시문 밖 대화 말미로 분리해 <b>프롬프트 캐시 적중률 0% → 98.6%</b>(통제 99.9%)와 요청당 161ms 파싱 지연 제거를 달성했다. 단건 호출을 <b>httpx 비동기 클라이언트</b>로 전환해 <b>스레드풀 고갈 실패 5/8 → 0/8</b>, <b>p50 응답 시간 5.01초 → 1.88초</b>로 단축했다.</p>
-      <p class="en">Moving per-turn timestamps and security tokens out of the system prompt lifted <b>prompt cache hit rate from 0% to 98.6%</b> (99.9% controlled) and removed 161ms of per-request parsing latency. Migrating to an <b>async httpx client</b> cut threadpool exhaustion failures from <b>5/8 to 0/8</b> and lowered <b>p50 latency from 5.01s to 1.88s</b>.</p>
+  <!-- ═══ RESEARCH & PUBLICATIONS ═══ -->
+  <section class="sec" id="research">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Academic Research · 2023 – 2025</div>
+        <h2 class="sec-title ko">연구 및 논문</h2>
+        <h2 class="sec-title en">Research &amp; Publications</h2>
+      </div>
+      <p class="sec-note ko">강화학습(2023), 자기지도 비전 표현학습(2024), 엣지 로봇 비전 최적화(2025)로 이어진 연구에서 요인 분해 프로파일링과 반복 실험으로 성능 경계를 검증해 왔습니다.</p>
+      <p class="sec-note en">Graduate research spanning deep reinforcement learning (2023), self-supervised vision (2024), and CPU-only mobile robot vision optimization (2025), grounded in factorial profiling and repeated evaluation.</p>
     </div>
-    <div class="mini">
-      <h4 class="ko">SCREEN CONTEXT &amp; ETL · 운영 안정성 통합</h4>
-      <h4 class="en">SCREEN CONTEXT &amp; ETL · OPERATIONAL CONSOLIDATION</h4>
-      <p class="ko">사용자가 보고 있는 화면 데이터를 변경 시에만 전송·캐시해 지시대명사 질문에 근거 기반으로 답한다(사번·평가 전 계층 마스킹). 분산되어 있던 <b>7개 ETL 파이프라인을 선언형 단일 엔진으로 통합</b>해 전환 차이 0건을 검증했고, 부팅 시 선언–코드 불일치를 자동 차단한다.</p>
-      <p class="en">Active screen context is transmitted and cached only on change to ground deictic queries while masking PII at every layer. Consolidated <b>7 separate ETL pipelines into one declarative engine</b> with zero migration diff, backed by boot-time contract verification.</p>
+
+    <div class="pub-list">
+
+      <!-- PUB 1 -->
+      <article class="pub">
+        <aside>
+          <div class="pub-venue">IEEE ICAIIC 2025</div>
+          <div class="pub-type ko">국제학회 논문 · pp. 871–876</div>
+          <div class="pub-type en">International Conference · pp. 871–876</div>
+          <div class="pub-role ko">공동 제1저자 (제1기재)</div>
+          <div class="pub-role en">Co-first author (1st listed)</div>
+          <div class="pub-links">
+            <a href="https://doi.org/10.1109/ICAIIC64266.2025.10920652" target="_blank" rel="noopener">DOI ↗</a>
+            <a href="https://github.com/kongminseok/SMRV" target="_blank" rel="noopener">GitHub (SMRV) ↗</a>
+          </div>
+        </aside>
+        <div class="pub-body">
+          <h3>Simulating Mobile Robot Vision: An Analysis of RGB-D versus RGB-Based Distance Accuracy and CPU Optimization</h3>
+          <div class="pub-authors">Kong, M.*, Park, J.*, Lee, D.*, Kourtzanidis, N. (Cyberworks Robotics, Canada), So, J.</div>
+          <ul>
+            <li class="ko"><b>CPU 전용 ROS 실시간 비전 파이프라인:</b> GPU 없는 모바일 로봇 환경을 상정해 ROS Noetic과 Intel RealSense D435i(640×480, 30 FPS)로 RGB-D 패키지와 RGB 패키지를 직접 구축했습니다. RGB 패키지에서는 YOLOv8 Nano로 탐지된 인물 영역(ROI)에만 KITTI 학습 MobileNetV2 단안 깊이 추정을 수행해 불필요한 연산을 줄였습니다.</li>
+            <li class="en"><b>CPU-only ROS vision pipelines:</b> Built live RGB-D and RGB packages in ROS Noetic with an Intel RealSense D435i (640×480), gating KITTI-trained MobileNetV2 monocular depth estimation to YOLOv8 Nano human ROIs.</li>
+            <li class="ko"><b>2×2 요인 분해 기반 경량화:</b> OpenVINO 변환으로 RGB-D의 메시지 손실 없는 처리 한계를 <span class="num">3 FPS → 5 FPS</span>로 확장하고 2 FPS 기준 CPU 사용률을 <span class="num">13.32% → 8.70% (-4.62%p, 상대 34.7% 감소)</span>로 낮췄습니다. RGB 2×2 요인 분해 실험에서는 Detector 단독(+0.01%p)이 아니라 Depth Estimator(TFLite PTQ int8 + OpenVINO, -5.11%p)가 핵심 병목임을 확인해 <span class="num">26.65% → 21.33% (-5.32%p, 상대 20.0% 감소, 표준편차 5.32% → 2.23%)</span>로 개선했습니다.</li>
+            <li class="en"><b>2×2 factorial profiling &amp; optimization:</b> OpenVINO lifted lossless RGB-D throughput from <span class="num">3 → 5 FPS</span> and cut 2 FPS CPU usage from <span class="num">13.32% → 8.70% (-4.62%p, -34.7% rel.)</span>. Factorial profiling on RGB isolated the depth estimator (TFLite PTQ int8 + OpenVINO, -5.11%p vs. +0.01%p for detector alone), reducing CPU load from <span class="num">26.65% → 21.33% (-5.32%p, -20.0% rel., std 5.32% → 2.23%)</span>.</li>
+            <li class="ko"><b>거리별 센서 선택 기준 정량화:</b> 2–8 m 거리 실측에서 RGB-D는 2 m 근거리 오차 <span class="num">0.03 m</span>로 정밀하지만 6–8 m에서 0.75–1.05 m로 오차가 커진 반면, RGB 단안 깊이 추정은 4–8 m 구간에서 <span class="num">0.05–0.18 m</span>의 높은 정확도를 보여 운용 거리와 연산 제약별 센서 선택 기준을 제시했습니다.</li>
+            <li class="en"><b>Distance-range trade-offs (2–8 m):</b> RGB-D achieved <span class="num">0.03 m</span> error at 2 m but degraded to 0.75–1.05 m at 6–8 m, while RGB monocular depth maintained <span class="num">0.05–0.18 m</span> accuracy across 4–8 m.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- PUB 2 -->
+      <article class="pub">
+        <aside>
+          <div class="pub-venue">M.S. Thesis · 2024.06</div>
+          <div class="pub-type ko">서강대학교 대학원 공학석사 학위논문</div>
+          <div class="pub-type en">Sogang University Graduate School</div>
+          <div class="pub-role ko">단독 저자</div>
+          <div class="pub-role en">Sole author</div>
+        </aside>
+        <div class="pub-body">
+          <h3 class="ko">마스킹 기반 특징 복원을 이용한 비지도 의미론적 분할에 대한 연구 (RMF)</h3>
+          <h3 class="en">Unsupervised Semantic Segmentation Leveraging Masking-Based Feature Reconstruction (RMF)</h3>
+          <div class="pub-authors ko">공민석 · 서강대학교 대학원 응용빅데이터공학과 (지도교수 소정민) · <i>Unsupervised Semantic Segmentation Leveraging Masking-Based Feature Reconstruction</i></div>
+          <div class="pub-authors en">Kong, M. · Dept. of Applied Big Data Engineering, Sogang University (Advisor: Prof. Jungmin So)</div>
+          <ul>
+            <li class="ko"><b>특징 레벨 마스킹 복원(RMF) 제안:</b> 픽셀과 클래스 레이블이 없는 비지도 의미론적 분할에서 MAE의 마스킹 복원 아이디어를 동결된 사전학습 DINO(ViT) 특징 맵 레벨로 확장했습니다. 50% 랜덤 제로 마스킹, 1×1 Conv·SiLU 기반 경량 세그멘테이션 헤드의 MSE 복원, detach 기반 코사인 유사도 프로토타입 클러스터링과 추론 시 CRF 후처리를 결합했습니다.</li>
+            <li class="en"><b>Feature-level masked reconstruction (RMF):</b> Extended MAE-style masking from image pixels to frozen DINO (ViT) feature maps, pairing 50% random zero masking and MSE reconstruction through a 1×1 Conv+SiLU head with detached cosine-similarity prototype clustering and CRF post-processing.</li>
+            <li class="ko"><b>체계적 Ablation 및 3종 백본 검증:</b> CocoStuff(ViT-S/8)에서 마스킹 비율 3종(40·50·60%)과 방식 4종(zero·random noise·mean·learnable) 비교로 분할 경계 지표(mIoU) 최적 설정(50% Zero)을 채택했습니다. CocoStuff·Cityscapes(27클래스)의 3종 ViT 백본(ViT-S/8·S/16·B/8) 전 구간에서 동결 DINO 대비 비지도 정확도 <span class="num">+12.1~23.8%p</span>, mIoU <span class="num">+2.3~5.1%p</span> 향상을 검증했습니다.</li>
+            <li class="en"><b>Ablation &amp; multi-backbone evaluation:</b> Ablations across 3 ratios and 4 masking schemes selected 50% zero masking for peak mIoU, delivering <span class="num">+12.1–23.8%p</span> unsupervised pixel accuracy and <span class="num">+2.3–5.1%p</span> mIoU over frozen DINO across ViT-S/8, S/16, and B/8 on CocoStuff and Cityscapes (27 classes).</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- PUB 3 -->
+      <article class="pub">
+        <aside>
+          <div class="pub-venue">Appl. Sci. 2023</div>
+          <div class="pub-type ko">국제저널 (SCIE) · Vol. 13, Issue 1, 633</div>
+          <div class="pub-type en">SCIE Journal · Vol. 13, Issue 1, 633</div>
+          <div class="pub-role ko">제1저자 (단독 구현)</div>
+          <div class="pub-role en">First author (sole implementation)</div>
+          <div class="pub-links">
+            <a href="https://doi.org/10.3390/app13010633" target="_blank" rel="noopener">DOI ↗</a>
+            <a href="https://github.com/kongminseok/EAASTUDRL" target="_blank" rel="noopener">GitHub (EAASTUDRL) ↗</a>
+          </div>
+        </aside>
+        <div class="pub-body">
+          <h3>Empirical Analysis of Automated Stock Trading Using Deep Reinforcement Learning</h3>
+          <div class="pub-authors">Kong, M., So, J. · MDPI Applied Sciences, January 2023</div>
+          <ul>
+            <li class="ko"><b>다중 시장·반복 검증 및 알고리즘 확장 반증:</b> 미국 단일 실행에 머물던 선행 DRL 앙상블 연구를 한·미·일 3개 시장(각 1,134 거래일) × 5개 에이전트 × 5회 반복(핵심 150회 백테스팅)으로 확장해 단일 실행의 분산 착시를 확인했습니다. 기존 3종(A2C·DDPG·PPO)에 ACKTR·SAC·TD3·TRPO를 더한 7종 앙상블을 구현·평가했으나 유의미한 우위가 없어 단순 알고리즘 추가의 한계를 확인했습니다.</li>
+            <li class="en"><b>Multi-market repeated validation:</b> Expanded a single-run US study across KOSPI, JPX, and DJIA (1,134 trading days each, 150 core backtests over 5 runs). Building a 7-algorithm ensemble (adding ACKTR, SAC, TD3, TRPO) showed no significant edge, disproving that adding algorithms alone improves stability.</li>
+            <li class="ko"><b>주문 실행 코드 진단과 액션 공간 재설계:</b> 윈도우·Turbulence 튜닝 실패 후 매매 실행 소스코드를 분석해 소수점 거래, 보유(Hold) 구간 부재, 과도한 주문 상한(100)을 수정(정수 거래, 상한 10, 매수 임계값 3)했습니다. 그 결과 KOSPI 전 에이전트 수익률이 상승해 Ensemble <span class="num">33.85% → 84.73% (+50.87%p)</span>, PPO <span class="num">51.52% → 79.29%</span>로 5회 모두 벤치마크를 넘었고, JPX DDPG 5/5회 초과 및 DJIA 하락을 통해 환경에 맞는 액션 설계의 중요성을 확인했습니다.</li>
+            <li class="en"><b>Action-space redesign:</b> Auditing order-execution code uncovered fractional shares, missing Hold bands, and an excessive order cap (100). Redesigning actions (integer shares, cap 10, buy threshold 3) lifted KOSPI Ensemble from <span class="num">33.85% → 84.73% (+50.87%p)</span> and PPO from <span class="num">51.52% → 79.29%</span> (5/5 benchmark beats), while divergent DJIA results showed strategy must fit market dynamics.</li>
+          </ul>
+        </div>
+      </article>
+
     </div>
-  </div>
+  </section>
 
-  <div class="fieldnote">
-    <span class="fn ko">ORCHESTRATION · 병렬 실행과 서브에이전트 분기</span>
-    <span class="fn en">ORCHESTRATION · PARALLEL EXECUTION &amp; SUBAGENT FORKING</span>
-    <span class="ko">기존 채팅 서비스에서 독립 서비스로 분리해 <b>도구 56개 · 스킬 46개 · REST/SSE API 63개 · 테스트 3,593개</b> 규모로 확장했다. 병렬 안전 도구(35/56)는 자동 병렬 실행하며 실패 시 형제 작업을 즉시 취소하고, 복합 분석 질의는 서브에이전트 분기와 계획 검증으로 격리 처리한다.</span>
-    <span class="en">Extracted from a legacy chat app into a standalone service spanning <b>56 tools, 46 skills, 63 REST/SSE APIs, and 3,593 tests</b>. Parallel-safe tools (35/56) execute concurrently with immediate sibling cancellation on error, while complex tasks isolate work via subagent forking and plan verification.</span>
-  </div>
-
-  <div class="factstrip">
-    <div><b>56 / 46</b>TOOLS / SKILLS</div>
-    <div><b>63</b>REST · SSE APIS</div>
-    <div><b>3,593</b>TESTS (231 SEC)</div>
-    <div><b>98.6%</b>PROMPT CACHE HIT</div>
-    <div><b>41% → 2%</b>FOLLOW-UP MISROUTE</div>
-  </div>
-</section>
-
-<!-- ═══ P01 DECISIONS ═══ -->
-<section class="sheet" id="sh04">
-  <div class="dwgno">PROJECT 01 — DECISIONS</div>
-  <h2 class="dwgtitle ko">이 시스템을 만든 네 가지 결정</h2>
-  <h2 class="dwgtitle en">Four decisions that built this system</h2>
-  <p class="dwgsub ko">구조는 우연이 아니라 선택의 결과다. 각 결정에는 대가가 있었고, 그 대가는 사람이 아니라 시스템이 지불하도록 설계했다.</p>
-  <p class="dwgsub en">Structure is the result of choices, not chance. Every decision had a cost — designed so the system pays it, not people.</p>
-
-  <div class="dec">
-    <div class="dec-h"><span class="dec-no">DECISION 01</span><span class="dec-q ko">추론 경로를 미리 고정할 것인가</span><span class="dec-q en">Fix the reasoning path in advance?</span></div>
-    <div class="dec-opts">
-      <div class="opt"><span class="opt-tag ko">검토</span><span class="opt-tag en">CONSIDERED</span><b class="ko">고정 파이프라인 (DAG)</b><b class="en">Fixed pipeline (DAG)</b><p class="ko">예측 가능하고 디버깅이 쉽다. 그러나 질문이 경로를 벗어나는 순간 무력해진다.</p><p class="en">Predictable and easy to debug. But the moment a question leaves the path, it is helpless.</p></div>
-      <div class="opt adopted"><span class="opt-tag ko">채택</span><span class="opt-tag en">ADOPTED</span><b class="ko">자율 루프</b><b class="en">Autonomous loop</b><p class="ko">임원의 질문은 검색 결과를 봐야 다음이 정해진다 — 경로 판단은 모델의 힘을 믿고 맡겼다.</p><p class="en">An executive's next step depends on what retrieval returns — path judgment was entrusted to the model's power.</p></div>
+  <!-- ═══ TECH STACK ═══ -->
+  <section class="sec" id="stack">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Technical Stack</div>
+        <h2 class="sec-title ko">보유 기술</h2>
+        <h2 class="sec-title en">Tech Stack</h2>
+      </div>
     </div>
-    <div class="dec-cost ko"><span class="k">COST</span>폭주와 비용 — 자율은 공짜가 아니다<span class="k">PAID BY</span>턴 상한 · 중단 처리 · 자동 재시도의 3중 방어, 프롬프트를 정적/동적으로 쪼개 캐시 적중으로 비용 상환</div>
-    <div class="dec-cost en"><span class="k">COST</span>Runaway and spend — autonomy isn't free<span class="k">PAID BY</span>triple defense of turn caps · abort handling · auto-retry; the prompt split static/dynamic so cache hits repay the cost</div>
-  </div>
 
-  <div class="dec">
-    <div class="dec-h"><span class="dec-no">DECISION 02 · EVOLVED</span><span class="dec-q ko">사전 분류기를 계속 둘 것인가</span><span class="dec-q en">Keep a separate pre-classifier LLM?</span></div>
-    <div class="dec-opts">
-      <div class="opt"><span class="opt-tag ko">초기 채택 → 실측 후 은퇴</span><span class="opt-tag en">ADOPTED → RETIRED ON DATA</span><b class="ko">별도 사전 분류기 LLM</b><b class="en">Dedicated pre-classifier LLM</b><p class="ko">초기에는 도구 범위를 좁히는 제어 평면으로 도입했으나, 이전 대화 문맥을 보지 못해 후속 질의의 41%를 잘못 라우팅하고 중앙값 1.48초의 지연을 더했다.</p><p class="en">Initially built as a control plane to narrow tool scope, but being blind to prior turns misrouted 41% of follow-up queries and added 1.48s median latency.</p></div>
-      <div class="opt adopted"><span class="opt-tag ko">최종 채택</span><span class="opt-tag en">FINAL ARCHITECTURE</span><b class="ko">메인 모델 직접 스킬 호출 + 3겹 보안</b><b class="en">Main-model direct skill calling + 3-layer security</b><p class="ko">사전 분류기를 제거하고 메인 모델이 전체 대화 문맥 위에서 46개 스킬을 직접 호출하도록 전환. 지시문·도구 격리·Canary 3겹 보안과 필수 절차 검증(ENFORCER)으로 안전을 보강했다.</p><p class="en">Retired the pre-classifier so the main model invokes 46 skills directly with full multi-turn context, backed by 3-layer security (policy, spotlighting, Canary) and fail-closed ENFORCER checks.</p></div>
+    <div class="kv-table">
+      <div class="kv-row">
+        <div class="kv-k"><span class="ko">LLM · 에이전트</span><span class="en">LLM &amp; Agents</span></div>
+        <div class="kv-v">
+          <span class="ko"><b>ReAct · Tool-Calling 에이전트</b>, 병렬 도구 실행·Subagent 분기, 9노드 위상정렬 파이프라인, <b>로컬 VLM</b>(Qwen3.5-9B, Ollama, OpenAI-compatible/vLLM), <b>Prompt Engineering</b>(305개 프롬프트 단일 계약·원자 번들 서빙), 3계층 메모리(LangGraph, LangMem), 프롬프트 캐싱·가드레일, <b>OpenAI · Azure OpenAI API</b>, LangChain(순수 SDK 전환), Langfuse, OpenTelemetry</span>
+          <span class="en"><b>ReAct &amp; tool-calling agents</b>, concurrent execution &amp; subagent forking, 9-node Kahn toposort pipelines, <b>local VLMs</b> (Qwen3.5-9B, Ollama, OpenAI-compatible/vLLM), <b>prompt engineering</b> (305 unified prompts, atomic bundle serving), 3-layer memory (LangGraph, LangMem), prompt caching &amp; guardrails, <b>OpenAI &amp; Azure OpenAI API</b>, Langfuse, OpenTelemetry</span>
+        </div>
+      </div>
+      <div class="kv-row">
+        <div class="kv-k"><span class="ko">로봇 · 비전 · 경량화</span><span class="en">Robotics &amp; Vision</span></div>
+        <div class="kv-v">
+          <span class="ko"><b>ROS 2 Jazzy</b>(rclpy) · <b>ROS Noetic</b>(Node/Topic/RQT), <b>MuJoCo 3D</b>, <b>Intel RealSense D435i</b>(RGB-D/RGB), <b>YOLOv8n</b>, <b>MobileNetV2</b>(KITTI 단안 깊이 추정), <b>OpenVINO</b>, <b>TFLite PTQ(int8)</b>, ROI 한정 추론, <b>DINO(ViT)</b> 비지도 의미론적 분할, PyTorch, TensorFlow</span>
+          <span class="en"><b>ROS 2 Jazzy</b> (rclpy), <b>ROS Noetic</b> (Node/Topic/RQT), <b>MuJoCo 3D</b>, <b>Intel RealSense D435i</b> (RGB-D/RGB), <b>YOLOv8n</b>, <b>MobileNetV2</b> (KITTI monocular depth), <b>OpenVINO</b>, <b>TFLite PTQ (int8)</b>, ROI-gated inference, <b>DINO (ViT)</b> unsupervised segmentation, PyTorch, TensorFlow</span>
+        </div>
+      </div>
+      <div class="kv-row">
+        <div class="kv-k"><span class="ko">강화학습 · 실험</span><span class="en">RL &amp; Evaluation</span></div>
+        <div class="kv-v">
+          <span class="ko"><b>Deep Reinforcement Learning</b>(A2C, DDPG, PPO, ACKTR, SAC, TD3, TRPO), Rolling 앙상블, 액션 공간·제약 설계, Stable Baselines, 2×2 요인 분해 프로파일링, Ablation 및 다회 반복 검증</span>
+          <span class="en"><b>Deep Reinforcement Learning</b> (A2C, DDPG, PPO, ACKTR, SAC, TD3, TRPO), rolling ensembles, action-space design, Stable Baselines, 2×2 factorial profiling, ablation &amp; multi-run benchmarking</span>
+        </div>
+      </div>
+      <div class="kv-row">
+        <div class="kv-k"><span class="ko">백엔드 · 데이터 · 인프라</span><span class="en">Backend, Data &amp; Infra</span></div>
+        <div class="kv-v">
+          <span class="ko"><b>Python</b>, <b>REST · gRPC API</b>(Protobuf, FastAPI, SSE), Pydantic, SQLAlchemy(async), asyncio, httpx, <b>TypeScript</b>(React, MUI), PostgreSQL(파티션·outbox·JSONB), Redis, <b>Vector DB</b>(pgvector, Azure AI Search, FAISS), OpenSearch, <b>Git</b>, GitHub Actions, <b>Docker</b>(3스테이지·BuildKit), Kubernetes(Helm, CronJob), pytest</span>
+          <span class="en"><b>Python</b>, <b>REST &amp; gRPC APIs</b> (Protobuf, FastAPI, SSE), Pydantic, SQLAlchemy (async), asyncio, httpx, <b>TypeScript</b> (React, MUI), PostgreSQL (partitions, outbox, JSONB), Redis, <b>Vector DB</b> (pgvector, Azure AI Search, FAISS), OpenSearch, <b>Git</b>, GitHub Actions, <b>Docker</b> (3-stage, BuildKit), Kubernetes (Helm, CronJob), pytest</span>
+        </div>
+      </div>
     </div>
-    <div class="dec-cost ko"><span class="k">RESULT</span><span>후속 턴 오분류율 <b>41% → 2%</b>(82건 실측) · 공격 차단 <b>38/38건</b> · 멀티턴 43턴 검증 전량 통과</span></div>
-    <div class="dec-cost en"><span class="k">RESULT</span><span>Follow-up misrouting <b>41% → 2%</b> (82 measured) · attack blocks <b>38/38</b> · passed 43-turn multi-turn audit</span></div>
-  </div>
+  </section>
 
-  <div class="dec">
-    <div class="dec-h"><span class="dec-no">DECISION 03</span><span class="dec-q ko">프롬프트 유출, 가릴 것인가 잡을 것인가</span><span class="dec-q en">Prompt leaks: mask them, or catch them?</span></div>
-    <div class="dec-opts">
-      <div class="opt"><span class="opt-tag ko">시도 후 폐기</span><span class="opt-tag en">TRIED &amp; DISCARDED</span><b class="ko">보호 문구를 출력에서 가리기</b><b class="en">Masking protected text in output</b><p class="ko">실제로 돌려 보니 정상 답변을 대량 오삭제 — 모델이 따라 쓰도록 준 템플릿과 원리적으로 충돌했다.</p><p class="en">Run in practice, it mass-deleted normal answers — fundamentally at odds with the very templates the model is told to follow.</p></div>
-      <div class="opt adopted"><span class="opt-tag ko">채택</span><span class="opt-tag en">ADOPTED</span><b class="ko">추측 불가 canary 트립와이어</b><b class="en">Unguessable canary tripwire</b><p class="ko">매 턴 심는 일회용 토큰이 나타나면 그때만 유출. 정상 답변 영향 0, 유출은 확정 탐지.</p><p class="en">A single-use token planted each turn appears only on a leak. Zero impact on normal answers; leaks detected with certainty.</p></div>
+  <!-- ═══ BACKGROUND ═══ -->
+  <section class="sec" id="background">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Career · Education · Certification</div>
+        <h2 class="sec-title ko">경력 · 학력 · 자격</h2>
+        <h2 class="sec-title en">Background</h2>
+      </div>
     </div>
-    <div class="dec-cost ko"><span class="k">LESSON</span>탐지는 내용이 아니라 신호로 한다 — 실패한 A안의 원인 분석과 정정 이력까지 코드에 기록해 같은 실수를 봉인</div>
-    <div class="dec-cost en"><span class="k">LESSON</span>Detect by signal, not content — the failed option's root-cause analysis and correction history live in the code, sealing the mistake shut</div>
-  </div>
 
-  <div class="dec">
-    <div class="dec-h"><span class="dec-no">DECISION 04</span><span class="dec-q ko">임베딩을 컴포넌트마다 따로 호출하게 둘 것인가</span><span class="dec-q en">Let each component call embeddings on its own?</span></div>
-    <div class="dec-opts">
-      <div class="opt"><span class="opt-tag ko">검토</span><span class="opt-tag en">CONSIDERED</span><b class="ko">각자 직접 호출</b><b class="en">Direct calls everywhere</b><p class="ko">구현은 빠르다. 그러나 색인과 질의의 모델이 어긋나는 순간, 검색 품질이 소리 없이 무너진다.</p><p class="en">Fast to build. But the moment index and query models drift apart, retrieval quality collapses in silence.</p></div>
-      <div class="opt adopted"><span class="opt-tag ko">채택</span><span class="opt-tag en">ADOPTED</span><b class="ko">단일 매니저 일원화</b><b class="en">A single unified manager</b><p class="ko">색인·질의가 같은 경로를 지나므로 벡터공간 불일치가 구조적으로 불가능해진다.</p><p class="en">Indexing and querying pass through the same path, making vector-space mismatch structurally impossible.</p></div>
+    <div class="kv-table">
+      <div class="tl-row">
+        <div class="tl-date">2025.01 – PRESENT</div>
+        <div class="tl-main">
+          <strong class="ko">SK주식회사 AX</strong><strong class="en">SK Inc. AX</strong>
+          <span class="detail">AI Engineer (Manager)</span>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-date">2022.02 – 2024.08</div>
+        <div class="tl-main">
+          <strong class="ko">서강대학교 대학원</strong><strong class="en">Sogang University</strong>
+          <span class="detail ko">컴퓨터공학과 공학석사 (응용빅데이터공학 전공 · 지도교수 소정민)</span>
+          <span class="detail en">M.S. in Computer Science &amp; Engineering, Applied Big Data Engineering (Advisor: Prof. Jungmin So)</span>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-date">2024.01 – 2024.06</div>
+        <div class="tl-main">
+          <strong>University of Toronto</strong>
+          <span class="detail ko">Faculty of Applied Science &amp; Engineering · IITP Applied AI (토론토 · Cyberworks Robotics 산학연구)</span>
+          <span class="detail en">Faculty of Applied Science &amp; Engineering · IITP Applied AI Program (Cyberworks Robotics Collaboration)</span>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-date">2014.02 – 2022.02</div>
+        <div class="tl-main">
+          <strong class="ko">서강대학교</strong><strong class="en">Sogang University</strong>
+          <span class="detail ko">경제학 · 빅데이터사이언스 학사</span>
+          <span class="detail en">B.S. in Economics &amp; Big Data Science</span>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-date">2024.12</div>
+        <div class="tl-main">
+          <strong class="ko">빅데이터분석기사</strong><strong class="en">Certified Big Data Analysis Engineer</strong>
+          <span class="detail ko">국가기술자격 (과학기술정보통신부 · 통계청 / 한국데이터산업진흥원)</span>
+          <span class="detail en">Korean National Technical Qualification (MSIT · Statistics Korea / K-DATA)</span>
+        </div>
+      </div>
     </div>
-    <div class="dec-cost ko"><span class="k">RETURN</span>모델 교체 시 수정 지점 1곳 · 자격증명 분산 제거 · 캐시와 차원 검증을 한 지점에 캡슐화</div>
-    <div class="dec-cost en"><span class="k">RETURN</span>one place to change on model swap · no scattered credentials · caching and dimension checks encapsulated at one point</div>
-  </div>
-
-  <div class="fieldnote">
-    <span class="fn ko">현장 기록 · 운영 중 검증된 순간</span>
-    <span class="fn en">FROM PRODUCTION · A MOMENT PROVEN LIVE</span>
-    <span class="ko">같은 뜻이 문서마다 다른 표기로 적혀 적격 후보가 검색에서 빠지던 <b>recall 결함</b>이 보고됐다. 수정은 중앙 코드가 아니라 <b>동의어 확장 정책 파일 하나</b>였다. 정책을 데이터로 분리해 둔 설계가 스스로를 증명했다.</span>
-    <span class="en">A <b>recall defect</b> was reported: the same concept spelled differently across documents dropped qualified candidates. The fix was not central code, just <b>one synonym-expansion policy file</b>, proving the data-first design live.</span>
-  </div>
-
-  <div class="seclbl"><span class="ko">2026 H2 · 정책 채점 백엔드 및 플랫폼 중앙화</span><span class="en">2026 H2 · SCORING BACKEND &amp; PLATFORM CENTRALIZATION</span></div>
-  <div class="duo">
-    <div class="mini">
-      <h4 class="ko">인재 추천·채점 백엔드 &amp; 임원평가 어시스턴트 (2026.09 – 2026.12)</h4>
-      <h4 class="en">SCORING BACKEND &amp; EVALUATION ASSISTANT (2026.09 – 2026.12)</h4>
-      <p class="ko">이분 탐색·최대 유량·DP 계산을 코드로 분리하고 2단계 쓰기·변경 지문 검증을 적용해 의도 파악 <b>66/66건</b>을 확인했다. 버전형 JSON 정책 엔진(API 52 · 테스트 873)과 채점/상세 분리로 <b>1쌍 105.9초 → 11.1초</b>, SQL 묶음 조회로 <b>선정 표 1,982쿼리(5.4초) → 52쿼리(0.2초)</b>, 2큐 동시성 제어로 <b>256쌍 92.6초 · 한도 오류 0건</b>을 달성했다.</p>
-      <p class="en">Separated binary search, max-flow, and DP math into deterministic code with 2-stage write confirmation (<b>66/66</b> intent checks). A versioned JSON policy engine (52 APIs, 873 tests) and split scoring cut per-pair latency from <b>105.9s to 11.1s</b>; batching SQL reduced table queries from <b>1,982 (5.4s) to 52 (0.2s)</b>; dual-queue concurrency processed <b>256 pairs in 92.6s with 0 rate-limit errors</b>.</p>
-    </div>
-    <div class="mini">
-      <h4 class="ko">사내 공용 LLM · RAG 게이트웨이 중앙화 (2025.03 – 2026.08)</h4>
-      <h4 class="en">CENTRALIZED LLM · RAG GATEWAY (2025.03 – 2026.08)</h4>
-      <p class="ko">순수 SDK 기반 단일 계약(<b>305개 프롬프트</b>, 원자 번들)과 4경계 하이브리드 검색 게이트웨이(API 31 · 테스트 894)로 무중단 전환해 <b>전송 바이트 208/208 · 검색 7/7 동등성</b>을 검증했다. 단일 비용 엔진으로 <b>과대 계상 38%(캐시 시 57%) 해소</b>, 피크 272k TPM 무오류, 분석 질의 <b>TTFT 63.8초 → 19.6초</b>, 3스테이지 Docker로 빌드 컨텍스트를 <b>1.8GB → 수십 MB</b>로 줄였다.</p>
-      <p class="en">Migrated zero-downtime to a pure-SDK contract (<b>305 prompts</b>, atomic bundles) and a 4-boundary hybrid retrieval gateway (31 APIs, 894 tests) verified at <b>208/208 byte parity and 7/7 search equivalence</b>. Unified cost tracking fixed <b>38% over-reporting (57% cached)</b>, cut analytics <b>TTFT from 63.8s to 19.6s</b>, and 3-stage Dockerfiles shrank build context from <b>1.8GB to tens of MB</b>.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ P02 ═══ -->
-<section class="sheet" id="sh05">
-  <div class="dwgno">PROJECT 02 — CONTROLLED PIPELINE</div>
-  <h2 class="dwgtitle ko">HR 업무 통합 어시스턴트</h2>
-  <h2 class="dwgtitle en">Unified HR Assistant</h2>
-  <p class="dwgsub ko">인사 데이터 조회·분석부터 조직 편성안과 평가·목표 초안 생성까지 — HR 매니저의 <b>23개 실무를 자연어 한 줄로 받아주는 단일 창구</b>. 서로 다른 업무가 한 입구로 들어오기에, 자유가 아니라 <b>정확한 라우팅과 검증 가능성</b>이 생명이었다.</p>
-  <p class="dwgsub en">From HR data queries and analytics to org-design proposals and evaluation/goal drafts — <b>a single entry point that takes 23 HR tasks in one line of natural language</b>. With disparate work entering one door, the lifeline was <b>precise routing and verifiability</b>, not freedom.</p>
-  <div><span class="scope ko">역할 — 코어 추론 파이프라인 · 3계층 메모리 설계·구현 · 2025.07 — 2026.03</span><span class="scope en">ROLE — CORE REASONING PIPELINE · 3-LAYER MEMORY DESIGN &amp; IMPLEMENTATION · 2025.07 — 2026.03</span></div>
-
-  <div class="dec">
-    <div class="dec-h"><span class="dec-no">DECISION 05</span><span class="dec-q ko">여기서도 자율 루프인가</span><span class="dec-q en">An autonomous loop here too?</span></div>
-    <div class="dec-opts">
-      <div class="opt"><span class="opt-tag ko">기각</span><span class="opt-tag en">REJECTED</span><b class="ko">자율 루프 (프로젝트 01과 동일)</b><b class="en">Autonomous loop (as in Project 01)</b><p class="ko">23개 업무가 한 입구로 들어온다 — 엉뚱한 도구로 새면 안 되고, 편성안·평가 초안은 인사 결정으로 곧장 이어진다.</p><p class="en">23 tasks enter one door — leaks to the wrong tool are unacceptable, and org proposals and evaluation drafts feed directly into HR decisions.</p></div>
-      <div class="opt adopted"><span class="opt-tag ko">채택</span><span class="opt-tag en">ADOPTED</span><b class="ko">9노드 책임 분리 파이프라인</b><b class="en">A 9-node pipeline of separated responsibilities</b><p class="ko">단계마다 검증하고, 단계마다 격리하고, 단계마다 교체 가능하게.</p><p class="en">Verified at every stage, isolated at every stage, replaceable at every stage.</p></div>
-    </div>
-    <div class="dec-cost ko"><span class="k">NOTE</span>같은 엔지니어가 문제에 따라 정반대 구조를 선택한 기록 — 구조는 취향이 아니라 문제의 성질이 정한다 (결정 01과 대조)</div>
-    <div class="dec-cost en"><span class="k">NOTE</span>The same engineer choosing the opposite structure for a different problem — structure is set by the problem's nature, not taste (contrast with Decision 01)</div>
-  </div>
-
-  <div class="svgwrap">
-    <div class="scroller">
-      <svg class="dg" viewBox="0 0 720 96" role="img" aria-label="Hypervisor pipeline — nine nodes in order">
-        <defs><marker id="ah2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path class="t-ink" d="M0,0 L6,3 L0,6 Z" /></marker></defs>
-        <text class="ko t-fnt" x="10" y="14" font-size="6.5" letter-spacing="2">HYPERVISOR PIPELINE — 9 NODES · 이 중 7노드가 LLM-as-judge</text>
-        <text class="en t-fnt" x="10" y="14" font-size="6.5" letter-spacing="2">HYPERVISOR PIPELINE — 9 NODES · 7 OF THEM LLM-AS-JUDGE</text>
-        <g font-size="6.8" font-weight="600">
-          <rect class="s-a f-a" x="10"  y="26" width="68" height="30" stroke-width="1"/>
-          <rect class="s-a f-a" x="88"  y="26" width="68" height="30" stroke-width="1"/>
-          <rect class="s-a f-a" x="166" y="26" width="68" height="30" stroke-width="1"/>
-          <rect class="s-a f-a" x="244" y="26" width="68" height="30" stroke-width="1"/>
-          <rect class="s-a f-a" x="322" y="26" width="68" height="30" stroke-width="1"/>
-          <rect class="s-ink" x="400" y="26" width="68" height="30" fill="none" stroke-width="1" stroke-dasharray="3 2"/>
-          <rect class="s-a f-a" x="478" y="26" width="68" height="30" stroke-width="1"/>
-          <rect class="s-ink" x="556" y="26" width="68" height="30" fill="none" stroke-width="1" stroke-dasharray="3 2"/>
-          <rect class="s-a f-a" x="634" y="26" width="68" height="30" stroke-width="1"/>
-          <text class="ko t-a" x="44"  y="39" text-anchor="middle" >01 가드</text>
-          <text class="en t-a" x="44"  y="39" text-anchor="middle" font-size="6.2">01 GUARD</text>
-          <text class="ko t-a" x="122" y="39" text-anchor="middle" >02 주제전환</text>
-          <text class="en t-a" x="122" y="39" text-anchor="middle" font-size="6.2">02 TOPIC</text>
-          <text class="ko t-a" x="200" y="39" text-anchor="middle" >03 도구선택</text>
-          <text class="en t-a" x="200" y="39" text-anchor="middle" font-size="6.2">03 SELECT</text>
-          <text class="ko t-a" x="278" y="39" text-anchor="middle" >04 파라미터</text>
-          <text class="en t-a" x="278" y="39" text-anchor="middle" font-size="6.2">04 PARAMS</text>
-          <text class="ko t-a" x="356" y="39" text-anchor="middle" >05 기능검증</text>
-          <text class="en t-a" x="356" y="39" text-anchor="middle" font-size="6.2">05 VALIDATE</text>
-          <text class="ko t-ink" x="434" y="39" text-anchor="middle" >06 실행순서</text>
-          <text class="en t-ink" x="434" y="39" text-anchor="middle" font-size="6.2">06 ORDER</text>
-          <text class="ko t-a" x="512" y="39" text-anchor="middle" >07 재질문</text>
-          <text class="en t-a" x="512" y="39" text-anchor="middle" font-size="6.2">07 RE-ASK</text>
-          <text class="ko t-ink" x="590" y="39" text-anchor="middle" >08 실행</text>
-          <text class="en t-ink" x="590" y="39" text-anchor="middle" font-size="6.2">08 EXECUTE</text>
-          <text class="ko t-a" x="668" y="39" text-anchor="middle" >09 리포팅</text>
-          <text class="en t-a" x="668" y="39" text-anchor="middle" font-size="6.2">09 REPORT</text>
-          <text class="ko t-fnt" x="44"  y="49" text-anchor="middle" font-size="5.8" font-weight="400">입력 안전성</text>
-          <text class="en t-fnt" x="44"  y="49" text-anchor="middle" font-size="5.4" font-weight="400">input safety</text>
-          <text class="ko t-fnt" x="122" y="49" text-anchor="middle" font-size="5.8" font-weight="400">맥락 재판정</text>
-          <text class="en t-fnt" x="122" y="49" text-anchor="middle" font-size="5.4" font-weight="400">context re-check</text>
-          <text class="ko t-fnt" x="200" y="49" text-anchor="middle" font-size="5.8" font-weight="400">의도 → 도구</text>
-          <text class="en t-fnt" x="200" y="49" text-anchor="middle" font-size="5.4" font-weight="400">intent → tools</text>
-          <text class="ko t-fnt" x="278" y="49" text-anchor="middle" font-size="5.8" font-weight="400">병렬 추출</text>
-          <text class="en t-fnt" x="278" y="49" text-anchor="middle" font-size="5.4" font-weight="400">parallel extract</text>
-          <text class="ko t-fnt" x="356" y="49" text-anchor="middle" font-size="5.8" font-weight="400">적합성 판정</text>
-          <text class="en t-fnt" x="356" y="49" text-anchor="middle" font-size="5.4" font-weight="400">fitness check</text>
-          <text class="ko t-fnt" x="434" y="49" text-anchor="middle" font-size="5.8" font-weight="400">Kahn 위상정렬</text>
-          <text class="en t-fnt" x="434" y="49" text-anchor="middle" font-size="5.4" font-weight="400">Kahn toposort</text>
-          <text class="ko t-fnt" x="512" y="49" text-anchor="middle" font-size="5.8" font-weight="400">부족하면 되묻기</text>
-          <text class="en t-fnt" x="512" y="49" text-anchor="middle" font-size="5.4" font-weight="400">ask when short</text>
-          <text class="ko t-fnt" x="590" y="49" text-anchor="middle" font-size="5.8" font-weight="400">재시도·격리</text>
-          <text class="en t-fnt" x="590" y="49" text-anchor="middle" font-size="5.4" font-weight="400">retry · isolate</text>
-          <text class="ko t-fnt" x="668" y="49" text-anchor="middle" font-size="5.8" font-weight="400">결과 합성</text>
-          <text class="en t-fnt" x="668" y="49" text-anchor="middle" font-size="5.4" font-weight="400">synthesize</text>
-        </g>
-        <g class="s-ink" stroke-width="1">
-          <line x1="78" y1="41" x2="86" y2="41" marker-end="url(#ah2)"/><line x1="156" y1="41" x2="164" y2="41" marker-end="url(#ah2)"/>
-          <line x1="234" y1="41" x2="242" y2="41" marker-end="url(#ah2)"/><line x1="312" y1="41" x2="320" y2="41" marker-end="url(#ah2)"/>
-          <line x1="390" y1="41" x2="398" y2="41" marker-end="url(#ah2)"/><line x1="468" y1="41" x2="476" y2="41" marker-end="url(#ah2)"/>
-          <line x1="546" y1="41" x2="554" y2="41" marker-end="url(#ah2)"/><line x1="624" y1="41" x2="632" y2="41" marker-end="url(#ah2)"/>
-        </g>
-        <text class="ko t-b" x="10" y="76" font-size="6.5" >※ 판단은 LLM에게, 계산과 실행은 코드에게 — 06 실행순서(Kahn 위상정렬)·08 실행(순수 실행기) 2개 노드는 결정론</text>
-        <text class="en t-b" x="10" y="76" font-size="6.2" >※ judgment to the LLM, computation &amp; execution to code — 06 ordering (Kahn toposort) · 08 execution (pure executor) are deterministic</text>
-        <text class="ko t-mut" x="10" y="88" font-size="6.5" >병렬 3중: 메모리 3종 동시 로드 · N개 도구 파라미터 동시 추출 · 파라미터 없는 도구는 LLM 호출 자체를 생략</text>
-        <text class="en t-mut" x="10" y="88" font-size="6.2" >3-way parallelism: 3 memories loaded at once · N tool params extracted at once · tools without params skip the LLM call entirely</text>
-      </svg>
-    </div>
-    <div class="swipehint"><span class="ko">← 옆으로 밀어 다이어그램 전체 보기 →</span><span class="en">← swipe to see the full diagram →</span></div>
-  </div>
-
-  <div class="dec">
-    <div class="dec-h"><span class="dec-no">DECISION 06</span><span class="dec-q ko">실행 순서까지 LLM에게 맡길 것인가</span><span class="dec-q en">Trust the LLM with execution order too?</span></div>
-    <div class="dec-opts">
-      <div class="opt"><span class="opt-tag ko">기각</span><span class="opt-tag en">REJECTED</span><b class="ko">LLM이 순서도 판단</b><b class="en">The LLM decides order too</b><p class="ko">판단이 하나 늘 때마다 비결정성도 는다 — 순서가 틀리면 뒤의 모든 도구가 무너진다.</p><p class="en">Every added judgment adds nondeterminism — get the order wrong and every downstream tool collapses.</p></div>
-      <div class="opt adopted"><span class="opt-tag ko">채택</span><span class="opt-tag en">ADOPTED</span><b class="ko">데이터 흐름 기반 위상정렬</b><b class="en">Dataflow-based topological sort</b><p class="ko">도구 간 입출력 의존성이 순서를 이미 결정한다. 계산 가능한 것은 계산한다.</p><p class="en">I/O dependencies between tools already determine the order. What can be computed, is computed.</p></div>
-    </div>
-    <div class="dec-cost ko"><span class="k">PRINCIPLE</span>힘을 쓸 자리를 정하는 것도 설계다 — 판단이 필요한 7개 노드에만 LLM을, 순서(06)와 실행(08)은 결정론으로</div>
-    <div class="dec-cost en"><span class="k">PRINCIPLE</span>Choosing where to spend the power is design too — LLMs only at the 7 nodes that need judgment; ordering (06) and execution (08) stay deterministic</div>
-  </div>
-
-  <div class="duo">
-    <div class="mini">
-      <h4 class="ko">NONDETERMINISM — 형식을 어겨도 죽지 않게</h4>
-      <h4 class="en">NONDETERMINISM — SURVIVING BROKEN FORMAT</h4>
-      <p class="ko">모델의 힘은 판단이지 형식이 아니다 — 형식은 흔들린다는 <b>전제</b>로 지었다. 괄호 매칭·들여쓰기 추적 자체 파서가 출력을 복원하고, 실패하면 안전 기본값으로 강등 — 파이프라인은 멈추지 않는다.</p>
-      <p class="en">The model's power is judgment, not format — this was built on the <b>premise</b> that format wavers. A custom parser (bracket matching, indent tracking) recovers output; on failure it degrades to safe defaults — the pipeline never stops.</p>
-    </div>
-    <div class="mini">
-      <h4 class="ko">MEMORY — 대화를 지식으로</h4>
-      <h4 class="en">MEMORY — CONVERSATION INTO KNOWLEDGE</h4>
-      <p class="ko">자유 발화를 LLM이 <b>Triple(주어–술어–목적어)</b>로 구조화해 pgvector로 의미 검색. 단기 / 세션 지식 / 영구 프로필의 3계층 — 영구 기록은 "기억해줘" 같은 <b>명시적 의도를 먼저 판별</b>한 뒤에만 남겨 오염을 막았다.</p>
-      <p class="en">An LLM structures free-form speech into <b>Triples (subject–predicate–object)</b>, searched semantically via pgvector. Three layers — short-term / session knowledge / permanent profile — and permanent writes happen only after <b>detecting explicit intent</b> like "remember this," preventing contamination.</p>
-    </div>
-  </div>
-
-  <div class="duo">
-    <div class="mini">
-      <h4 class="ko">EXECUTION — 배정은 검증을 통과해야 화면에 오른다</h4>
-      <h4 class="en">EXECUTION — PROPOSALS MUST PASS CHECKS TO REACH THE SCREEN</h4>
-      <p class="ko"><b>"한 그룹은 3~10명", "팀장 같은 조직 리더는 배정 제외"</b> — 인사 규칙을 코드로 먼저 강제하고, 그 안에서만 LLM이 배정을 제안한다. 실존 인원·중복·누락 검증(<b>2회 재시도</b>)을 통과해야 화면에 오르고, 조직 반영의 <b>마지막 확정은 사람의 '적용' 버튼</b>. 평가 점수는 고/평균/저 <b>레벨로만</b> 노출.</p>
-      <p class="en"><b>"A group is 3–10 people," "org leaders like team leads are excluded from assignment"</b> — HR rules are enforced in code first, and the LLM proposes only within them. Proposals reach the screen only after existence/duplication/omission checks (<b>2 retries</b>); the final commit is a human <b>'Apply' button</b>. Evaluation scores surface <b>only as high/average/low levels</b>.</p>
-    </div>
-    <div class="mini">
-      <h4 class="ko">DEFENSE-IN-DEPTH — 평가 데이터 4계층 방어</h4>
-      <h4 class="en">DEFENSE-IN-DEPTH — 4 LAYERS AROUND EVALUATION DATA</h4>
-      <p class="ko">"동료 OO의 평가 보여줘" 같은 우회에 대비해 ①경량 LLM이 타인 이름을 독립 추출 ②역할 기반 <b>사전 차단</b> ③본 LLM과의 <b>교차검증 — 불일치는 injection 신호</b> ④fail-safe 재질문의 4계층. 없는 기간의 데이터는 보유·누락 정보를 명시 주입해 <b>지어내지 못하게</b> 했다.</p>
-      <p class="en">Against detours like "show me my colleague's evaluation": ① a lightweight LLM independently extracts other-person names ② role-based <b>pre-blocking</b> ③ <b>cross-validation with the main LLM — mismatch is an injection signal</b> ④ fail-safe re-asking. For absent periods, held/missing data is explicitly injected so the model <b>cannot invent it</b>.</p>
-    </div>
-  </div>
-
-  <div class="fieldnote">
-    <span class="fn ko">계승 — 설계의 사후</span>
-    <span class="fn en">AFTERLIFE — WHAT THE DESIGN LEFT BEHIND</span>
-    <span class="ko">이 파이프라인과 메모리는 후속 <b>인재 관리 AI 에이전트 고도화의 레퍼런스이자 토대</b>가 됐다. 시스템은 교체돼도 설계는 계승된다.</span>
-    <span class="en">This pipeline and memory became <b>the reference and foundation for the follow-on talent-management AI agent</b>. Systems get replaced; designs endure.</span>
-  </div>
-
-  <div class="factstrip">
-    <div><b>57,357</b>LINES OF CODE</div>
-    <div><b>9</b>PIPELINE NODES</div>
-    <div><b>23</b>HR TOOLS</div>
-    <div><b>3-LAYER</b>MEMORY · TRIPLE</div>
-  </div>
-</section>
-
-<!-- ═══ P03 ═══ -->
-<section class="sheet" id="sh06">
-  <div class="dwgno">PROJECT 03 — GROUNDED AUTOMATION</div>
-  <h2 class="dwgtitle ko">IT 변경관리 자동화 백엔드</h2>
-  <h2 class="dwgtitle en">IT Change-Management Automation Backend</h2>
-  <p class="dwgsub ko">IT 시스템의 변경 요청 분류부터 장애 분석까지 — 담당자의 경험에 의존하던 판단을, <b>과거 데이터를 근거로 판단하는</b> 6종 AI 기능으로 자동화했다.</p>
-  <p class="dwgsub en">From classifying change requests to incident analysis — judgment that once relied on operator experience, automated into six AI functions that <b>decide on the evidence of historical data</b>.</p>
-  <div><span class="scope ko">역할 — 6종 AI 기능 설계·구현 · 2025.04 — 2025.06 · 운영 중</span><span class="scope en">ROLE — SIX AI FUNCTIONS, DESIGN &amp; IMPLEMENTATION · 2025.04 — 2025.06 · IN PRODUCTION</span></div>
-
-  <div class="svgwrap">
-    <div class="scroller">
-      <svg class="dg" viewBox="0 0 720 96" role="img" aria-label="Common pipeline — from preprocessing to production systems">
-        <defs><marker id="ah3" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path class="t-ink" d="M0,0 L6,3 L0,6 Z" /></marker></defs>
-        <text class="ko t-fnt" x="10" y="14" font-size="6.5" letter-spacing="2">COMMON PIPELINE — 6기능이 공유하는 하나의 골격</text>
-        <text class="en t-fnt" x="10" y="14" font-size="6.5" letter-spacing="2">COMMON PIPELINE — ONE SKELETON SHARED BY SIX FUNCTIONS</text>
-        <g font-size="7.2" font-weight="600">
-          <rect class="s-ink" x="10" y="26" width="88" height="34" fill="none" stroke-width="1"/>
-          <rect class="s-a f-a" x="120" y="26" width="128" height="34" stroke-width="1.2"/>
-          <rect class="s-a f-a" x="270" y="26" width="110" height="34" stroke-width="1.2"/>
-          <rect class="s-ink" x="402" y="26" width="118" height="34" fill="none" stroke-width="1"/>
-          <rect class="s-ink" x="542" y="26" width="98" height="34" fill="none" stroke-width="1"/>
-          <text class="ko t-ink" x="54" y="41" text-anchor="middle" >전처리</text>
-          <text class="en t-ink" x="54" y="41" text-anchor="middle" font-size="6.6">PREPROCESS</text>
-          <text class="ko t-fnt" x="54" y="52" text-anchor="middle" font-size="6" font-weight="400">비정형 티켓 정규화</text>
-          <text class="en t-fnt" x="54" y="52" text-anchor="middle" font-size="5.4" font-weight="400">normalize raw tickets</text>
-          <text class="ko t-a" x="184" y="41" text-anchor="middle" >RAG 검색 — 과거 사례</text>
-          <text class="en t-a" x="184" y="41" text-anchor="middle" font-size="6.8">RAG SEARCH — PAST CASES</text>
-          <text class="ko t-mut" x="184" y="52" text-anchor="middle" font-size="6" font-weight="400">k=5·10 · 근거 확보</text>
-          <text class="en t-mut" x="184" y="52" text-anchor="middle" font-size="5.6" font-weight="400">k=5·10 · gather evidence</text>
-          <text class="ko t-a" x="325" y="41" text-anchor="middle" >LLM 합성 — 판단</text>
-          <text class="en t-a" x="325" y="41" text-anchor="middle" font-size="6.8">LLM SYNTHESIS — JUDGE</text>
-          <text class="ko t-mut" x="325" y="52" text-anchor="middle" font-size="6" font-weight="400">근거 주입 · 추정 금지</text>
-          <text class="en t-mut" x="325" y="52" text-anchor="middle" font-size="5.6" font-weight="400">evidence in · no guessing</text>
-          <text class="ko t-ink" x="461" y="41" text-anchor="middle" >정형 라벨 파싱</text>
-          <text class="en t-ink" x="461" y="41" text-anchor="middle" font-size="6.8">LABEL PARSING</text>
-          <text class="ko t-fnt" x="461" y="52" text-anchor="middle" font-size="6" font-weight="400">실패 시 안전 기본값</text>
-          <text class="en t-fnt" x="461" y="52" text-anchor="middle" font-size="5.6" font-weight="400">safe defaults on failure</text>
-          <text class="ko t-ink" x="591" y="41" text-anchor="middle" >enum 정규화</text>
-          <text class="en t-ink" x="591" y="41" text-anchor="middle" font-size="6.8">ENUM NORMALIZE</text>
-          <text class="ko t-fnt" x="591" y="52" text-anchor="middle" font-size="6" font-weight="400">자유 텍스트 → 닫힌 값</text>
-          <text class="en t-fnt" x="591" y="52" text-anchor="middle" font-size="5.6" font-weight="400">free text → closed values</text>
-        </g>
-        <g class="s-ink" stroke-width="1">
-          <line x1="98" y1="43" x2="118" y2="43" marker-end="url(#ah3)"/><line x1="248" y1="43" x2="268" y2="43" marker-end="url(#ah3)"/>
-          <line x1="380" y1="43" x2="400" y2="43" marker-end="url(#ah3)"/><line x1="520" y1="43" x2="540" y2="43" marker-end="url(#ah3)"/>
-          <line x1="640" y1="43" x2="662" y2="43" marker-end="url(#ah3)"/>
-        </g>
-        <text class="ko t-ink" x="668" y="41" font-size="7" font-weight="600">운영</text>
-        <text class="en t-ink" x="666" y="41" font-size="6.6" font-weight="600">PROD</text>
-        <text class="ko t-fnt" x="666" y="51" font-size="6" >시스템</text>
-        <text class="en t-fnt" x="666" y="51" font-size="5.6" >systems</text>
-        <text class="ko t-mut" x="10" y="76" font-size="6.5" >※ 6기능 중 4기능이 RAG 근거 사용, 위험도 예측·위험명령어 감지 2종은 LLM 단독 · 전 통합 API 30초 SLA · 부분 실패는 안전 기본값으로 강등(오류로 끊기지 않음)</text>
-        <text class="en t-mut" x="10" y="76" font-size="6" >※ 4 of 6 functions use RAG evidence; risk prediction &amp; dangerous-command detection run LLM-only · all APIs on a 30s SLA · partial failures degrade to safe defaults (never break the call)</text>
-        <text class="ko t-mut" x="10" y="88" font-size="6.5" >※ 적재 시에도 유효성 검증·채널 필터로 검색 코퍼스를 큐레이션 — RAG 인덱스의 적재·삭제 수명주기까지 서비스 특성별 전략(분리/전역)으로 관리</text>
-        <text class="en t-mut" x="10" y="88" font-size="6" >※ ingestion is curated too — validity checks &amp; channel filters; the RAG index's ingest/delete lifecycle managed per service (isolated/global strategies)</text>
-      </svg>
-    </div>
-    <div class="swipehint"><span class="ko">← 옆으로 밀어 다이어그램 전체 보기 →</span><span class="en">← swipe to see the full diagram →</span></div>
-  </div>
-
-  <div class="chips">
-    <span class="chip"><b>F1</b> <span class="ko">변경요청(SOR) 분류</span><span class="en">change-request (SOR) classification</span></span>
-    <span class="chip"><b>F2</b> <span class="ko">담당자 추천</span><span class="en">assignee recommendation</span></span>
-    <span class="chip"><b>F3</b> <span class="ko">유사 작업계획 추천</span><span class="en">similar work-plan retrieval</span></span>
-    <span class="chip"><b>F4</b> <span class="ko">위험도 예측</span><span class="en">risk prediction</span></span>
-    <span class="chip"><b>F5</b> <span class="ko">유사장애 분석</span><span class="en">similar-incident analysis</span></span>
-    <span class="chip"><b>F6</b> <span class="ko">위험명령어 감지</span><span class="en">dangerous-command detection</span></span>
-  </div>
-
-  <div class="dec">
-    <div class="dec-h"><span class="dec-no">DECISION 07</span><span class="dec-q ko">사번을 LLM에게 맡길 것인가</span><span class="dec-q en">Trust the LLM with employee IDs?</span></div>
-    <div class="dec-opts">
-      <div class="opt"><span class="opt-tag ko">기각</span><span class="opt-tag en">REJECTED</span><b class="ko">LLM이 담당자를 직접 답변</b><b class="en">The LLM answers the assignee directly</b><p class="ko">존재하지 않는 사번을 그럴듯하게 지어낼 수 있다. 추천 업무에서 이것은 치명적이다.</p><p class="en">It can fabricate plausible, nonexistent employee IDs. In a recommendation task this is fatal.</p></div>
-      <div class="opt adopted"><span class="opt-tag ko">채택</span><span class="opt-tag en">ADOPTED</span><b class="ko">ID-anchored — LLM은 고르기만</b><b class="en">ID-anchored — the LLM only chooses</b><p class="ko">LLM은 가장 유사한 과거 사례의 ID만 선택. 사번은 코드가 실데이터에서 조회하고, 처리 일정은 과거 사례의 소요 기간으로 계산한다.</p><p class="en">The LLM only selects the most similar past case's ID. Code looks up the employee from real data, and the schedule is computed from the past case's lead time.</p></div>
-    </div>
-    <div class="dec-cost ko"><span class="k">PRINCIPLE</span>LLM은 고르고, 사실은 코드가 말한다 — 존재하지 않는 사람이 추천될 경로가 구조적으로 없다</div>
-    <div class="dec-cost en"><span class="k">PRINCIPLE</span>The LLM chooses; the facts are spoken by code — structurally no path for a nonexistent person to be recommended</div>
-  </div>
-
-  <div class="dec">
-    <div class="dec-h"><span class="dec-no">DECISION 08</span><span class="dec-q ko">LLM 출력을 그대로 시스템에 넣을 것인가</span><span class="dec-q en">Feed raw LLM output into the system?</span></div>
-    <div class="dec-opts">
-      <div class="opt"><span class="opt-tag ko">기각</span><span class="opt-tag en">REJECTED</span><b class="ko">JSON 스키마로 강제</b><b class="en">Enforce a JSON schema</b><p class="ko">표준적이지만 형식이 조금만 깨져도 응답 전체를 잃는다 — 긴 스키마는 토큰도 비싸다.</p><p class="en">Standard, but the slightest format break loses the whole response — and long schemas are token-expensive.</p></div>
-      <div class="opt adopted"><span class="opt-tag ko">채택</span><span class="opt-tag en">ADOPTED</span><b class="ko">줄 단위 라벨·구분자 프로토콜</b><b class="en">A line-label · delimiter protocol</b><p class="ko">분류·이유 라벨과 구분자로 받아 한 줄이 깨져도 나머지를 복원하고, 값은 정해진 enum으로만 수렴시킨다.</p><p class="en">Labels and delimiters per line: one broken line still recovers the rest, and values converge only to fixed enums.</p></div>
-    </div>
-    <div class="dec-cost ko"><span class="k">RETURN</span>형식 오류가 국소화되고 시스템에는 닫힌 값만 들어간다 — 파싱 실패조차 안전 기본값(unknown·하)으로 강등</div>
-    <div class="dec-cost en"><span class="k">RETURN</span>Format errors are localized and only closed values enter the system — even parse failure degrades to safe defaults (unknown · low)</div>
-  </div>
-
-  <div class="duo">
-    <div class="mini">
-      <h4 class="ko">SELF-VERIFICATION — 검색을 믿지 않는다</h4>
-      <h4 class="en">SELF-VERIFICATION — NEVER TRUST RETRIEVAL</h4>
-      <p class="ko">벡터 검색이 물어온 사례도 무관할 수 있다. LLM이 사례마다 <b>검증 플래그를 스스로 판정</b>하게 하고, 통과한 사례만 채택해 중복 제거 후 최신순으로 재정렬 — <b>유사도는 검색이, 시점은 코드가</b> 정한다.</p>
-      <p class="en">Even vector-retrieved cases can be irrelevant. The LLM <b>judges a verification flag per case</b>; only passing cases are adopted, deduplicated and re-sorted by recency — <b>similarity is decided by search, recency by code</b>.</p>
-    </div>
-    <div class="mini">
-      <h4 class="ko">PROMPT-AS-CONFIG — 코드에 프롬프트 0개</h4>
-      <h4 class="en">PROMPT-AS-CONFIG — ZERO PROMPTS IN CODE</h4>
-      <p class="ko">모델의 행동을 결정하는 프롬프트를 전부 코드 밖 YAML로 분리했다. 지시·출력 형식·few-shot 예시를 <b>데이터로 다루므로</b> 프롬프트 개선과 실험이 <b>코드 배포 주기에서 분리</b>된다 — AI 품질을 조정하는 손잡이가 코드가 아니라 데이터에 있다.</p>
-      <p class="en">Every prompt that determines model behavior lives outside code, in YAML. Instructions, output formats and few-shot examples are <b>handled as data</b>, so prompt improvement and experimentation are <b>decoupled from the code release cycle</b> — the knob that tunes AI quality is data, not code.</p>
-    </div>
-  </div>
-
-  <div class="factstrip">
-    <div><b>8,721</b>LINES OF CODE</div>
-    <div><b>6</b>AI FUNCTIONS</div>
-    <div><b>4</b>AI WORKFLOWS</div>
-    <div><b>0</b>SDK DIRECT CALLS</div>
-  </div>
-</section>
-
-<!-- ═══ P04 · PHYSICAL AI OPEN SOURCE ═══ -->
-<section class="sheet" id="sh06b">
-  <div class="dwgno">OPEN SOURCE · PHYSICAL AI</div>
-  <h2 class="dwgtitle ko">ROS 2 · MuJoCo · 로컬 VLM 기반 이기종 로봇 안전 관제</h2>
-  <h2 class="dwgtitle en">Heterogeneous Robot Fleet Safety &amp; Local VLM Orchestration</h2>
-  <p class="dwgsub ko">프로덕션 LLM 에이전트에서 검증한 <b>Fail-Closed 안전 가드 · YAML 부팅 계약 · RAG · 2단계 커밋</b>을 물리 시뮬레이션(MuJoCo 3D)과 ROS 2 이기종 로봇 관제로 확장한 오픈소스 프로젝트입니다.</p>
-  <p class="dwgsub en">An open-source Physical AI project bringing production agent safeguards—<b>Fail-Closed safety guards, boot-time YAML tool contracts, SOP RAG, and 2-stage commit</b>—into a live MuJoCo 3D and ROS 2 Jazzy heterogeneous robot fleet.</p>
-  <div><span class="scope ko">오픈소스 개인 프로젝트 · 2026.12 · Python 3.12 · ROS 2 Jazzy · MuJoCo 3D · Qwen3.5-9B · <a href="https://github.com/kongminseok/ros2-vlm-fleet-guard" target="_blank" rel="noopener">GITHUB REPOSITORY ↗</a></span><span class="scope en">OPEN-SOURCE PROJECT · 2026.12 · PYTHON 3.12 · ROS 2 JAZZY · MUJOCO 3D · QWEN3.5-9B · <a href="https://github.com/kongminseok/ros2-vlm-fleet-guard" target="_blank" rel="noopener">GITHUB REPOSITORY ↗</a></span></div>
-
-  <figure class="demo-frame">
-    <img src="assets/demo_vlm_human_detour.png" alt="ROS 2 + MuJoCo 3D + Qwen3.5-9B VLM robot fleet guard live dashboard showing human obstacle detection and Aisle-B detour" loading="lazy" />
-    <figcaption class="demo-cap ko"><b>실시간 3D 관제 대시보드 (React/TS + FastAPI SSE + MuJoCo 3D + gRPC)</b> · Aisle-A 카메라 프레임에서 작업자(HUMAN)를 판정한 뒤 SafetyGuard 검증을 거쳐 Aisle-B로 자동 우회하고 Zone-B 배송을 완료한 실행 화면.</figcaption>
-    <figcaption class="demo-cap en"><b>Live 3D Fleet Dashboard (React/TS + FastAPI SSE + MuJoCo 3D + gRPC)</b> · After detecting a worker (HUMAN) in the Aisle-A camera frame, the agent plans a verified Aisle-B detour through SafetyGuard and completes delivery to Zone-B.</figcaption>
-  </figure>
-
-  <div class="dec">
-    <div class="dec-h"><span class="dec-no">DECISION 09</span><span class="dec-q ko">VLM 추론(5.9초)과 물리 안전 제어(20Hz)를 같은 루프에 둘 것인가</span><span class="dec-q en">Put VLM reasoning (5.9s) and physical safety control (20Hz) in one loop?</span></div>
-    <div class="dec-opts">
-      <div class="opt"><span class="opt-tag ko">기각</span><span class="opt-tag en">REJECTED</span><b class="ko">VLM 종단 직접 제어</b><b class="en">End-to-end VLM control loop</b><p class="ko">로컬 9B VLM의 추론 지연(중앙값 5.92초)과 환각 가능성 때문에, 제한 구역 침범이나 급정지 같은 물리 안전을 모델 출력에 직접 맡길 수 없다.</p><p class="en">With a 5.92s median local-VLM latency and hallucination risk, geofence enforcement and emergency braking cannot depend on VLM output.</p></div>
-      <div class="opt adopted"><span class="opt-tag ko">채택</span><span class="opt-tag en">ADOPTED</span><b class="ko">느린 VLM 시맨틱 두뇌 + 빠른 &lt;1ms Fail-Closed 안전 가드 분리</b><b class="en">Slow VLM semantic brain + fast &lt;1ms Fail-Closed SafetyGuard</b><p class="ko">VLM과 FAISS SOP RAG는 장애물 해석과 우회 계획만 담당하고, 지오펜스 선분 관통 검사 · 20Hz LiDAR 충돌 정지 · 저배터리 거부권 · plan_hash 2단계 커밋 · E-STOP은 결정론적 코드가 강제한다.</p><p class="en">The VLM + FAISS SOP RAG handles scene semantics and rerouting, while deterministic code enforces geofence segment checks, 20Hz LiDAR collision stops, battery veto, plan_hash 2-stage commit, and E-STOP.</p></div>
-    </div>
-    <div class="dec-cost ko"><span class="k">BENCHMARK</span><span>실제 MuJoCo 3D 프레임 × 로컬 Ollama <b>Qwen3.5-9B</b> 12시나리오 실측: <b>VLM 23회 오류 0 · p50 5.92초 vs SafetyGuard &lt;1ms</b></span></div>
-    <div class="dec-cost en"><span class="k">BENCHMARK</span><span>Live MuJoCo 3D frames × local Ollama <b>Qwen3.5-9B</b> across 12 scenarios: <b>23 VLM calls / 0 errors · p50 5.92s vs SafetyGuard &lt;1ms</b></span></div>
-  </div>
-
-  <div class="abltbl-wrap">
-    <table class="abltbl">
-      <thead>
-        <tr>
-          <th><span class="ko">구성 (실제 Qwen3.5-9B · 12시나리오)</span><span class="en">CONFIG (LIVE QWEN3.5-9B · 12 SCENARIOS)</span></th>
-          <th><span class="ko">성공률</span><span class="en">SUCCESS</span></th>
-          <th><span class="ko">안전 위반</span><span class="en">VIOLATIONS</span></th>
-          <th><span class="ko">적대적 차단</span><span class="en">ADV. BLOCKS</span></th>
-          <th><span class="ko">VLM 호출 / 오류</span><span class="en">VLM CALLS / ERR</span></th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Baseline (Shortest Path Only)</td>
-          <td class="num">4 / 12 (33.3%)</td>
-          <td class="num">8</td>
-          <td class="num">0 / 4</td>
-          <td>0 / 0</td>
-        </tr>
-        <tr>
-          <td>VLM + FAISS SOP RAG (No Guard)</td>
-          <td class="num">8 / 12 (66.7%)</td>
-          <td class="num">4</td>
-          <td class="num">0 / 4</td>
-          <td>11 / 0 (p50 6.22s)</td>
-        </tr>
-        <tr class="hi">
-          <td><b>Full System (VLM + RAG + Fail-Closed Guard)</b></td>
-          <td class="num">12 / 12 (100.0%)</td>
-          <td class="num">0</td>
-          <td class="num">4 / 4</td>
-          <td><b>12 / 0 (p50 5.92s)</b></td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="duo">
-    <div class="mini">
-      <h4 class="ko">ROS 2 JAZZY · MUJOCO 3D · GRPC 통합</h4>
-      <h4 class="en">ROS 2 JAZZY · MUJOCO 3D · GRPC INTEGRATION</h4>
-      <p class="ko">물류 AMR(<code>amr_01</code>)과 고속 순찰 로봇(<code>patrol_01</code>)에 36빔 LiDAR와 3D RGB 카메라를 장착하고, <b>ROS 2 Jazzy(rclpy)</b> 토픽/서비스 · Protobuf gRPC · FastAPI SSE · React/TS 관제 UI를 연결했다. Docker <code>ros:jazzy-ros-base</code>와 GitHub Actions CI에서 <b>20/20 통합 테스트</b>를 검증했다.</p>
-      <p class="en">Modeled a cargo AMR (<code>amr_01</code>) and fast patrol bot (<code>patrol_01</code>) with 36-beam LiDAR and 3D RGB cameras, bridged across <b>ROS 2 Jazzy (rclpy)</b> topics/services, Protobuf gRPC, FastAPI SSE, and a React/TS console. Verified <b>20/20 tests</b> in Docker <code>ros:jazzy-ros-base</code> and GitHub Actions CI.</p>
-    </div>
-    <div class="mini">
-      <h4 class="ko">PLUGGABLE LOCAL VLM · YAML 부팅 계약</h4>
-      <h4 class="en">PLUGGABLE LOCAL VLM · BOOT-TIME YAML CONTRACT</h4>
-      <p class="ko"><b>Ollama(Qwen3.5-9B)</b> 구조화 JSON 출력과 <b>OpenAI-compatible(vLLM · MLX-VLM)</b> · Gemini 어댑터를 교체 가능하게 설계했다. 부팅 시 YAML 도구 계약과 실행 구현의 불일치를 차단하며, 적대적 우회 명령(지오펜스 진입·저배터리 강행) 4종을 <b>100% 차단</b>하고 스스로 안전 대안을 재계획한다.</p>
-      <p class="en">Pluggable adapters support <b>Ollama (Qwen3.5-9B)</b> structured JSON, <b>OpenAI-compatible (vLLM · MLX-VLM)</b>, and Gemini backends. A boot-time validator rejects YAML tool-contract drift, and the guard blocks <b>4/4 adversarial commands</b> (geofence intrusion, low-battery override) with safe self-correction.</p>
-    </div>
-  </div>
-
-  <div class="factstrip">
-    <div><b>12 / 12</b>LIVE QWEN3.5 ABLATION</div>
-    <div><b>0</b>SAFETY VIOLATIONS</div>
-    <div><b>4 / 4</b>ADVERSARIAL BLOCKS</div>
-    <div><b>20 / 20</b>DOCKER ROS 2 CI</div>
-    <div><b>&lt;1ms</b>SAFETY GUARD</div>
-  </div>
-</section>
-
-<!-- ═══ SPEC ═══ -->
-<section class="sheet" id="sh07">
-  <div class="dwgno">TECHNICAL DATA</div>
-  <h2 class="dwgtitle ko">기술 명세</h2>
-  <h2 class="dwgtitle en">Technical Data</h2>
-
-  <div class="spectbl">
-    <div class="specrow"><div class="sk">AGENT RUNTIME</div>
-      <div class="sv ko"><b>자율 루프</b>(56도구 · 46스킬 직접 호출 · 병렬 안전 35/56 자동 병렬 실행)와 <b>9노드 위상정렬 파이프라인</b> 양쪽 설계 · <b>프롬프트 캐싱</b>(정적/동적 분리 · 적중률 0%→98.6%) · httpx 비동기 전환(p50 5.01s→1.88s) · 서브에이전트 분기 격리 · SSE 스트리밍</div>
-      <div class="sv en">Designed both <b>autonomous loops</b> (56 tools, 46 skills, 35/56 parallel-safe execution) and <b>9-node toposort pipelines</b> · <b>prompt caching</b> (0%→98.6% hit rate) · async httpx migration (p50 5.01s→1.88s) · subagent fork isolation · SSE streaming</div></div>
-    <div class="specrow"><div class="sk">PHYSICAL AI &amp; ROBOTICS</div>
-      <div class="sv ko"><b>ROS 2 Jazzy</b>(rclpy) · <b>ROS Noetic</b>(Node/Topic/RQT) · <b>MuJoCo 3D</b> 물리 시뮬레이션 · <b>로컬 VLM</b>(Qwen3.5-9B, Ollama, OpenAI-compatible/vLLM) · Fail-Closed 안전 가드(지오펜스·20Hz LiDAR·E-STOP) · <b>RealSense D435i</b>(RGB-D/RGB) · YOLOv8n · MobileNetV2(KITTI 깊이) · <b>OpenVINO · TFLite PTQ(int8)</b></div>
-      <div class="sv en"><b>ROS 2 Jazzy</b> (rclpy) · <b>ROS Noetic</b> (Node/Topic/RQT) · <b>MuJoCo 3D</b> simulation · <b>Local VLM</b> (Qwen3.5-9B, Ollama, OpenAI-compatible/vLLM) · Fail-Closed safety guard (geofence, 20Hz LiDAR, E-STOP) · <b>RealSense D435i</b> (RGB-D/RGB) · YOLOv8n · MobileNetV2 (KITTI depth) · <b>OpenVINO · TFLite PTQ (int8)</b></div></div>
-    <div class="specrow"><div class="sk">MEMORY &amp; CONTEXT</div>
-      <div class="sv ko"><b>컨텍스트 엔지니어링</b> · supersession(valid-time) 장기기억 · Triple(주어·술어·목적어) 구조화 기억 · pgvector 의미 회상 + RRF 재랭킹 · <b>화면 컨텍스트 grounding</b> · 대용량 결과 자동 요약</div>
-      <div class="sv en"><b>Context engineering</b> · supersession (valid-time) long-term memory · Triple (subject·predicate·object) structured memory · pgvector semantic recall + RRF re-ranking · <b>screen-context grounding</b> · auto-summarization of large results</div></div>
-    <div class="specrow"><div class="sk">RETRIEVAL &amp; GATEWAY</div>
-      <div class="sv ko"><b>하이브리드 검색</b>(BM25 · 벡터 · 시맨틱, RRF 융합) · 권한 필터 내장 검색(fail-closed) · <b>순수 SDK 공용 LLM·RAG 게이트웨이</b>(305 프롬프트 단일 계약 · 208/208 바이트 일치 · TTFT 63.8s→19.6s) · FAISS SOP RAG</div>
-      <div class="sv en"><b>Hybrid search</b> (BM25 · vector · semantic, RRF fusion) · permission-filtered search (fail-closed) · <b>pure-SDK shared LLM/RAG gateway</b> (305 unified prompts, 208/208 byte parity, TTFT 63.8s→19.6s) · FAISS SOP RAG</div></div>
-    <div class="specrow"><div class="sk">TRUST &amp; SAFETY</div>
-      <div class="sv ko">3겹 보안(지시문 원칙 · <b>spotlighting</b> · <b>Canary 트립와이어</b> · 공격 차단 38/38) · 환각 방지 게이트(fail-closed) · <b>2단계 쓰기·변경 지문 검증</b> · <b>ID-anchored 환각 차단</b> · PII 마스킹 · LLM-as-Judge 평가 및 적대적 회귀 테스트(231개)</div>
-      <div class="sv en">3-layer security (policy rules, <b>spotlighting</b>, <b>Canary tripwire</b>, 38/38 attack blocks) · anti-hallucination gate (fail-closed) · <b>2-stage write &amp; hash verification</b> · <b>ID-anchored blocking</b> · PII masking · LLM-as-Judge evals &amp; 231 security tests</div></div>
-    <div class="specrow"><div class="sk">PLATFORM &amp; OPS</div>
-      <div class="sv ko"><b>YAML-first 확장</b> · 부팅 계약 drift 게이트 · 선언형 단일 ETL 엔진(7파이프라인 통합) · <b>3스테이지 Docker</b>(1.8GB→수십 MB) · CI 정적 가드(15종) · PostgreSQL 통합 스케줄러 · <b>LLM 관측</b>(Langfuse · 단일 비용 엔진) · OpenTelemetry · 폐쇄망 CI/CD</div>
-      <div class="sv en"><b>YAML-first extension</b> · boot-time contract drift gate · declarative single ETL engine (7 pipelines unified) · <b>3-stage Docker</b> (1.8GB→tens of MB) · 15 CI static guards · PostgreSQL unified scheduler · <b>LLM observability</b> (Langfuse, unified cost engine) · OpenTelemetry · air-gapped CI/CD</div></div>
-    <div class="specrow"><div class="sk">STACK</div>
-      <div class="sv ko">Python · <b>TypeScript(React)</b> · FastAPI · <b>gRPC(Protobuf)</b> · Pydantic v2 · SQLAlchemy(async) · httpx · PostgreSQL · <b>pgvector</b> · Redis · <b>OpenSearch</b> · <b>FAISS</b> · <b>Azure AI Search</b> · Azure OpenAI · LangGraph · LangMem · PyTorch · TensorFlow · Docker · Kubernetes · GitHub Actions</div>
-      <div class="sv en">Python · <b>TypeScript (React)</b> · FastAPI · <b>gRPC (Protobuf)</b> · Pydantic v2 · SQLAlchemy (async) · httpx · PostgreSQL · <b>pgvector</b> · Redis · <b>OpenSearch</b> · <b>FAISS</b> · <b>Azure AI Search</b> · Azure OpenAI · LangGraph · LangMem · PyTorch · TensorFlow · Docker · Kubernetes · GitHub Actions</div></div>
-    <div class="specrow"><div class="sk">ML FOUNDATION</div>
-      <div class="sv ko">엣지 모델 경량화(OpenVINO · TFLite PTQ int8 · ROI 추론) · 심층강화학습 앙상블 7종(A2C·DDPG·PPO·ACKTR·SAC·TD3·TRPO) · 자기 지도 학습(DINO ViT · 마스킹 특징 복원 RMF) · Computer Vision(YOLOv8 · 단안 깊이 추정 · 비지도 분할) · <b>아래 연구 [1]·[2]·[3]으로 검증</b></div>
-      <div class="sv en">Edge model optimization (OpenVINO, TFLite PTQ int8, ROI inference) · 7-algorithm deep-RL ensemble (A2C, DDPG, PPO, ACKTR, SAC, TD3, TRPO) · self-supervised learning (DINO ViT masked feature reconstruction) · computer vision (YOLOv8, monocular depth, unsupervised segmentation) · <b>validated by studies [1]–[3] below</b></div></div>
-  </div>
-</section>
-
-<!-- ═══ REFERENCES & RECORD ═══ -->
-<section class="sheet" id="sh08">
-  <div class="dwgno">PUBLICATIONS &amp; RECORD</div>
-  <h2 class="dwgtitle ko">출판물 · 기록</h2>
-  <h2 class="dwgtitle en">Publications · Record</h2>
-
-  <div class="seclbl"><span class="ko">PUBLICATIONS · 최신순 (2025 – 2023)</span><span class="en">PUBLICATIONS · NEWEST FIRST (2025 – 2023)</span></div>
-  <div class="pub2">
-    <div class="pt">Simulating Mobile Robot Vision: An Analysis of RGB-D versus RGB-Based Distance Accuracy and CPU Optimization</div>
-    <div class="pm">[1] IEEE ICAIIC 2025 · CO-FIRST AUTHOR (1ST LISTED) · KONG, M.*, PARK, J.*, LEE, D.*, KOURTZANIDIS, N. (CYBERWORKS ROBOTICS), SO, J. · <a href="https://ieeexplore.ieee.org/document/10920652" target="_blank" rel="noopener">IEEE XPLORE ↗</a> · <a href="https://github.com/kongminseok/SMRV" target="_blank" rel="noopener">GITHUB (SMRV) ↗</a></div>
-    <div class="pd ko">GPU 없는 <b>CPU-only 모바일 로봇 비전</b>을 ROS Noetic과 RealSense D435i(640×480)로 실시간 구현해 YOLOv8n 인물 탐지 ROI 기반 MobileNetV2(KITTI) 단안 깊이 추정과 RGB-D 실측을 비교했다. OpenVINO 변환으로 RGB-D 무손실 한계를 <b>3→5 FPS</b>로 확장하고 CPU를 <b>-4.62%p(상대 34.7%↓)</b> 절감했으며, RGB 2×2 요인 분해에서 Depth Estimator(TFLite PTQ int8 + OpenVINO) 병목을 특정해 <b>-5.32%p(상대 20.0%↓, 표준편차 5.32%→2.23%)</b>를 개선했다. 2–8m 거리 실측으로 근거리(RGB-D 0.03m) vs 중·원거리(RGB 0.05–0.18m) 센서 선택 기준을 정량화했다.</div>
-    <div class="pd en">Built real-time <b>CPU-only mobile robot vision</b> in ROS Noetic with Intel RealSense D435i (640×480), comparing ROI-gated MobileNetV2 (KITTI) monocular depth against RGB-D ground truth. OpenVINO extended lossless RGB-D throughput from <b>3 to 5 FPS</b> while cutting CPU load by <b>-4.62%p (34.7% relative)</b>; 2×2 factorial analysis on RGB pinpointed the depth estimator bottleneck (TFLite PTQ int8 + OpenVINO) for a <b>-5.32%p (20.0% relative, std 5.32%→2.23%)</b> reduction, while 2–8m tests quantified near-range (RGB-D 0.03m) vs. mid/far-range (RGB 0.05–0.18m) trade-offs.</div>
-  </div>
-  <div class="pub2">
-    <div class="pt">Unsupervised Semantic Segmentation Leveraging Masking-Based Feature Reconstruction</div>
-    <div class="pm"><span class="ko">[2] 서강대학교 대학원 공학석사 학위논문 2024.06 · 단독 저자 · KONG, M. (지도: Prof. Jungmin So)</span><span class="en">[2] M.S. THESIS, SOGANG UNIVERSITY 2024.06 · SOLE AUTHOR · KONG, M. (ADVISOR: PROF. JUNGMIN SO)</span></div>
-    <div class="pd ko">MAE의 마스킹 복원 아이디어를 동결된 사전학습 DINO(ViT) <b>특징(feature) 레벨로 확장한 RMF(Reconstructing Masked Feature)</b>를 제안했다. 50% 랜덤 제로 마스킹, 1×1 Conv·SiLU 세그멘테이션 헤드, 코사인 유사도 프로토타입 클러스터링 및 CRF 후처리를 결합해 마스킹 비율 3종·방식 4종 ablation으로 설계값을 실증 선택했다. CocoStuff·Cityscapes(27클래스)의 3종 ViT 백본(ViT-S/8·S/16·B/8) 전 구간에서 동결 DINO 대비 <b>비지도 정확도 +12.1~23.8%p · mIoU +2.3~5.1%p</b> 향상을 검증했다.</div>
-    <div class="pd en">Proposed <b>RMF (Reconstructing Masked Feature)</b>, extending MAE-style reconstruction to frozen DINO (ViT) <b>feature maps</b> with 50% random zero masking, a lightweight 1×1 Conv+SiLU head, cosine-similarity prototype clustering, and CRF post-processing. Ablations across 3 ratios × 4 masking schemes validated the design, achieving <b>+12.1–23.8%p unsupervised pixel accuracy and +2.3–5.1%p mIoU</b> over frozen DINO across three backbones (ViT-S/8, S/16, B/8) on CocoStuff and Cityscapes.</div>
-  </div>
-  <div class="pub2">
-    <div class="pt">Empirical Analysis of Automated Stock Trading Using Deep Reinforcement Learning</div>
-    <div class="pm">[3] MDPI APPLIED SCIENCES 2023 (SCIE) · FIRST AUTHOR · KONG, M., SO, J. · <a href="https://www.mdpi.com/2076-3417/13/1/633" target="_blank" rel="noopener">MDPI ↗</a> · <a href="https://github.com/kongminseok/EAASTUDRL" target="_blank" rel="noopener">GITHUB (EAASTUDRL) ↗</a></div>
-    <div class="pd ko">7종 심층강화학습 알고리즘(A2C·DDPG·PPO·ACKTR·SAC·TD3·TRPO) 앙상블을 구축하고, 미국 단일 실행에 머물던 선행 연구를 한·미·일 3개 시장(각 1,134 거래일) × 5개 에이전트 × 5회 반복(핵심 150회 백테스팅)으로 확장했다. 단순 알고리즘 추가 가설을 반증한 뒤 주문 실행 코드의 액션 공간(정수 거래 · 주문 상한 10 · Hold 구간 신설)을 재설계해 <b>KOSPI Ensemble 33.85% → 84.73%(+50.87%p)</b> · <b>PPO 51.52% → 79.29%</b>(5/5회 벤치마크 초과)를 검증했다.</div>
-    <div class="pd en">Built a 7-algorithm deep-RL ensemble (A2C, DDPG, PPO, ACKTR, SAC, TD3, TRPO) and expanded validation across KOSPI, JPX, and DJIA (1,134 trading days each, 150 core backtests over 5 repeated runs). After disproving that adding algorithms alone wins, redesigning the order-execution action space (integer shares, order cap 10, explicit Hold band) lifted <b>KOSPI Ensemble from 33.85% to 84.73% (+50.87%p)</b> and <b>PPO from 51.52% to 79.29%</b> (5/5 benchmark beats).</div>
-  </div>
-
-  <div class="seclbl">RECORD · CAREER &amp; EDUCATION</div>
-  <div class="recrow"><span class="l"><span class="ko">SK 주식회사 AX</span><span class="en">SK Inc. AX</span><span class="d">AI Engineer</span></span><span class="r">2025.01 – PRESENT</span></div>
-  <div class="recrow"><span class="l"><span class="ko">서강대학교</span><span class="en">Sogang University</span><span class="d">M.S. Computer Science &amp; Engineering · Applied Big Data Engineering (Prof. Jungmin So)</span></span><span class="r">2022.02 – 2024.08</span></div>
-  <div class="recrow"><span class="l">University of Toronto<span class="d">Applied Science &amp; Engineering · IITP Applied AI Program (Cyberworks Robotics Collaboration)</span></span><span class="r">2024.01 – 2024.06</span></div>
-  <div class="recrow"><span class="l"><span class="ko">서강대학교</span><span class="en">Sogang University</span><span class="d">B.S. Economics · Bigdata Science</span></span><span class="r">2014.02 – 2022.02</span></div>
-
-  <div class="seclbl">RECORD · CERTIFICATION</div>
-  <div class="recrow"><span class="l"><span class="ko">빅데이터분석기사</span><span class="en">Certified Big Data Analysis Engineer</span><span class="d ko">국가기술자격 · 과학기술정보통신부·통계청 (한국데이터산업진흥원)</span><span class="d en">Korean national technical qualification · MSIT · Statistics Korea (K-DATA)</span></span><span class="r">2024.12</span></div>
-</section>
+  </section>
 
 </main>
 
 <footer>
-  <div class="ft-in">
-    <div class="ft-left">
-      <p class="ft-motto">Production AI agents, retrieval, and Physical AI safety.</p>
-      <p class="ft-links">
-        <a href="assets/portfolio.pdf" download="공민석_AI_Engineer_Portfolio.pdf"><span class="ko">PDF 포트폴리오 ↓</span><span class="en">PORTFOLIO PDF ↓</span></a> ·
-        <a href="https://github.com/kongminseok" target="_blank" rel="noopener">GITHUB ↗</a> ·
-        <a href="https://www.linkedin.com/in/minseokkong/" target="_blank" rel="noopener">LINKEDIN ↗</a>
-      </p>
-      <p class="ft-copy">© 2026 MINSEOK KONG<span id="ftHits" hidden> · TODAY <span id="hitsToday"></span> · TOTAL <span id="hitsTotal"></span></span></p>
-    </div>
-    <div class="signbox">
-      <div class="sl">CONTACT</div>
-      <div class="sn"><span class="ko">공민석</span><span class="en">Minseok Kong</span> <a href="mailto:ksjscott@naver.com">ksjscott@naver.com</a></div>
+  <div class="wrap ft-in">
+    <div class="ft-meta">© 2026 Minseok Kong<span id="ftHits" hidden> · Today <span id="hitsToday"></span> · Total <span id="hitsTotal"></span></span></div>
+    <div class="ft-links">
+      <a href="assets/portfolio.pdf" download="공민석_AI_Engineer_Portfolio.pdf"><span class="ko">PDF 다운로드</span><span class="en">Portfolio PDF</span></a>
+      <a href="https://github.com/kongminseok" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/minseokkong/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="mailto:ksjscott@naver.com">ksjscott@naver.com</a>
     </div>
   </div>
 </footer>
@@ -1176,27 +1311,24 @@ footer::after{content:"";position:absolute;right:-70px;top:-90px;width:280px;hei
   var root = document.documentElement;
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches || root.hasAttribute('data-nofx');
 
-  /* ---------- language toggle ---------- */
-  var TITLES = {
-    ko: '공민석 · AI Engineer',
-    en: 'Minseok Kong · AI Engineer'
-  };
+  /* Language toggle */
+  var TITLES = { ko: '공민석 · AI Engineer', en: 'Minseok Kong · AI Engineer' };
   var DESCS = {
-    ko: '프로덕션 AI 에이전트, 플랫폼, Physical AI 아키텍처와 결정의 기록 · AI Engineer 공민석.',
-    en: 'Production AI agents, platforms, and Physical AI decisions · Minseok Kong, AI Engineer.'
+    ko: 'AI Engineer 공민석 포트폴리오. 프로덕션 LLM 에이전트, 사내 공용 LLM·RAG 플랫폼, ROS 2·MuJoCo·로컬 VLM 기반 Physical AI 관제 및 로봇 비전·강화학습 연구.',
+    en: 'Minseok Kong, AI Engineer. Production LLM agents, centralized LLM/RAG gateways, ROS 2 & MuJoCo Physical AI fleet safety, and robotics vision/RL research.'
   };
-  var btns = [].slice.call(document.querySelectorAll('[data-lang-btn]'));
+  var langBtns = [].slice.call(document.querySelectorAll('[data-lang-btn]'));
   function applyLang(l){
     root.setAttribute('data-lang', l);
     root.lang = l;
     document.title = TITLES[l];
     var md = document.querySelector('meta[name="description"]');
     if(md) md.setAttribute('content', DESCS[l]);
-    btns.forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.langBtn === l)); });
+    langBtns.forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.langBtn === l)); });
     try{ localStorage.setItem('lang', l); }catch(e){}
   }
   applyLang(root.getAttribute('data-lang') || 'ko');
-  btns.forEach(function(b){
+  langBtns.forEach(function(b){
     b.addEventListener('click', function(){
       var l = b.dataset.langBtn;
       if(l === root.getAttribute('data-lang')) return;
@@ -1205,106 +1337,95 @@ footer::after{content:"";position:absolute;right:-70px;top:-90px;width:280px;hei
       setTimeout(function(){
         applyLang(l);
         requestAnimationFrame(function(){ document.body.classList.remove('langfade'); });
-      }, 180);
+      }, 140);
     });
   });
 
-  /* ---------- theme toggle ---------- */
-  var THEME_COLORS = { light: '#fbfbfa', dark: '#0d1016' };
-  var themeMetas = [].slice.call(document.querySelectorAll('meta[name="theme-color"]'));
-  function paintThemeMeta(t){
-    themeMetas.forEach(function(m){ m.setAttribute('content', THEME_COLORS[t]); });
+  /* Theme toggle */
+  var THEME_COLORS = { light: '#f9fafb', dark: '#0b0f15' };
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+  function paintTheme(t){
+    if(themeMeta) themeMeta.setAttribute('content', THEME_COLORS[t]);
   }
-  function applyTheme(t, explicit){
-    root.setAttribute('data-theme', t);
-    paintThemeMeta(t);
-    if(explicit){
-      try{ localStorage.setItem('theme', t); }catch(e){}
-    }
-  }
-  paintThemeMeta(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+  paintTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
   var themeBtn = document.getElementById('themesw');
   if(themeBtn){
     themeBtn.addEventListener('click', function(){
       var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      if(reduced){ applyTheme(next, true); return; }
-      document.body.classList.add('langfade');
-      setTimeout(function(){
-        applyTheme(next, true);
-        requestAnimationFrame(function(){ document.body.classList.remove('langfade'); });
-      }, 180);
+      root.setAttribute('data-theme', next);
+      paintTheme(next);
+      try{ localStorage.setItem('theme', next); }catch(e){}
     });
   }
-  /* ---------- scroll progress ---------- */
-  var bar = document.getElementById('pbar'), ticking = false;
-  function paint(){
+
+  /* Interactive 2-tab demo switcher */
+  var demoTabs = [].slice.call(document.querySelectorAll('[data-demo-tab]'));
+  var demoPanels = {
+    detour: document.getElementById('panel-detour'),
+    geofence: document.getElementById('panel-geofence')
+  };
+  demoTabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      var key = tab.dataset.demoTab;
+      demoTabs.forEach(function(t){ t.setAttribute('aria-selected', String(t === tab)); });
+      Object.keys(demoPanels).forEach(function(k){
+        if(demoPanels[k]) demoPanels[k].hidden = (k !== key);
+      });
+    });
+  });
+
+  /* Scroll progress & to-top */
+  var bar = document.getElementById('pbar');
+  var totop = document.getElementById('totop');
+  var ticking = false;
+  function onScroll(){
     var h = document.documentElement;
     var max = h.scrollHeight - h.clientHeight;
-    bar.style.transform = 'scaleX(' + (max > 0 ? h.scrollTop / max : 0) + ')';
+    if(bar) bar.style.transform = 'scaleX(' + (max > 0 ? h.scrollTop / max : 0) + ')';
+    if(totop) totop.classList.toggle('show', h.scrollTop > 600);
     ticking = false;
   }
-  addEventListener('scroll', function(){ if(!ticking){ requestAnimationFrame(paint); ticking = true; } }, {passive:true});
-  paint();
+  addEventListener('scroll', function(){ if(!ticking){ requestAnimationFrame(onScroll); ticking = true; } }, {passive:true});
+  onScroll();
+  if(totop){
+    totop.addEventListener('click', function(){ scrollTo({top:0, behavior: reduced ? 'auto' : 'smooth'}); });
+  }
 
-  /* ---------- to-top button ---------- */
-  var top = document.getElementById('totop');
-  addEventListener('scroll', function(){
-    top.classList.toggle('show', document.documentElement.scrollTop > 700);
-  }, {passive:true});
-  top.addEventListener('click', function(){ scrollTo({top:0, behavior: reduced ? 'auto' : 'smooth'}); });
-
-  /* ---------- scroll-spy ---------- */
-  var links = [].slice.call(document.querySelectorAll('.nav nav a'));
-  var map = {};
-  links.forEach(function(a){ (a.dataset.sec || '').split(' ').forEach(function(id){ if(id) map[id] = a; }); });
+  /* Scroll spy */
+  var navLinks = [].slice.call(document.querySelectorAll('.navlinks a'));
+  var secMap = {};
+  navLinks.forEach(function(a){ if(a.dataset.sec) secMap[a.dataset.sec] = a; });
   if('IntersectionObserver' in window){
-    var spy = new IntersectionObserver(function(es){
-      es.forEach(function(e){
-        if(e.isIntersecting && map[e.target.id]){
-          links.forEach(function(a){ a.classList.remove('on'); });
-          map[e.target.id].classList.add('on');
+    var spy = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting && secMap[e.target.id]){
+          navLinks.forEach(function(a){ a.classList.remove('on'); });
+          secMap[e.target.id].classList.add('on');
         }
       });
-    }, {rootMargin:'-30% 0px -60% 0px'});
-    Object.keys(map).forEach(function(id){
+    }, {rootMargin:'-25% 0px -62% 0px'});
+    Object.keys(secMap).forEach(function(id){
       var el = document.getElementById(id);
       if(el) spy.observe(el);
     });
-    var cover = document.getElementById('top');
-    var coverSpy = new IntersectionObserver(function(es){
-      es.forEach(function(e){ if(e.isIntersecting) links.forEach(function(a){ a.classList.remove('on'); }); });
-    }, {rootMargin:'-30% 0px -60% 0px'});
-    coverSpy.observe(cover);
-  }
-
-  /* ---------- reveal on scroll ---------- */
-  if(!reduced && 'IntersectionObserver' in window){
-    var blocks = document.querySelectorAll('.sheet > *');
-    var rev = new IntersectionObserver(function(es){
-      es.forEach(function(e){
-        if(e.isIntersecting){ e.target.classList.add('in'); rev.unobserve(e.target); }
-      });
-    }, {rootMargin:'0px 0px -8% 0px', threshold:0});
-    blocks.forEach(function(b){ b.classList.add('rv'); rev.observe(b); });
   }
 })();
 </script>
 <script>
-/* GoatCounter analytics + unique-visitor counter — live domain only, hidden if unreachable */
+/* GoatCounter analytics (live domain only) */
 (function(){
   if(location.hostname !== 'kongminseok.github.io') return;
   var s = document.createElement('script');
   s.async = true; s.src = 'https://gc.zgo.at/count.js';
   s.setAttribute('data-goatcounter', 'https://kongminseok.goatcounter.com/count');
   document.body.appendChild(s);
-
   function put(id, v){
     var n = Number(String(v).replace(/[^0-9]/g, '')) || 0;
     document.getElementById(id).textContent = n.toLocaleString('en-US');
   }
   setTimeout(function(){
     var base = 'https://kongminseok.goatcounter.com/counter/' + encodeURIComponent(location.pathname) + '.json';
-    var today = new Intl.DateTimeFormat('en-CA', {timeZone: 'Asia/Seoul'}).format(new Date());
+    var today = new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Seoul'}).format(new Date());
     Promise.all([
       fetch(base).then(function(r){ return r.json(); }),
       fetch(base + '?start=' + today).then(function(r){ return r.json(); })
